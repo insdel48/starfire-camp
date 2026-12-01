@@ -95,7 +95,7 @@ export class Battle {
     d.className = 'combo'; d.innerHTML = `<b>${n}</b> 连击！`; d.style.left = c.x + 'px'; d.style.top = (c.y - c.w * .7) + 'px';
     d.style.fontSize = Math.min(60, 30 + n * 5) + 'px'; this.f.append(d);
     tone(523 * Math.pow(1.12, Math.min(n, 8)), .15, 'square', .2);
-    d.animate([{ transform: 'translate(-50%,0) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-40%) scale(1.15)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-70%) scale(1)', opacity: 1, offset: .75 }, { transform: 'translate(-50%,-90%)', opacity: 0 }], { duration: 1100, easing: 'ease-out' }).finished.then(() => d.remove());
+    d.animate([{ transform: 'translate(-50%,0) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-40%) scale(1.15)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-70%) scale(1)', opacity: 1, offset: .75 }, { transform: 'translate(-50%,-90%)', opacity: 0 }], { duration: 1100, easing: 'ease-out' }).finished.catch(() => {}).then(() => d.remove());
     this.burst(this.hero, 10 + n * 3, ['#ffe36b', '#ff9a2a', '#fff'], { up: true, speed: 2 });
   }
   specialty() { this.damageText(this.hero, '拿手好戏！', '#9fffb0'); this.burst(this.hero, 14, ['#9fffb0', '#fff'], { up: true, speed: 1.8 }); }
@@ -192,8 +192,8 @@ export class Battle {
     if (this.shielded) { this.shielded = false; this.mon.classList.remove('shield-on'); }
     await this.hurt(frac, true);
     glow.cancel();
-    fxEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.then(() => fxEl.remove());
-    dim.animate([{ opacity: .55 }, { opacity: 0 }], { duration: 220, easing: E.out }).finished.then(() => dimA.cancel());
+    fxEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.catch(() => {}).then(() => fxEl.remove());
+    dim.animate([{ opacity: .55 }, { opacity: 0 }], { duration: 220, easing: E.out }).finished.catch(() => {}).then(() => dimA.cancel());
     await play(this.hero, [{ transform: 'translateY(-25%) scale(1.08)' }, { transform: 'translateY(0)' }], { duration: 240, easing: 'ease-in' });
     this.hero.getAnimations().forEach(a => a.cancel()); this.hero.style.zIndex = ''; this.mon.style.zIndex = '';
     this.pose('idle'); this.idle();
@@ -232,10 +232,10 @@ export class Battle {
   center(el) { return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight * 0.55, w: el.offsetWidth }; }
   shake(p = 10, dur = 260) {
     if (REDUCED) return Promise.resolve();
-    return this.f.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${-p}px,${p / 2}px)` }, { transform: `translate(${p}px,${-p / 2}px)` }, { transform: `translate(${-p / 2}px,${-p / 2}px)` }, { transform: `translate(${p / 2}px,${p / 2}px)` }, { transform: 'translate(0,0)' }], { duration: dur, easing: 'steps(6,end)' }).finished;
+    return this.f.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${-p}px,${p / 2}px)` }, { transform: `translate(${p}px,${-p / 2}px)` }, { transform: `translate(${-p / 2}px,${-p / 2}px)` }, { transform: `translate(${p / 2}px,${p / 2}px)` }, { transform: 'translate(0,0)' }], { duration: dur, easing: 'steps(6,end)' }).finished.catch(() => {});
   }
-  flashScreen(color, dur = 160, peak = .5) { if (REDUCED) return Promise.resolve(); const f = this.f.querySelector('.flash'); f.style.background = color; return f.animate([{ opacity: peak }, { opacity: 0 }], { duration: dur }).finished; }
-  hitFlash(el) { if (REDUCED) return Promise.resolve(); return el.animate([{ filter: 'brightness(4) saturate(0)' }, { filter: 'none' }, { filter: 'brightness(4) saturate(0)' }, { filter: 'none' }], { duration: 220, easing: 'steps(4,end)' }).finished; }
+  flashScreen(color, dur = 160, peak = .5) { if (REDUCED) return Promise.resolve(); const f = this.f.querySelector('.flash'); f.style.background = color; return f.animate([{ opacity: peak }, { opacity: 0 }], { duration: dur }).finished.catch(() => {}); }
+  hitFlash(el) { if (REDUCED) return Promise.resolve(); return el.animate([{ filter: 'brightness(4) saturate(0)' }, { filter: 'none' }, { filter: 'brightness(4) saturate(0)' }, { filter: 'none' }], { duration: 220, easing: 'steps(4,end)' }).finished.catch(() => {}); }
   shield() {
     const s = document.createElement('div'); s.className = 'shield'; const c = this.center(this.hero);
     s.style.left = c.x + 'px'; s.style.top = c.y + 'px'; this.f.append(s); setTimeout(() => s.remove(), 700);
@@ -248,8 +248,8 @@ export class Battle {
     const c = this.center(el), d = document.createElement('div');
     d.className = 'dmg'; d.textContent = text; d.style.color = color; d.style.left = c.x + 'px'; d.style.top = (c.y - c.w * .45) + 'px';
     this.f.append(d);
-    if (REDUCED) { d.style.transform = 'translate(-50%,-60%)'; d.animate([{ opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 700 }).finished.then(() => d.remove()); return; }
-    d.animate([{ transform: 'translate(-50%,0) scale(.4)', opacity: 1 }, { transform: 'translate(-50%,-60%) scale(1.3)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-90%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-130%) scale(1)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).finished.then(() => d.remove());
+    if (REDUCED) { d.style.transform = 'translate(-50%,-60%)'; d.animate([{ opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 700 }).finished.catch(() => {}).then(() => d.remove()); return; }
+    d.animate([{ transform: 'translate(-50%,0) scale(.4)', opacity: 1 }, { transform: 'translate(-50%,-60%) scale(1.3)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-90%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-130%) scale(1)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).finished.catch(() => {}).then(() => d.remove());
   }
   burst(el, n, colors, o = {}) {
     if (REDUCED) return;

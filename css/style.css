@@ -597,7 +597,7 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 .sky .shoot { position: absolute; left: 10%; top: 15%; width: 120px; height: 3px; background: linear-gradient(90deg, #fff0, #fff); animation: shoot 3s 1s var(--e-in) infinite; opacity: 0; }
 @keyframes shoot { 0% { transform: translate(0, 0) rotate(20deg); opacity: 0; } 10% { opacity: 1; } 40%, 100% { transform: translate(700px, 250px) rotate(20deg); opacity: 0; } }
 .mallow { position: absolute; left: 50%; top: -20%; width: 34px; height: 34px; margin-left: -17px; border-radius: 10px; border: 3px solid #3a2a14; --roast: 0;
-  background: #f6e4c4; background: color-mix(in srgb, #fff8ee calc((1 - min(var(--roast), 1)) * 100%), #d8902a); filter: brightness(calc(1 - max(0, var(--roast) - 1) * 1.6)); }
+  background: #fff3e0; filter: sepia(min(var(--roast), 1)) saturate(calc(1 + min(var(--roast), 1) * 2)) brightness(calc(1 - max(0, var(--roast) - 1) * 1.6)); } /* 不用 color-mix，旧 iPad 也能看出烤的变化 */
 .heart { position: absolute; left: 50%; top: -10%; font-style: normal; font-size: 40px; color: #ff4a7a; pointer-events: none; animation: note 0.9s var(--e-out) forwards; }
 .hat { position: absolute; left: 36%; top: -6%; width: 30%; pointer-events: none; }
 .camp-pet .hat, .pet .hat { z-index: 2; }

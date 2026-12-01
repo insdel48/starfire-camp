@@ -99,9 +99,10 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
       for (let k = 1; k <= 8; k++) { drawLine(x0 + (x1 - x0) * k / 8, y0 + (y1 - y0) * k / 8); await wait(REDUCED ? 0 : 22); }
       if (!alive) return;
       if (f.val === target) {
-        f.caught = true; record('py', 'py.fish', true);
+        f.caught = true;
         await flyBetween(f.cloneNode(true), f, bucket, root, { size: 110, lift: 140, duration: T.reward }); f.remove(); drawLine(x0, y0);
         if (!alive) return;
+        record('py', 'py.fish', true); // 记分、加热、目标都在这一个点一起写
         anim(bucket, [{ transform: 'none' }, { transform: 'scale(1.15,.9)' }, { transform: 'none' }], { duration: T.slow, easing: E.spring });
         win(bucket);
         await wait(700); busy = false;
@@ -111,7 +112,7 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
         drawLine(x0, y0); busy = false;
       }
     }
-    await newTarget();
+    if (await gate()) await newTarget();
     while (alive && round < def.rounds) await wait(200);
     await wait(600);
   }
@@ -133,9 +134,11 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
         busy = true; record('math', 'math.mole', true); sfx('hit');
         o.classList.add('bonk'); anim(o.querySelector('.mole'), [{ transform: 'none' }, { transform: 'scale(1.2,.7)' }, { transform: 'none' }], { duration: T.slow });
         win(o); await wait(600); if (!alive) return; o.classList.remove('up', 'bonk'); holes.forEach(x => x.classList.remove('up'));
-        busy = false; if (round < def.rounds && await gate()) newQ();
+        if (round < def.rounds && await gate()) newQ(); // 换好新题再放开，免得旧题重复得分
+        busy = false;
       } else { record('math', 'math.mole', false); miss(o.querySelector('.mole')); o.classList.remove('up'); }
     }));
+    if (!await gate()) return;
     newQ();
     let n = 0;
     while (alive && round < def.rounds) {
@@ -176,6 +179,7 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
         } else { record('en', 'en.balloon', false); miss(b); }
       };
     };
+    if (!await gate()) return;
     newT();
     while (alive && round < def.rounds) { if (!await gate()) break; launch(); await wait(REDUCED ? 1500 : 1100); }
     await wait(600);

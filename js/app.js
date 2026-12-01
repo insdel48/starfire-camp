@@ -107,7 +107,7 @@ function camp(first, how = 'back') {
   for (const d of D.DECOR) if (S.decor.includes(d.id)) {
     const e = h('button', 'deco', `<img src="${D.img(d.id)}" alt="">`);
     Object.assign(e.style, { left: d.x + '%', top: d.y + '%', width: d.w + '%' });
-    const pos = S.decorPos?.[d.id]; if (pos) Object.assign(e.style, { left: pos[0] + '%', top: pos[1] + '%' });
+    const pos = S.decorPos?.[d.id]; if (pos) Object.assign(e.style, { left: Math.max(6, Math.min(94, pos[0])) + '%', top: Math.max(55, Math.min(78, pos[1])) + '%' });
     if (d.id === 'marshmallow') e.addEventListener('pointerdown', ev => roast(e, scene, ev.pointerId)); // 按住烤
     e.onclick = () => { if (e._moved || d.id === 'marshmallow') return; toy(e, d.id, scene); };
     dragDecor(e, d.id, scene);
@@ -144,7 +144,7 @@ function camp(first, how = 'back') {
     scene.append(e);
   });
   // 宠物窝：蛋热好了会摇晃，点三下孵出宠物
-  const nest = h('button', 'nest' + (P.eggReady() ? ' ready' : '') + (S.nest ? '' : ' empty'), `${S.nest ? `<img src="${P.eggImg()}" alt="">` : ''}<i class="straw"></i>${S.nest ? `<span class="heat"><b style="transform:scaleX(${Math.min(1, S.nest.heat / S.nest.need)})"></b></span>` : ''}`);
+  const nest = h('button', ''); renderNest(nest);
   nest.onclick = () => tapNest(nest);
   scene.append(nest);
   // 找回的星火碎片围着篝火转
@@ -199,7 +199,7 @@ function toy(e, id, scene) {
   if (id === 'gramophone') { // 放音乐：大家一起跳舞，音符飘出来
     toyBusy[id] = true; sfx('pop'); scene.classList.add('dance');
     const notes = setInterval(() => { if (!e.isConnected) return clearInterval(notes); const n = h('i', 'note', pick(['♪', '♫', '♬'])); e.append(n); setTimeout(() => n.remove(), 1600); }, 300);
-    [523, 659, 784, 880, 784, 659, 523, 587, 659, 523].forEach((f, i) => setTimeout(() => tone(f, .22, 'triangle', .18), i * 300));
+    [523, 659, 784, 880, 784, 659, 523, 587, 659, 523].forEach((f, i) => setTimeout(() => e.isConnected && tone(f, .22, 'triangle', .18), i * 300));
     setTimeout(() => { clearInterval(notes); scene.classList.remove('dance'); toyBusy[id] = false; }, 3200); return;
   }
   if (id === 'swing') { toyBusy[id] = true; sfx('step'); anim(img, [{ transform: 'rotate(0)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-12deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(0)' }], { duration: 2400, easing: E.inOut, channel: 'tap' }).then(() => (toyBusy[id] = false)); return; }
@@ -218,7 +218,7 @@ function roast(e, scene, pid) {
   if (e._roasting) return;
   const m = h('i', 'mallow'); e.append(m); e._roasting = true;
   let t0 = performance.now(), done = false, raf;
-  const step = () => { const k = Math.min(1.4, (performance.now() - t0) / 2200); m.style.setProperty('--roast', k); if (k >= 1.4 && !m._burnt) { m._burnt = true; sfx('no'); } raf = requestAnimationFrame(step); };
+  const step = () => { if (!e.isConnected) { cancelAnimationFrame(raf); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); return; } const k = Math.min(1.4, (performance.now() - t0) / 2200); m.style.setProperty('--roast', k); if (k >= 1.4 && !m._burnt) { m._burnt = true; sfx('no'); } raf = requestAnimationFrame(step); };
   raf = requestAnimationFrame(step); sfx('pop');
   const end = async ev => {
     if (done || (ev && ev.pointerId !== pid)) return; done = true; cancelAnimationFrame(raf); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
@@ -233,6 +233,10 @@ function roast(e, scene, pid) {
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
 }
 
+function renderNest(nest) {
+  nest.className = 'nest' + (P.eggReady() ? ' ready' : '') + (S.nest ? '' : ' empty');
+  nest.innerHTML = `${S.nest ? `<img src="${P.eggImg()}" alt="">` : ''}<i class="straw"></i>${S.nest ? `<span class="heat"><b style="transform:scaleX(${Math.min(1, S.nest.heat / S.nest.need)})"></b></span>` : ''}`;
+}
 // 点窝：蛋还没热好就摇一摇；热好了点三下孵出来
 let nestTaps = 0;
 async function tapNest(nest) {
@@ -266,12 +270,12 @@ function openGift(gift) {
   const tag = h('div', 'gift-tag', got === 'egg' ? `<img src="${D.img('egg_c0')}" alt="">` : `${coinIcon}<b>+${got}</b>`);
   gift.append(tag); enter(tag, { from: 'up' });
   if (got !== 'egg') countTo(stage.querySelector('.n-coins'), S.coins);
-  setTimeout(() => { if (!gift.isConnected) return; leave(gift, { duration: T.slow }); if (got === 'egg' && screen?.classList.contains('camp')) camp(false, 'fade'); }, 1800);
+  setTimeout(() => { if (!gift.isConnected) return; leave(gift, { duration: T.slow }); const n = gift.parentElement?.querySelector('.nest'); if (got === 'egg' && n) { renderNest(n); arrive(n, 0); } }, 1800);
 }
 // 摆件：按住拖动可以换地方，松手就记住
 function dragDecor(e, id, scene) {
   e.addEventListener('pointerdown', ev => {
-    if (e._pid != null) return; e._pid = ev.pointerId;
+    if (e._pid != null) return; e._pid = ev.pointerId; const gest = e._gest = (e._gest || 0) + 1;
     const sx = ev.clientX, sy = ev.clientY, r = scene.getBoundingClientRect(), x0 = parseFloat(e.style.left), y0 = parseFloat(e.style.top), pid = ev.pointerId;
     e._moved = false;
     const move = m => {
@@ -284,8 +288,8 @@ function dragDecor(e, id, scene) {
     const up = u => {
       if (u.pointerId !== pid) return;
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); e._pid = null;
-      if (e._moved && u.type === 'pointercancel') { e.classList.remove('lifting'); e.style.left = x0 + '%'; e.style.top = y0 + '%'; setTimeout(() => (e._moved = false), 50); return; }
-      if (e._moved) { e.classList.remove('lifting'); (S.decorPos ||= {})[id] = [parseFloat(e.style.left), parseFloat(e.style.top)]; save(); sfx('step'); setTimeout(() => (e._moved = false), 50); }
+      if (e._moved && u.type === 'pointercancel') { e.classList.remove('lifting'); e.style.left = x0 + '%'; e.style.top = y0 + '%'; setTimeout(() => { if (e._gest === gest) e._moved = false; }, 50); return; }
+      if (e._moved) { e.classList.remove('lifting'); (S.decorPos ||= {})[id] = [parseFloat(e.style.left), parseFloat(e.style.top)]; save(); sfx('step'); setTimeout(() => { if (e._gest === gest) e._moved = false; }, 50); }
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
