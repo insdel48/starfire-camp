@@ -88,7 +88,7 @@ export function start() {
   const playBtn = btn('play', '<span class="tri"></span><b>开始</b>', () => {
     if (playBtn._go) return; playBtn._go = true; playBtn.disabled = true; // 连按也只开一次
     unlock(); S.started = true; save(); setBgm(S.settings.bgm);
-    if (!S.storyIntro) { S.storyIntro = 1; save(); openingFilm(stage).then(() => { if (screen === el) camp(true, 'fade'); }); } else camp(true, 'zoom');
+    if (!S.storyIntro) { S.storyIntro = 1; save(); setTimeout(() => el.getAnimations({ subtree: true }).forEach(a => a.cancel()), T.slow); openingFilm(stage).then(() => { if (screen === el) camp(true, 'fade'); }); } else camp(true, 'zoom');
     setTimeout(() => { if (!stage.querySelector('.reel')) bgm('camp'); preload(['ok0', 'ok1', 'ok2', 'no0', 'no1', 'no2']); }, T.slow + 100); // 等画面切完再开音乐、预读语音
   });
   // 打开游戏：星空 → 营地 → 标题一个字一个字落下，最后弹出“开始”。点一下画面可以直接跳到最后
@@ -506,6 +506,7 @@ function worldMap(how = 'push') {
     flip(heroTag, () => target.append(heroTag), { duration: T.reward, easing: E.inOut });
     sfx('step');
     await wait(REDUCED ? 0 : T.reward - 100);
+    if (screen !== el) return;
     target.classList.remove('lock'); target.classList.add('open', 'cur'); sfx('open');
     anim(target, [{ scale: 1 }, { scale: 1.18 }, { scale: 1 }], { duration: T.reward, easing: E.spring, channel: 'unlock' });
   });
