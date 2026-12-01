@@ -12,7 +12,7 @@ async def main():
         page = await ctx.new_page(); errs = []
         page.on('pageerror', lambda e: errs.append(str(e)))
         await page.goto(url); await page.evaluate("localStorage.clear()"); await page.reload(); await page.wait_for_timeout(1000)
-        await page.tap('.play', force=True); await page.wait_for_timeout(1200); await page.evaluate("document.querySelector('.st-skip')?.click()"); await page.wait_for_timeout(1200)
+        await page.evaluate("document.querySelector('.title-intro')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))"); await page.wait_for_timeout(300); await page.tap('.play', force=True); await page.wait_for_timeout(1200); await page.evaluate("document.querySelector('.reel-skip')?.click()"); await page.wait_for_timeout(1200)
         await page.add_script_tag(path='tools/autoplay.js')
 
         # 1 连续切页：营地→地图→营地 三连点，最后只能剩一页
@@ -36,7 +36,7 @@ async def main():
         # 3 答错后马上答对：战斗不能卡住
         await page.evaluate(f"""async () => {{ const w = {W}; document.querySelector('.modal .close')?.click(); await w(600);
           document.querySelector('.campbar .main').click(); await w(1000); document.querySelector('.node.cur').click(); await w(600);
-          document.querySelector('.go-btn').click(); await w(2600); }}""")
+          document.querySelector('.go-btn').click(); await w(5200); }}""")
         r = await page.evaluate(f"""async () => {{ const w = {W}; const out = [];
           for (let k = 0; k < 4; k++) {{
             let t0 = 0; while (!document.querySelector('.qbox:not(.solved)') && t0 < 40) {{ await w(150); t0++; }} await w(500);
@@ -58,7 +58,7 @@ async def main():
         print('4 暂停退出', r)
         # 5 答错后反击还没演完就退出：不能再记分、不能再出现大招按钮
         r = await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('/js/store.js');
-          document.querySelector('.node.cur').click(); await w(600); document.querySelector('.go-btn').click(); await w(2800);
+          document.querySelector('.node.cur').click(); await w(600); document.querySelector('.go-btn').click(); await w(5400);
           while (!document.querySelector('.qbox:not(.solved) .card')) {{ await __solve(false); await w(2500); }}
           const n0 = Object.values(m.S.stats).reduce((a, x) => a + x.n, 0);
           const q = window.__q; const cs = [...document.querySelectorAll('.qbox .card')];

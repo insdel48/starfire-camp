@@ -29,7 +29,7 @@ async def main():
         ctx = await b.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True)
         page = await ctx.new_page()
         await page.goto(url); await page.wait_for_timeout(1000)
-        await page.tap('.play', force=True); await page.wait_for_timeout(1200); await page.evaluate("document.querySelector('.st-skip')?.click()"); await page.wait_for_timeout(1200)
+        await page.evaluate("document.querySelector('.title-intro')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))"); await page.wait_for_timeout(300); await page.tap('.play', force=True); await page.wait_for_timeout(1200); await page.evaluate("document.querySelector('.reel-skip')?.click()"); await page.wait_for_timeout(1200)
         # 1 找不同：点错的物件只能原地抖，不能飞走
         await page.evaluate(SHOW, ['sci', 'odd'])
         await page.evaluate("window.__target = document.querySelectorAll('#tpanel .spot-item')[0]")

@@ -9,7 +9,7 @@ async def main():
         b = await p.webkit.launch(); ctx = await b.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True); page = await ctx.new_page(); errs = []
         page.on('pageerror', lambda e: errs.append(str(e)))
         await page.goto(url); await page.evaluate("localStorage.setItem('starfire-camp-v1', JSON.stringify({ coins: 200, storyIntro: 1, started: true, pets: ['owl'], pet: 'owl' }))"); await page.reload(); await page.wait_for_timeout(900)
-        await page.tap('.play', force=True); await page.wait_for_timeout(1500)
+        await page.evaluate("document.querySelector('.title-intro')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))"); await page.wait_for_timeout(300); await page.tap('.play', force=True); await page.wait_for_timeout(1500)
         r = await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('/js/store.js'); const g = document.querySelector('.gift'); g.click(); g.click(); g.click(); await w(400); return m.S.coins; }}""")
         print('1 礼物连点三下后金币（原 200，应只多一次 10/20/30，或得到蛋不变）', r)
         await page.wait_for_timeout(2500)

@@ -6102,5 +6102,75 @@
 "heard": "哎呀，烤焦了，黑乎乎的，哈哈。",
 "dur": 4.24,
 "text": "哎呀，烤焦啦！黑乎乎的，哈哈！"
+},
+"heroes_go": {
+"ok": true,
+"score": 1.0,
+"heard": "小英雄们，出发！",
+"dur": 2.24,
+"text": "小英雄们，出发！"
+},
+"clear0": {
+"ok": true,
+"score": 1.0,
+"heard": "过关啦！",
+"dur": 1.99,
+"text": "过关啦！"
+},
+"clear1": {
+"ok": true,
+"score": 0.8,
+"heard": "赢了，真厉害！",
+"dur": 1.92,
+"text": "赢啦，真厉害！"
+},
+"clear2": {
+"ok": true,
+"score": 1.0,
+"heard": "过关成功。",
+"dur": 1.19,
+"text": "过关成功！"
+},
+"boss_clear": {
+"ok": true,
+"score": 0.88,
+"heard": "守关大怪被打败了。",
+"dur": 2.31,
+"text": "守关大怪被打败啦！"
+},
+"go_r0": {
+"ok": true,
+"score": 1.0,
+"heard": "前往萤火森林。",
+"dur": 1.84,
+"text": "前往萤火森林！"
+},
+"go_r1": {
+"ok": true,
+"score": 1.0,
+"heard": "前往石桥遗迹。",
+"dur": 1.75,
+"text": "前往石桥遗迹！"
+},
+"go_r2": {
+"ok": true,
+"score": 1.0,
+"heard": "前往水晶矿洞。",
+"dur": 1.6,
+"text": "前往水晶矿洞！"
+},
+"go_r3": {
+"ok": true,
+"score": 1.0,
+"heard": "前往星光高塔。",
+"dur": 1.99,
+"text": "前往星光高塔！"
+},
+"go_r4": {
+"ok": true,
+"score": 1.0,
+"heard": "前往暗影城堡。",
+"dur": 2.4,
+"text": "前往暗影城堡！"
 }
 }

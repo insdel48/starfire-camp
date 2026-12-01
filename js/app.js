@@ -7,7 +7,7 @@ import { runQuestion } from './tpl.js';
 import { Battle } from './battle.js';
 import { runMini, MINI } from './mini.js';
 import * as P from './pets.js';
-import { story } from './story.js';
+import { titleIntro, openingFilm, levelIntro, victory, travel } from './cine.js';
 const MINI_OF = ['fish', 'mole', 'balloon', 'run', 'balloon']; // 每区第 3 关是小游戏关
 const isMini = l => l === 2;
 const miniIcon = k => k === 'balloon' ? '🎈' : k === 'run' ? '⭐' : `<img src="${D.img(MINI[k].icon)}" alt="">`;
@@ -85,12 +85,17 @@ document.fonts?.load('700 40px Andika');
 // ---------- 开始 ----------
 export function start() {
   const el = h('div', 'screen start');
-  el.style.backgroundImage = 'url(assets/img/bg/bg_camp.webp)';
-  el.append(h('div', 'title', '星火营地'), btn('play', '<span class="tri"></span><b>开始</b>', () => {
+  const playBtn = btn('play', '<span class="tri"></span><b>开始</b>', () => {
     unlock(); S.started = true; save();
-    if (!S.storyIntro) { S.storyIntro = 1; save(); story('intro', () => camp(true, 'zoom'), show); } else camp(true, 'zoom');
-    setTimeout(() => { bgm('camp'); setBgm(S.settings.bgm); preload(['ok0', 'ok1', 'ok2', 'no0', 'no1', 'no2']); }, T.slow + 100); // 等画面切完再开音乐、预读语音
-  }));
+    if (!S.storyIntro) { S.storyIntro = 1; save(); openingFilm(stage).then(() => camp(true, 'fade')); } else camp(true, 'zoom');
+    setTimeout(() => { if (!stage.querySelector('.reel')) bgm('camp'); setBgm(S.settings.bgm); preload(['ok0', 'ok1', 'ok2', 'no0', 'no1', 'no2']); }, T.slow + 100); // 等画面切完再开音乐、预读语音
+  });
+  // 打开游戏：星空 → 营地 → 标题一个字一个字落下，最后弹出“开始”。点一下画面可以直接跳到最后
+  const delay = titleIntro(el);
+  playBtn.style.visibility = 'hidden'; el.append(playBtn);
+  const reveal = () => { if (playBtn._shown) return; playBtn._shown = true; el.getAnimations({ subtree: true }).forEach(a => a.effect?.getTiming().iterations === 1 && a.finish()); playBtn.style.visibility = ''; anim(playBtn, [{ transform: 'scale(0)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: T.reward, easing: E.spring }); };
+  setTimeout(reveal, delay);
+  el.addEventListener('pointerdown', e => { if (!playBtn._shown) { e.stopPropagation(); reveal(); } }, true);
   show(el);
 }
 
@@ -491,6 +496,7 @@ function worldMap(how = 'push') {
   shown$.then(async () => {
     if (from >= S.cleared || S.cleared > 29) return;
     const target = nodeAt(S.cleared);
+    if (S.cleared % 6 === 0) await travel(el, S.cleared / 6); // 新区域
     await wait(250);
     smoothScroll(scroller, centerOn(S.cleared));
     await wait(REDUCED ? 0 : 300);
@@ -562,7 +568,10 @@ function levelPlan(r, l) {
 }
 async function runLevel(r, l) {
   const introKey = l === 0 && levelIndex(r, l) === S.cleared ? 'rgi_' + r : null;
-  const result = isMini(l) ? await miniRun(MINI_OF[r], r) : await battleRun({ r, plan: Object.assign(levelPlan(r, l), { regionIntro: introKey }), bg: D.REGIONS[r].bg, subjHero: heroOf(S.hero).subject });
+  const firstBoss = l === 5 && levelIndex(r, l) === S.cleared;
+  const intro = { region: r, level: l, hero: S.hero, boss: l === 5, mini: isMini(l), mon: isMini(l) ? null : chr(l === 5 ? D.REGIONS[r].boss : D.REGIONS[r].mons[0]) };
+  const outro = { boss: l === 5, shard: firstBoss ? r + 1 : 0, hero: S.hero };
+  const result = isMini(l) ? await miniRun(MINI_OF[r], r, false, { intro, outro }) : await battleRun({ r, plan: Object.assign(levelPlan(r, l), { regionIntro: introKey }), bg: D.REGIONS[r].bg, subjHero: heroOf(S.hero).subject, intro, outro });
   if (!result) return; // 中途退出
   const idx = levelIndex(r, l);
   const stars = result.bad <= 1 ? 3 : result.bad <= 3 ? 2 : 1;
@@ -578,7 +587,6 @@ async function runLevel(r, l) {
     if (free.length && (idx === 0 || idx % 3 === 2)) { const d = free[0]; S.decor.push(d.id); rewards.push({ type: 'deco', id: d.id }); }
     if (idx === 0 && !S.pets.length) { S.pets.push('flame'); S.pet = 'flame'; rewards.push({ type: 'pet', id: 'flame' }); }
     if (idx === 1 || idx % 4 === 3) { const e = P.giveEgg(idx === 1 ? 'c' : P.randomEggType()); if (e) rewards.push({ type: 'egg', id: e }); }
-    if (l === 5) rewards.push({ type: 'shard', n: r + 1 });
   }
   if (result.news?.grew) rewards.push({ type: 'grow', id: result.news.grew });
   if (result.news?.eggReady) rewards.push({ type: 'eggready' });
@@ -600,7 +608,7 @@ async function practice(subj) {
 }
 
 // 小游戏：一整屏，左上角暂停
-function miniRun(kind, r, practice) {
+function miniRun(kind, r, practice, { intro, outro } = {}) {
   return new Promise(resolve => {
     bgm('battle');
     const el = h('div', 'screen mini-screen'); const root = h('div', '');
@@ -615,9 +623,9 @@ function miniRun(kind, r, practice) {
     let startT;
     el.append(root, pause); el.cleanup = () => { clearTimeout(startT); stop.abort(); };
     stop.signal.addEventListener('abort', () => resolve(null), { once: true });
-    show(el, 'zoom').then(() => say('mini_' + kind));
+    show(el, 'zoom').then(async () => { if (intro) await levelIntro(el, intro); say('mini_' + kind); });
     const L = Math.max(1, Math.min(5, r + 1 + (S.settings.mathShift || 0) + (S.adapt || 0)));
-    startT = setTimeout(() => !stop.signal.aborted && runMini(kind, { region: r, root, signal: stop.signal, mathLevel: L, hero: S.hero, paused: () => !!stage.querySelector('.pause-m') }).then(res => { if (!res.aborted) resolve(res); }), 2200);
+    startT = setTimeout(() => !stop.signal.aborted && runMini(kind, { region: r, root, signal: stop.signal, mathLevel: L, hero: S.hero, paused: () => !!stage.querySelector('.pause-m') }).then(async res => { if (res.aborted) return; if (outro) await victory(root, { stars: res.bad <= 1 ? 3 : res.bad <= 3 ? 2 : 1, ...outro }); if (!stop.signal.aborted) resolve(res); }), intro ? 4000 : 2200);
   });
 }
 async function miniPractice(kind) {
@@ -634,7 +642,7 @@ function mistakeKind(subj) { // 错题池：同一科的错题题型优先再出
 }
 
 // 一场战斗：按 plan 依次打怪。返回 {coins, bad} 或 null（退出）
-function battleRun({ r, plan, bg, subjHero, practice }) {
+function battleRun({ r, plan, bg, subjHero, practice, intro, outro }) {
   return new Promise(resolve => {
     bgm('battle');
     const el = h('div', 'screen battle-screen');
@@ -665,6 +673,7 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
     let talk = Promise.resolve(), combo = 0;
     const quiet = () => Promise.race([talk, wait(4500)]); // 等夸奖和讲解读完，别被下一句掐断
     (async () => {
+      if (intro) { await wait(T.slow); await levelIntro(el, intro); if (quit) return; }
       if (plan.regionIntro) { await quiet(); await say(plan.regionIntro); }
       for (const step of plan) {
         if (quit) return;
@@ -726,6 +735,8 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
         }
       }
       S.energy = energy; save();
+      if (outro && !quit) { await quiet(); await victory(top, { stars: bad <= 1 ? 3 : bad <= 3 ? 2 : 1, ...outro }); }
+      if (quit) return;
       resolve({ coins, bad, news: eggNews });
     })();
   });

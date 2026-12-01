@@ -23,10 +23,10 @@ async def main():
         page = await ctx.new_page(); errs = []
         page.on('pageerror', lambda e: errs.append(str(e)))
         await page.goto(url); await page.evaluate('localStorage.clear()'); await page.reload(); await page.wait_for_timeout(1000)
-        await page.tap('.play', force=True); await page.wait_for_timeout(2500)
+        await page.evaluate("document.querySelector('.title-intro')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))"); await page.wait_for_timeout(300); await page.tap('.play', force=True); await page.wait_for_timeout(2500)
         await page.screenshot(path=f'{out}/f1-story.png')
-        print('开场故事', await page.evaluate("!!document.querySelector('.story')"))
-        await page.tap('.st-skip', force=True); await page.wait_for_timeout(1500)
+        print('开场故事', await page.evaluate("!!document.querySelector('.reel')"))
+        await page.tap('.reel-skip', force=True); await page.wait_for_timeout(1500)
         print('礼物', await page.evaluate("!!document.querySelector('.gift')"))
         await page.tap('.gift', force=True); await page.wait_for_timeout(2500)
         for kind in ['fish', 'mole', 'balloon', 'run']:
@@ -38,15 +38,15 @@ async def main():
               const t = document.querySelector('.rinfo')?.innerText; [...document.querySelectorAll('.rbar button')].find(x => x.innerText.includes('回营地'))?.click(); await w(1500); return t; }}""")
             print('小游戏', kind, r, info)
         # 孵蛋：给一颗热好的蛋
-        await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('/js/store.js'); m.S.nest = {{ type: 'g', heat: 25, need: 25 }}; m.S.coins = 300; m.S.save?.(); }}""")
+        await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('./js/store.js'); m.S.nest = {{ type: 'g', heat: 25, need: 25 }}; m.S.coins = 300; m.S.save?.(); }}""")
         await page.evaluate(f"""async () => {{ const w = {W}; document.querySelectorAll('.campbar button')[2].click(); await w(700); document.querySelector('.modal .close').click(); await w(800); }}""")
-        r = await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('/js/store.js');
+        r = await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('./js/store.js');
           const n = document.querySelector('.nest'); const ready = n.classList.contains('ready'); for (let i = 0; i < 3; i++) {{ n.click(); await w(350); }} await w(1200);
           const shown = document.querySelector('.hatch')?.innerText; document.querySelector('.hatch')?.click(); await w(1200); return {{ ready, shown, pets: m.S.pets, shiny: m.S.shiny }}; }}""")
         print('孵蛋', r)
         await page.screenshot(path=f'{out}/f-camp-after.png')
         # 喂宠物
-        r = await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('/js/store.js'); document.querySelectorAll('.campbar button')[2].click(); await w(700);
+        r = await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('./js/store.js'); document.querySelectorAll('.campbar button')[2].click(); await w(700);
           document.querySelectorAll('.tab')[1].click(); await w(500); const f = document.querySelector('.feed'); const before = JSON.stringify(m.S.petXp || {{}}); f.click(); await w(900); f.click(); await w(900);
           return {{ before, after: JSON.stringify(m.S.petXp), coins: m.S.coins }}; }}""")
         print('喂宠物', r)

@@ -123,3 +123,21 @@ for f in glob.glob(f'{RAW}/backgrounds/bg_*.png') + glob.glob(f'{RAW}/scenes/*.p
     im = Image.open(f).convert('RGB')
     save(im, f'{OUT}/bg/{n}.webp', 1536 if n.startswith('bg_') else 768)
     print('背景', n)
+
+# 5. 动画素材：大背景直接压缩；分层素材抠掉品红（前景树保持整张尺寸，龙和英雄合影裁到内容）
+for f in glob.glob(f'{RAW}/cine_*/cine_*.png'):
+    n = os.path.basename(f)[:-4]
+    if not want(n): continue
+    if n in ('cine_sky', 'cine_camp_gold', 'cine_worldmap'):
+        save(Image.open(f).convert('RGB'), f'{OUT}/cine/{n}.webp', 1536)
+    else:
+        a = np.array(Image.open(f).convert('RGBA')).astype(int)
+        if n == 'cine_forest_fg': # 品红在画面中间、不连边：按颜色整体抠
+            dist = np.sqrt(((a[..., :3] - [252, 3, 251]) ** 2).sum(-1))
+            a[..., 3] = np.where(dist < 120, 0, 255); k = a.astype(np.uint8)
+        else: k = key(a)
+        im = Image.fromarray(k)
+        if n != 'cine_forest_fg':
+            b = bbox(k); im = im.crop((max(0, b[0] - 8), max(0, b[1] - 8), b[2] + 8, b[3] + 8))
+        save(im, f'{OUT}/cine/{n}.webp', 1536)
+    print('动画', n)
