@@ -644,3 +644,7 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 .hatch img.shiny { filter: hue-rotate(160deg) saturate(1.3) drop-shadow(0 0 20px #fff6a8); }
 .mini-mole::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#0000 0 24%, #3f7a32 24.5%, #4d8c3a 60%, #3f7a32); }
 .mini-mole .mfield { z-index: 1; }
+
+/* 宠物、石碑、窝、礼物个头小，放在最前一层，不会被帐篷或英雄挡住点不到 */
+.camp-pet, .tablet, .nest, .gift { z-index: 100 !important; }
+.camp-pet.main { z-index: 101 !important; }

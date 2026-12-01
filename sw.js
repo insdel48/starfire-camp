@@ -1,5 +1,5 @@
 // 自动生成（tools/build-sw.mjs），不要手改
-const VERSION = '2b004358e2';
+const VERSION = '46b0272137';
 const FILES = [
   './',
   'assets/font/andika.woff2',

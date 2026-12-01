@@ -50,8 +50,10 @@ export class Battle {
     const d = this.mon.offsetLeft - this.pet.offsetLeft - this.pet.offsetWidth;
     sfx('pop');
     await play(this.pet, [{ transform: 'none' }, { transform: `translate(${d * .5}px,-60%)` }, { transform: `translate(${d}px,0) scale(1.2,.85)` }], { duration: 300, easing: 'ease-in' });
+    if (this.dead) return;
     this.burst(this.mon, 16, ['#ffe36b', '#fff', '#ff9ad8'], { speed: 2 }); this.damageText(this.mon, '助攻！', '#ffb3e6'); sfx('hit');
     await Promise.all([this.hitFlash(this.mon), play(this.pet, [{ transform: `translate(${d}px,0)` }, { transform: `translate(${d * .5}px,-40%)` }, { transform: 'none' }], { duration: 360, easing: 'ease-out', fill: 'none' })]);
+    if (this.dead) return;
     this.pet.getAnimations().forEach(a => a.cancel()); this.idle();
   }
   pose(p) { this.heroImg.src = chr(this.heroId, p); }
@@ -87,6 +89,7 @@ export class Battle {
     this.f.querySelector('.ms').getAnimations().forEach(a => a.cancel());
     sfx('pop');
     await play(this.mon, [{ transform: 'translateY(-150%)', easing: E.in }, { transform: 'translateY(0) scale(1.22,.78)', offset: .5, easing: E.out }, { transform: 'translateY(-6%) scale(.94,1.06)', offset: .75, easing: E.inOut }, { transform: 'translateY(0)' }], { duration: 620, fill: 'none' });
+    if (this.dead) return;
     this.idle();
   }
 
@@ -110,6 +113,7 @@ export class Battle {
     const a = this.center(this.hero), b = this.center(this.mon);
     this.f.append(p);
     await p.animate([{ transform: `translate(${a.x}px,${a.y - 20}px) scale(.6) rotate(0)` }, { transform: `translate(${(a.x + b.x) / 2}px,${Math.min(a.y, b.y) - 70}px) scale(1.1) rotate(200deg)`, offset: .5 }, { transform: `translate(${b.x}px,${b.y - 10}px) scale(1) rotate(400deg)` }], { duration: REDUCED ? 1 : 360, easing: 'linear' }).finished.catch(() => {});
+    if (this.dead) return;
     p.remove();
   }
   async attack(frac, crit) {
@@ -119,18 +123,23 @@ export class Battle {
       this.pose('windup');
       await play(this.hero, [{ transform: 'none' }, { transform: 'translateX(-6%) scale(.96,1.04)' }], { duration: 180, easing: 'steps(3,end)' });
       if (this.dead) return;
+      if (this.dead) return;
       this.pose('attack'); sfx('swing');
       await this.shoot();
+      if (this.dead) return;
       if (this.dead) return;
       if (this.shielded) { this.shielded = false; this.mon.classList.remove('shield-on'); this.damageText(this.mon, '破盾！', '#9fe0ff'); sfx('boom'); this.burst(this.mon, 40, ['#bfe8ff', '#ffffff', '#6ab0ff'], { speed: 3 }); }
       if (crit) this.flashScreen('#fff', 140, .5);
       await Promise.all([this.hurt(frac, !!crit, crit ? '暴击！' : null), play(this.hero, [{ transform: 'translateX(-6%)' }, { transform: 'none' }], { duration: 200, fill: 'none' })]);
+      if (this.dead) return;
       this.hero.getAnimations().forEach(a => a.cancel()); this.pose('idle'); this.idle(); this.busy = false;
       return;
     }
     this.pose('windup');
     await play(this.hero, [{ transform: 'translateX(0)' }, { transform: 'translateX(-8%) rotate(-6deg) scale(.96,1.04)' }], { duration: 200, easing: 'steps(3,end)' });
+    if (this.dead) return;
     await wait(80);
+    if (this.dead) return;
     if (this.dead) return;
     this.pose('attack'); sfx('swing');
     const d = this.dist();
@@ -138,11 +147,14 @@ export class Battle {
     if (!this.pet.hidden) play(this.pet, [{ transform: 'translateY(0)' }, { transform: 'translateY(-40%)' }, { transform: 'translateY(0)' }], { duration: 400, fill: 'none' });
     await play(this.hero, [{ transform: 'translateX(-8%) rotate(-6deg) scale(.96,1.04)' }, { transform: `translateX(${d}px) rotate(4deg) scale(1.08,.94)` }], { duration: 140, easing: 'cubic-bezier(.2,.8,.3,1)' });
     if (this.dead) return;
+    if (this.dead) return;
     this.slash();
     if (this.shielded) { this.shielded = false; this.mon.classList.remove('shield-on'); this.damageText(this.mon, '破盾！', '#9fe0ff'); sfx('boom'); this.burst(this.mon, 40, ['#bfe8ff', '#ffffff', '#6ab0ff'], { speed: 3 }); }
     if (crit) { this.flashScreen('#fff', 140, .5); }
     await this.hurt(frac, !!crit, crit ? '暴击！' : null);
+    if (this.dead) return;
     await play(this.hero, [{ transform: `translateX(${d}px)` }, { transform: `translateX(${d * .5}px) translateY(-18%)` }, { transform: 'translateX(0)' }], { duration: 300, easing: 'ease-out' });
+    if (this.dead) return;
     this.hero.getAnimations().forEach(a => a.cancel()); this.pose('idle'); this.idle(); this.busy = false;
   }
 
@@ -170,14 +182,18 @@ export class Battle {
     if (this.kind === 'chest') { await play(this.mon, [{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], { duration: 400, fill: 'none' }); return; }
     this.stopIdle();
     await play(this.mon, [{ transform: 'scale(1,1)' }, { transform: 'scale(1.2,.75)' }], { duration: 220, easing: 'steps(4,end)' });
+    if (this.dead) return;
     this.mpose('attack');
     const d = this.dist() * 0.85;
     await play(this.mon, [{ transform: 'translate(0,0) scale(1.2,.75)' }, { transform: 'translate(0,0) scale(.9,1.12)', offset: .15 }, { transform: `translate(${-d * .5}px,-35%)`, offset: .55 }, { transform: `translate(${-d}px,0) scale(1.15,.88)` }], { duration: 380, easing: 'linear' });
+    if (this.dead) return;
     this.pose('guard'); sfx('block');
     this.shield();
     this.burst(this.hero, 14, ['#bfe8ff', '#ffffff', '#6ab0ff'], { speed: 2 });
     await Promise.all([this.shake(6, 220), play(this.hero, [{ transform: 'translateX(0)' }, { transform: 'translateX(-5%)' }, { transform: 'translateX(0)' }], { duration: 300, fill: 'none' })]);
+    if (this.dead) return;
     await play(this.mon, [{ transform: `translate(${-d}px,0)` }, { transform: `translate(${-d * .5}px,-25%)` }, { transform: 'translate(0,0) scale(1.1,.9)' }, { transform: 'translate(0,0)' }], { duration: 360, easing: 'ease-out' });
+    if (this.dead) return;
     this.mon.getAnimations().forEach(a => a.cancel()); this.mpose('idle'); this.pose('idle'); this.idle();
   }
 
@@ -190,6 +206,7 @@ export class Battle {
     this.pose('windup'); sfx('ult'); this.hero.style.zIndex = 6; this.mon.style.zIndex = 6;
     const glow = this.hero.animate([{ filter: `drop-shadow(0 0 0 ${color})` }, { filter: `drop-shadow(0 0 16px ${color}) brightness(1.4)` }], { duration: 280, iterations: 4, direction: 'alternate' });
     await play(this.hero, [{ transform: 'translateY(0)' }, { transform: 'translateY(-25%) scale(1.08)' }], { duration: 450, easing: 'ease-out' });
+    if (this.dead) return;
     for (let i = 0; i < 4; i++) { if (this.dead) return; this.burst(this.hero, 12, [color, '#fff'], { speed: 1.6, g: -0.03 }); await wait(80); }
     if (this.dead) return;
     this.pose('attack'); sfx('swing');
@@ -199,13 +216,16 @@ export class Battle {
     if (type === 'stars' || type === 'bubble') for (let i = 0; i < 26; i++) { this.burst(this.mon, 3, type === 'stars' ? ['#fff36b', color, '#fff'] : ['#bff7ef', color, '#fff'], { speed: 2.5 }); await wait(25); }
     await wait(380);
     if (this.dead) return;
+    if (this.dead) return;
     this.flashScreen('#fff', 240, .85);
     if (this.shielded) { this.shielded = false; this.mon.classList.remove('shield-on'); }
     await this.hurt(frac, true);
+    if (this.dead) return;
     glow.cancel();
     fxEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.catch(() => {}).then(() => fxEl.remove());
     dim.animate([{ opacity: .55 }, { opacity: 0 }], { duration: 220, easing: E.out }).finished.catch(() => {}).then(() => dimA.cancel());
     await play(this.hero, [{ transform: 'translateY(-25%) scale(1.08)' }, { transform: 'translateY(0)' }], { duration: 240, easing: 'ease-in' });
+    if (this.dead) return;
     this.hero.getAnimations().forEach(a => a.cancel()); this.hero.style.zIndex = ''; this.mon.style.zIndex = '';
     this.pose('idle'); this.idle();
   }
@@ -221,13 +241,16 @@ export class Battle {
     }
     this.mpose('hurt');
     await this.mon.animate(REDUCED ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: REDUCED ? 160 : 480, easing: REDUCED ? 'linear' : 'steps(6,end)', fill: 'forwards' }).finished.catch(() => {});
+    if (this.dead) return;
     this.f.querySelector('.ms').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' });
     sfx('boom');
     this.burst(this.mon, 90, ['#c77dff', '#7b2cbf', '#e0aaff', '#fff', '#ffd24a'], { speed: 3.2 });
     await wait(180);
+    if (this.dead) return;
     for (let i = 0; i < 3; i++) { this.burst(this.mon, 4, ['#ffd24a'], { coin: true, up: true, speed: 3, lift: 2, g: .2, floor: true }); sfx('coin'); await wait(120); }
     this.pose('attack');
     await play(this.hero, [{ transform: 'translateY(0)' }, { transform: 'translateY(-20%)' }, { transform: 'translateY(0)' }, { transform: 'translateY(-10%)' }, { transform: 'translateY(0)' }], { duration: 700, easing: 'ease-out', fill: 'none' });
+    if (this.dead) return;
     this.pose('idle'); this.idle();
   }
 

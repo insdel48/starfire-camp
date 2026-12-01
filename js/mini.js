@@ -172,12 +172,12 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
       const a = b.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-(field.offsetHeight + 260)}px)` }], { duration: dur, easing: 'linear' });
       a.finished.then(() => b.remove(), () => {}); b._a = a;
       b.onclick = async () => {
-        if (busy || !alive || b.popped) return;
+        if (busy || !alive || b.popped || round >= def.rounds) return;
         if (b.k === target) {
           b.popped = true; busy = true; a.pause(); record('en', 'en.balloon', true); sfx('boom');
           b.classList.add('pop'); win(b); say('ew_' + target);
           await wait(450); a.cancel(); b.remove(); await wait(500); if (!alive) return;
-          if (round < def.rounds && await gate()) { newT(); field.querySelectorAll('.bal').forEach(x => x.k !== target && x.k === b.k && x.remove()); } // 换好新词、清掉旧答案的气球再放开
+          if (round < def.rounds && await gate()) { newT(); field.querySelectorAll('.bal').forEach(x => { if (x.k !== target && x.k === b.k) { x._a?.cancel(); x.remove(); } }); } // 换好新词、清掉旧答案的气球再放开
           busy = false;
         } else { record('en', 'en.balloon', false); miss(b); }
       };

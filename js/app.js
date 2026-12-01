@@ -108,7 +108,7 @@ function camp(first, how = 'back') {
     const e = h('button', 'deco', `<img src="${D.img(d.id)}" alt="">`);
     Object.assign(e.style, { left: d.x + '%', top: d.y + '%', width: d.w + '%' });
     const pos = S.decorPos?.[d.id];
-    if (pos) { let x = Math.max(6, Math.min(94, pos[0])), y = Math.max(55, Math.min(76, pos[1])); if (Math.abs(x - 40) < 9 && y > 62) x = x < 40 ? 28 : 52; Object.assign(e.style, { left: x + '%', top: y + '%' }); }
+    if (pos) { const [x, y] = decorSpot(pos[0], pos[1]); Object.assign(e.style, { left: x + '%', top: y + '%' }); }
     e.style.zIndex = Math.round(parseFloat(e.style.top));
     if (d.id === 'marshmallow') e.addEventListener('pointerdown', ev => roast(e, scene, ev.pointerId)); // 按住烤
     e.onclick = () => { if (e._moved || d.id === 'marshmallow') return; toy(e, d.id, scene); };
@@ -229,7 +229,8 @@ function roast(e, scene, pid) {
     if (e._moved || ev?.type === 'pointercancel' || gone()) { m.remove(); e._roasting = false; return; } // 拖动摆件、或者已经离开营地
     const hero = scene.querySelector('.camp-hero.main');
     if (k < .5) { say('roast_more'); m.remove(); e._roasting = false; return; }
-    await flyBetween(m.cloneNode(), m, hero, stage, { size: 34, lift: 60, duration: T.slow }); m.remove();
+    await flyBetween(m.cloneNode(), m, hero, scene, { size: 34, lift: 60, duration: T.slow }); m.remove();
+    if (gone()) { e._roasting = false; return; }
     if (k >= 1.4) { say('roast_burnt'); wiggle(hero.firstChild); } else { say('roast_ok'); hop(hero.firstChild); const heart = h('i', 'heart', '❤'); hero.append(heart); setTimeout(() => heart.remove(), 900); }
     e._roasting = false;
   };
@@ -275,6 +276,12 @@ function openGift(gift) {
   if (got !== 'egg') countTo(stage.querySelector('.n-coins'), S.coins);
   setTimeout(() => { if (!gift.isConnected) return; leave(gift, { duration: T.slow }); const n = gift.parentElement?.querySelector('.nest'); if (got === 'egg' && n) { renderNest(n); arrive(n, 0); } }, 1800);
 }
+// 摆件能放的地方：地面上、不挡底部按钮、不压在主英雄身上
+function decorSpot(x, y) {
+  x = Math.max(6, Math.min(94, x)); y = Math.max(55, Math.min(76, y));
+  if (Math.abs(x - 40) < 10 && y > 60) x = x < 40 ? 27 : 53;
+  return [x, y];
+}
 // 摆件：按住拖动可以换地方，松手就记住
 function dragDecor(e, id, scene) {
   e.addEventListener('pointerdown', ev => {
@@ -292,7 +299,10 @@ function dragDecor(e, id, scene) {
       if (u.pointerId !== pid) return;
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); e._pid = null;
       if (e._moved && u.type === 'pointercancel') { e.classList.remove('lifting'); e.style.left = x0 + '%'; e.style.top = y0 + '%'; setTimeout(() => { if (e._gest === gest) e._moved = false; }, 50); return; }
-      if (e._moved) { e.classList.remove('lifting'); e.style.zIndex = Math.round(parseFloat(e.style.top)); (S.decorPos ||= {})[id] = [parseFloat(e.style.left), parseFloat(e.style.top)]; save(); sfx('step'); setTimeout(() => { if (e._gest === gest) e._moved = false; }, 50); }
+      if (e._moved) { e.classList.remove('lifting');
+        const [fx, fy] = decorSpot(parseFloat(e.style.left), parseFloat(e.style.top)); // 别放到英雄脚下点不到的地方
+        if (fx !== parseFloat(e.style.left)) anim(e, [{ translate: `${(parseFloat(e.style.left) - fx) / 100 * scene.offsetWidth}px 0` }, { translate: '0 0' }], { duration: T.base, easing: E.out, channel: 'snap' });
+        Object.assign(e.style, { left: fx + '%', top: fy + '%' }); e.style.zIndex = Math.round(fy); (S.decorPos ||= {})[id] = [parseFloat(e.style.left), parseFloat(e.style.top)]; save(); sfx('step'); setTimeout(() => { if (e._gest === gest) e._moved = false; }, 50); }
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
