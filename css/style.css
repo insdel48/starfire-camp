@@ -648,3 +648,84 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 /* 宠物、石碑、窝、礼物个头小，放在最前一层，不会被帐篷或英雄挡住点不到 */
 .camp-pet, .tablet, .nest, .gift { z-index: 100 !important; }
 .camp-pet.main { z-index: 101 !important; }
+
+/* ===== 动画片段 ===== */
+.reel { position: absolute; inset: 0; z-index: 120; background: #000; overflow: hidden; }
+.reel.vs, .reel.win { background: transparent; }
+.reel-layer { position: absolute; inset: 0; }
+.reel.bars::before, .reel.bars::after { content: ''; position: absolute; left: 0; right: 0; height: 9%; background: #000; z-index: 5; animation: bars .6s var(--e-out) both; }
+.reel.bars::before { top: 0; } .reel.bars::after { bottom: 0; transform-origin: bottom; }
+@keyframes bars { from { transform: scaleY(0); } }
+.reel.win.bars::before, .reel.win.bars::after { height: 7%; }
+.reel-skip { position: absolute; top: 3%; right: 18px; z-index: 6; font-size: 22px; padding: 10px 18px; border-radius: 8px; background: #0008; border: 2px solid #e9d9a8; color: #f3ead2; }
+.reel.shake { animation: shake .5s var(--e-out); }
+.shot { position: absolute; inset: 0; overflow: hidden; }
+.cam { position: absolute; inset: -4%; background-size: cover; background-position: center; transform-origin: 50% 60%; }
+.cam.dark { filter: brightness(.55) saturate(.8) hue-rotate(20deg); }
+.cam.dim { filter: brightness(.38) saturate(.5); }
+.shot .glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 62%, #ffcf5a55, #0000 45%); animation: glow 1.4s var(--e-inout) infinite alternate; }
+.shot .spr { position: absolute; image-rendering: pixelated; } .shot .spr.flip { transform: scaleX(-1); }
+.motes { position: absolute; inset: 0; pointer-events: none; }
+.mote { position: absolute; border-radius: 50%; pointer-events: none; }
+.dragon { position: absolute; left: 25%; top: 8%; width: 70%; filter: drop-shadow(0 0 30px #9a4ad8); }
+.snuff { position: absolute; left: 50%; top: 62%; width: 10%; }
+.shard { position: absolute; left: 50%; top: 52%; width: 60px; filter: drop-shadow(0 0 12px #ffb02a); }
+.mapcam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.mapcam > img:first-child { width: 100%; height: 100%; object-fit: cover; }
+.mshard { position: absolute; width: 64px; filter: drop-shadow(0 0 14px #ffb02a); }
+.shot .rays, .reel .rays { position: absolute; left: 50%; top: 55%; width: 1600px; height: 1600px; margin: -800px; border-radius: 50%; background: repeating-conic-gradient(#ffd24a2a 0 9deg, #0000 9deg 18deg); animation: spin 14s linear infinite; }
+.lineup { position: absolute; left: 50%; bottom: 8%; width: 82%; }
+.film-logo, .ti-logo { position: absolute; left: 50%; top: 9%; transform: translateX(-50%); font-size: 110px; font-weight: 900; color: #ffd24a; letter-spacing: 12px; white-space: nowrap; -webkit-text-stroke: 5px #4a2600; paint-order: stroke; text-shadow: 0 8px 0 #6b3a00, 0 0 50px #ff9a2a99; }
+/* 标题画面 */
+.title-intro { background: #050812; overflow: hidden; }
+.ti-sky, .ti-camp, .ti-fg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.ti-sky { inset: -10% 0 -30% 0; transform-origin: 50% 30%; }
+.ti-camp { inset: auto 0 0 0; aspect-ratio: 3 / 2; background-size: 100% 100%; -webkit-mask-image: linear-gradient(#0000 12%, #000 40%); mask-image: linear-gradient(#0000 12%, #000 40%); }
+.ti-fire { position: absolute; left: 49%; top: 63.5%; width: 7%; transform: translate(-50%, -88%); animation: flick .5s steps(2) infinite alternate; }
+@keyframes flick { to { transform: translate(-50%, -88%) scale(1.06, .94); } }
+.ti-glow { position: absolute; left: 49%; top: 60%; width: 50%; height: 50%; transform: translate(-50%, -50%); background: radial-gradient(#ffb04a44, #0000 60%); pointer-events: none; }
+.ti-fg { transform-origin: 50% 100%; }
+.ti-stars { position: absolute; inset: 0 0 50% 0; }
+.ti-logo { top: 16%; z-index: 3; display: flex; gap: 6px; transform: translateX(-50%); }
+.ti-logo span { position: relative; display: inline-block; }
+.ti-sub { position: absolute; left: 50%; top: 36%; translate: -50% 0; z-index: 3; font-size: 36px; color: #fff3c8; -webkit-text-stroke: 3px #2a1a08; paint-order: stroke; letter-spacing: 6px; }
+.title-intro .play { position: absolute; left: 50%; top: 62%; margin-left: -150px; z-index: 4; }
+.spark-burst { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; box-shadow: 0 0 0 4px #fff6c8, 0 0 40px 20px #ffd24a; animation: sparkb .7s var(--e-out) forwards; pointer-events: none; }
+@keyframes sparkb { from { transform: scale(.2); opacity: 1; } to { transform: scale(6); opacity: 0; } }
+.ti-shoot { position: absolute; left: 8%; top: 10%; width: 160px; height: 3px; background: linear-gradient(90deg, #fff0, #fff); animation: shoot 4s 1.2s var(--e-in) infinite; opacity: 0; z-index: 2; }
+/* 进关卡对峙 */
+.vs-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(.5) blur(2px); }
+.vs-band { position: absolute; left: -4%; right: -4%; top: 38%; height: 24%; background: linear-gradient(90deg, #1d3322ee, #2a4a30ee, #1d3322ee); border-top: 6px solid #e9d9a8; border-bottom: 6px solid #e9d9a8; display: flex; align-items: center; justify-content: center; gap: 30px; }
+.vs-band b { font-size: 64px; color: #ffd24a; -webkit-text-stroke: 4px #3a2200; paint-order: stroke; transform: skewX(12deg); }
+.vs-band span { font-size: 40px; color: #f3ead2; transform: skewX(12deg); }
+.vs-hero, .vs-mon { position: absolute; bottom: 4%; width: 30%; }
+.vs-hero { left: 2%; } .vs-mon { right: 2%; } .vs-mon.boss { width: 36%; }
+.vs-mark { position: absolute; left: 50%; top: 24%; font-size: 120px; font-weight: 900; color: #ff5a3a; -webkit-text-stroke: 6px #fff; paint-order: stroke; font-family: 'Andika', sans-serif; text-shadow: 0 0 40px #ff9a2a; }
+/* 过关 */
+.reel.win .rays { top: 18%; width: 1200px; height: 1200px; margin: -600px; opacity: .9; }
+.win-word { position: absolute; left: 50%; top: 18%; font-size: 120px; font-weight: 900; color: #ffd24a; white-space: nowrap; -webkit-text-stroke: 6px #4a2600; paint-order: stroke; text-shadow: 0 10px 0 #6b3a00, 0 0 60px #ffb02a; }
+.win-stars { position: absolute; left: 50%; top: 31%; translate: -50% 0; display: flex; gap: 20px; }
+.win-stars i { width: 90px; height: 90px; background: url(../assets/img/obj/star.webp) center / contain no-repeat; filter: grayscale(1) brightness(.45); }
+.win-stars i.on { filter: drop-shadow(0 0 16px #ffd24a); }
+.shard-rise { position: absolute; left: 50%; top: 45%; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.shard-rise .pillar { position: absolute; left: 50%; bottom: -200px; width: 160px; margin-left: -80px; height: 700px; background: linear-gradient(#ffd24a00, #ffd24a99 60%, #fff3c8); transform-origin: bottom; border-radius: 80px 80px 0 0; }
+.shard-rise img { position: relative; width: 150px; filter: drop-shadow(0 0 30px #ffb02a); }
+.shard-rise b { position: relative; font-size: 48px; color: #fff3c8; -webkit-text-stroke: 4px #4a2600; paint-order: stroke; white-space: nowrap; }
+/* 前往新区域 */
+.travel { position: absolute; inset: 0; overflow: hidden; }
+.travel img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.tv-word { position: absolute; left: 50%; top: 50%; font-size: 90px; font-weight: 900; color: #ffd24a; white-space: nowrap; -webkit-text-stroke: 6px #4a2600; paint-order: stroke; text-shadow: 0 8px 0 #6b3a00; }
+@media (prefers-reduced-motion: reduce) { .ti-shoot, .shot .rays, .reel .rays { display: none; } }
+
+.reel.win { background: radial-gradient(ellipse at 50% 55%, #0008, #000d 75%); }
+.reel.win .rays { top: 58%; width: 1500px; height: 1500px; margin: -750px; }
+.win-hero { position: absolute; left: 50%; bottom: 6%; width: 34%; filter: drop-shadow(0 0 30px #ffd24a88); }
+.win-word { top: 16%; } .win-stars { top: 27%; }
+.shard-rise { top: 52%; }
+.shot .rays, .reel .rays, .reel.win .rays { margin: 0; transform: translate(-50%, -50%); } /* 旋转动画自带居中，不再额外偏移 */
+
+/* 地图镜头：地图保持 3:2 完整比例居中，碎片坐标和图片对得上 */
+.mapcam { inset: auto; left: 50%; top: 50%; width: max(100%, calc(var(--H, 800px) * 1.5)); aspect-ratio: 3 / 2; translate: -50% -50%; }
+.mapcam > img:first-child { object-fit: fill; }
+.travel img { position: absolute; left: 50%; top: 50%; width: max(100%, calc(var(--H, 800px) * 1.5)); height: auto; aspect-ratio: 3 / 2; object-fit: fill; translate: -50% -50%; }
+.reel-cap { position: absolute; left: 50%; bottom: 10.5%; transform: translateX(-50%); z-index: 6; max-width: 86%; padding: 10px 26px; border-radius: 10px; background: #000b; color: #fff3c8; font-size: 30px; line-height: 1.4; text-align: center; pointer-events: none; }

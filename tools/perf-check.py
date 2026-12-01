@@ -24,10 +24,10 @@ async def main():
         page.on('pageerror', lambda e: errs.append(str(e)))
         await page.add_init_script(PROBE)
         await page.goto(url); await page.wait_for_timeout(1200)
-        await page.click('.play', force=True); await page.wait_for_timeout(1500); await page.evaluate("document.querySelector('.st-skip')?.click()"); await page.wait_for_timeout(1200)
+        await page.evaluate("document.querySelector('.title-intro')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))"); await page.wait_for_timeout(300); await page.click('.play', force=True); await page.wait_for_timeout(1500); await page.evaluate("document.querySelector('.reel-skip')?.click()"); await page.wait_for_timeout(1200)
         await page.click('.campbar .main', force=True); await page.wait_for_timeout(1500)
         await page.click('.node.cur', force=True); await page.wait_for_timeout(800)
-        await page.click('.go-btn', force=True); await page.wait_for_timeout(3000)
+        await page.click('.go-btn', force=True); await page.wait_for_timeout(5500)
         await page.add_script_tag(path='tools/autoplay.js')
         for i in range(5):
             await page.evaluate('__next(%s)' % ('true' if i == 2 else 'false'))

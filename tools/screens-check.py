@@ -23,12 +23,12 @@ async def run(p, name, w, h, engine, reduced=False, scheme='dark'):
     tag = name + ('-reduced' if reduced else '') + ('-light' if scheme == 'light' else '')
     if name == 'portrait':
         await page.screenshot(path=f'{out}/s-{tag}.png'); print(tag, 'rotate tip visible', await page.evaluate("getComputedStyle(document.querySelector('.rotate-tip')).opacity")); await b.close(); return
-    await page.tap('.play', force=True); await page.wait_for_timeout(1500); await page.evaluate("document.querySelector('.st-skip')?.click()"); await page.wait_for_timeout(1200)
+    await page.evaluate("document.querySelector('.title-intro')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))"); await page.wait_for_timeout(300); await page.tap('.play', force=True); await page.wait_for_timeout(1500); await page.evaluate("document.querySelector('.reel-skip')?.click()"); await page.wait_for_timeout(1200)
     ov1 = await page.evaluate(OVERFLOW)
     await page.screenshot(path=f'{out}/s-{tag}-camp.png')
     await page.tap('.campbar .main', force=True); await page.wait_for_timeout(1300)
     await page.tap('.node.cur', force=True); await page.wait_for_timeout(700)
-    await page.tap('.go-btn', force=True); await page.wait_for_timeout(2800)
+    await page.tap('.go-btn', force=True); await page.wait_for_timeout(5200)
     ov2 = await page.evaluate(OVERFLOW)
     await page.screenshot(path=f'{out}/s-{tag}-battle.png')
     print(tag, 'overflow camp', ov1, 'battle', ov2, 'errors', errs[:3])

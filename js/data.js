@@ -364,3 +364,7 @@ zh('special', '拿手好戏！');
 zh('roast_more', '再烤一会儿！按住不要放。');
 zh('roast_ok', '烤好啦，金黄金黄的，真香！');
 zh('roast_burnt', '哎呀，烤焦啦！黑乎乎的，哈哈！');
+zh('heroes_go', '小英雄们，出发！');
+zh('clear0', '过关啦！'); zh('clear1', '赢啦，真厉害！'); zh('clear2', '过关成功！');
+zh('boss_clear', '守关大怪被打败啦！');
+REGIONS.forEach((r, i) => zh('go_r' + i, `前往${r.name}！`));
