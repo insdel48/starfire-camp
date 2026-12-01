@@ -129,6 +129,7 @@ export class Battle {
 
   // 大招：每位英雄不同
   async ultimate(type, color, frac) {
+    if (REDUCED) { this.pose('attack'); sfx('ult'); await this.hurt(frac, true); this.pose('idle'); return; } // 不压暗、不发光、不放特效
     this.stopIdle();
     const dim = this.f.querySelector('.flash'); dim.style.background = '#000';
     const dimA = dim.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 250, fill: 'forwards' });
@@ -161,7 +162,7 @@ export class Battle {
       return;
     }
     this.mpose('hurt');
-    await this.mon.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 480, easing: 'steps(6,end)', fill: 'forwards' }).finished;
+    await this.mon.animate(REDUCED ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: REDUCED ? 160 : 480, easing: REDUCED ? 'linear' : 'steps(6,end)', fill: 'forwards' }).finished.catch(() => {});
     this.f.querySelector('.ms').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' });
     sfx('boom');
     this.burst(this.mon, 90, ['#c77dff', '#7b2cbf', '#e0aaff', '#fff', '#ffd24a'], { speed: 3.2 });
@@ -201,6 +202,7 @@ export class Battle {
     const c = this.center(el), d = document.createElement('div');
     d.className = 'dmg'; d.textContent = text; d.style.color = color; d.style.left = c.x + 'px'; d.style.top = (c.y - c.w * .45) + 'px';
     this.f.append(d);
+    if (REDUCED) { d.style.transform = 'translate(-50%,-60%)'; d.animate([{ opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 700 }).finished.then(() => d.remove()); return; }
     d.animate([{ transform: 'translate(-50%,0) scale(.4)', opacity: 1 }, { transform: 'translate(-50%,-60%) scale(1.3)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-90%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-130%) scale(1)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).finished.then(() => d.remove());
   }
   burst(el, n, colors, o = {}) {

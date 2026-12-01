@@ -305,7 +305,8 @@ img.obj.xs { width: 44px; height: 44px; object-fit: contain; }
 .spot-item { position: absolute; transform: translate(-50%, -50%); }
 .spot-item img { transform-origin: 50% 50%; }
 .spot-item img { width: 100%; display: block; }
-.spot-item.right { animation: pop .4s; filter: drop-shadow(0 0 10px #ffd24a) drop-shadow(0 0 4px #fff); }
+.spot-item.right { filter: drop-shadow(0 0 10px #ffd24a) drop-shadow(0 0 4px #fff); }
+.spot-item.right img { animation: pop var(--t-slow) var(--e-spring); }
 .spot-item.pulse::after { content: ''; position: absolute; inset: -40%; border-radius: 50%; border: 6px dashed #ffd24a; animation: spin-only 4s linear infinite; }
 @keyframes spin-only { to { transform: rotate(360deg); } }
 .tpl-spot .qbox, .qbox.tpl-spot { gap: 8px; }
@@ -497,3 +498,10 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 /* 靠 transform 定位的按钮不用“按下缩小”（会带着定位一起缩，位置抖一下）；它们点了自己会跳一下 */
 .camp-pet:active, .camp-hero:active, .deco:active, .tablet:active, .node:active, .ult-btn:active { scale: none; }
 .node:active { filter: brightness(1.12); }
+
+.pool .ph { width: 126px; height: 126px; flex: none; }
+.slots.letter ~ .pool .ph { width: 110px; height: 110px; }
+/* 拼完音节：带声调的结果出现在方块池的位置上（池子淡出），上面的内容不挪动 */
+.tpl-slots .answers { position: relative; }
+.py-result { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; display: grid; place-items: center; background: #f4e6c4; }
+.qbox.solved .pool { opacity: 0; transition: opacity var(--t-base) var(--e-out); }

@@ -13,9 +13,11 @@ const DEMO = { choice: 'demo_tap', keypad: 'demo_key', slots: 'demo_slot', pair:
 // hooks: wrong(n) 答错时战斗区演出；idle() 久未操作
 export async function runQuestion(q, panel, hooks) {
   window.__q = q; // 方便自动化试玩
+  if (hooks.signal?.aborted) return { mistakes: 0, aborted: true };
   // 上一题往下淡出，新题从下面浮上来
   const old = panel.querySelector('.qbox');
   if (old) await leave(old, { to: 'down', duration: T.fast });
+  if (hooks.signal?.aborted) return { mistakes: 0, aborted: true }; // 换题过渡中退出
   panel.innerHTML = '';
   const box = h('div', `qbox tpl-${q.tpl} kind-${q.kind}`);
   const speaker = h('button', 'speaker', '<i></i>');
@@ -28,6 +30,7 @@ export async function runQuestion(q, panel, hooks) {
   let mistakes = 0, solved = false, idleT;
   const playPrompt = async (slow) => {
     await say([...q.voice, ...(q.readout && mistakes >= 1 ? q.readout : [])], { rate: slow ? 0.85 : 1 });
+    if (!box.isConnected || solved) return;
     if (q.sound) await instrument(q.sound, INST_NOTES[q.sound]);
     if (q.pitch) { // 播第一个音时“1”亮，第二个音时“2”亮
       const cards = ans.querySelectorAll('.card');
@@ -56,17 +59,19 @@ export async function runQuestion(q, panel, hooks) {
   };
 
   const run = { choice, keypad, slots, pair, spot, grid, seq, mix }[q.tpl];
-  let aborted = false;
+  let aborted = false, onAbort;
   const done = new Promise(res => {
     run(q, api, () => { solved = true; clearTimeout(idleT); res(); });
     // 退出战斗：结束等待、解绑、停掉计时
-    hooks.signal?.addEventListener('abort', () => { aborted = solved = true; clearTimeout(idleT); res(); }, { once: true });
+    onAbort = () => { aborted = solved = true; clearTimeout(idleT); res(); };
+    hooks.signal?.addEventListener('abort', onAbort, { once: true });
   });
   // 先读题，第一次见到这种玩法时演示一下
   const first = !S.seenTpl[q.tpl];
   enter(stem, { from: 'up', duration: T.base });
   stagger(ans.querySelectorAll('.card, .block, .slot, .pc, .paint, .pot, .mush, .scene, .symgrid, .keypad'), { from: 'up', delay: 60 });
   playPrompt().then(async () => {
+    if (!box.isConnected || aborted) return;
     api.afterPrompt?.();
     if (q.autoRead && q.options) for (const [i, o] of q.options.entries()) {
       if (solved) break; const c = ans.children[i]; c?.classList.add('reading'); await say(o.say); c?.classList.remove('reading');
@@ -75,6 +80,7 @@ export async function runQuestion(q, panel, hooks) {
   });
   resetIdle();
   await done;
+  hooks.signal?.removeEventListener('abort', onAbort);
   voiceBus.removeEventListener('start', onStart); voiceBus.removeEventListener('end', onEnd); onEnd();
   if (aborted) return { mistakes, aborted: true };
   box.classList.add('solved');
@@ -140,13 +146,12 @@ function keypad(q, api, solve) {
     if (!val || judging || fell) return;
     judging = true;
     if (Number(val) === q.answer) { sfx('ok'); boxEl()?.classList.add('right'); pad.classList.add('spent'); solve(); return; } // 键盘淡掉但留着位置，算式不挪动
-    const wrongP = api.wrong(boxEl());
-    await new Promise(r => setTimeout(r, T.slow)); // 摇完就清空，可以马上重新输入
+    api.wrong(boxEl());
+    const m = api.mistakes; if (m >= 2) fell = true; // 第二次错：键盘不再接受输入
+    await new Promise(r => setTimeout(r, T.slow)); // 摇完就清空
     val = ''; show(); go.disabled = true; judging = false;
-    const m = await wrongP;
-    if (fell || !api.box.isConnected) return;
+    if (!api.box.isConnected) return;
     if (m >= 2) { // 换成 3 个大选项
-      fell = true;
       await leave(pad, { duration: T.fast });
       const opts = { ...q, tpl: 'choice', options: q.fallback.map(v => ({ val: v, html: `<span class="num">${v}</span>` })) };
       api.ans.classList.add('fallback'); // 选项就出现在原来键盘的位置，题目不挪动
@@ -169,16 +174,19 @@ function slots(q, api, solve) {
   const blocks = q.blocks.map(b => {
     const e = h('button', 'block ' + (q.slotClass || ''), b.html); e.dataset.val = b.val; e._b = b;
     e.onclick = () => { if (e._drag) return; place(e); };
-    enableDrag(e, (x, y) => { const s = slotEls.find(s => hit(s, x, y)); if (s && e.parentElement === pool) place(e, s); else if (s && e.parentElement !== s && !s.querySelector('.block')) flip(e, () => { e.style.transform = ''; s.append(e); }); else if (!s && e.parentElement !== pool) flip(e, () => { e.style.transform = ''; pool.append(e); check(); }); else snapBack(e); });
+    enableDrag(e, (x, y) => { const s = slotEls.find(s => hit(s, x, y)); if (s && e.parentElement === pool) place(e, s); else if (s && e.parentElement !== s && !s.querySelector('.block')) { fromPool(e, s); check(); } else if (!s && e.parentElement !== pool) { toPool(e); check(); } else snapBack(e); });
     pool.append(e); return e;
   });
+  // 方块离开池子时原地留一个同样大的空位，别的方块不挪；回来时回到自己的空位
+  const fromPool = (e, slot) => flip(e, () => { if (e.parentElement === pool) { const ph = h('span', 'ph'); e._home = ph; e.before(ph); } e.style.transform = ''; slot.append(e); });
+  const toPool = e => flip(e, () => { e.style.transform = ''; if (e._home?.isConnected) { e._home.replaceWith(e); e._home = null; } else pool.append(e); });
   function place(e, target) {
     if (api.box.classList.contains('solved')) return;
     sfx('pop');
-    if (e.parentElement !== pool) { flip(e, () => pool.append(e)); check(); return; } // 点已放好的方块：飞回去
+    if (e.parentElement !== pool) { toPool(e); check(); return; } // 点已放好的方块：飞回去
     const s = target && !target.querySelector('.block') ? target : slotEls.find(s => !s.querySelector('.block'));
     if (!s) { snapBack(e); return; }
-    flip(e, () => { e.style.transform = ''; s.append(e); }); check();
+    fromPool(e, s); check();
   }
   async function check() {
     const filled = slotEls.every(s => s.querySelector('.block'));
@@ -189,7 +197,7 @@ function slots(q, api, solve) {
     const vals = slotEls.map(s => s.querySelector('.block')?.dataset.val);
     if (vals.every((v, i) => v === q.answer[i])) { sfx('ok'); slotEls.forEach(s => s.classList.add('right')); go?.remove(); blocks.forEach(b => b.disabled = true); solve(); return; }
     // 放错的退回
-    slotEls.forEach((s, i) => { const b = s.querySelector('.block'); if (b && b.dataset.val !== q.answer[i]) { b.classList.add('shake'); setTimeout(() => { b.classList.remove('shake'); flip(b, () => pool.append(b)); if (go) go.disabled = true; }, T.slow); } });
+    slotEls.forEach((s, i) => { const b = s.querySelector('.block'); if (b && b.dataset.val !== q.answer[i]) { b.classList.add('shake'); setTimeout(() => { b.classList.remove('shake'); toPool(b); if (go) go.disabled = true; }, T.slow); } });
     const m = await api.wrong();
     if (m >= 2) guide(m);
   }
@@ -197,10 +205,10 @@ function slots(q, api, solve) {
     const i = slotEls.findIndex(s => !s.querySelector('.block') || s.querySelector('.block').dataset.val !== q.answer[slotEls.indexOf(s)]);
     if (i < 0) return;
     if (m >= 3) {
-      slotEls.forEach((s, k) => { if (k < n - 1 && !s.querySelector('.block')) { const b = [...pool.children].find(b => b.dataset.val === q.answer[k]); if (b) flip(b, () => s.append(b)); } });
+      slotEls.forEach((s, k) => { if (k < n - 1 && !s.querySelector('.block')) { const b = [...pool.querySelectorAll('.block')].find(b => b.dataset.val === q.answer[k]); if (b) fromPool(b, s); } });
     }
     const k = slotEls.findIndex(s => !s.querySelector('.block'));
-    const b = [...pool.children].find(b => b.dataset.val === q.answer[k]);
+    const b = [...pool.querySelectorAll('.block')].find(b => b.dataset.val === q.answer[k]);
     b?.classList.add('glow');
   }
   if (go) { go.disabled = true; go.onclick = judge; }
@@ -211,14 +219,16 @@ function slots(q, api, solve) {
 function enableDrag(el, onDrop) {
   let sx, sy, moved = false;
   el.addEventListener('pointerdown', e => {
-    if (el.closest('.solved')) return;
+    if (el.closest('.solved') || el._pid != null) return;
     sx = e.clientX; sy = e.clientY; moved = false; el._drag = false;
     const stageScale = scaleOf(document.getElementById('stage'));
     // 正在飞的方块被按住：从它此刻的位置接着拖
-    const cur = el.getAnimations().find(a => a.playState === 'running'); if (cur) { try { cur.commitStyles(); } catch {} cur.cancel(); }
-    const m0 = new DOMMatrix(getComputedStyle(el).transform === 'none' ? undefined : getComputedStyle(el).transform); const ox = m0.m41, oy = m0.m42;
+    const cs = getComputedStyle(el).transform; // 先读屏幕上此刻的样子，再停掉飞行
+    el.getAnimations().forEach(a => a.cancel());
+    const m0 = new DOMMatrix(cs === 'none' ? undefined : cs); const ox = m0.m41, oy = m0.m42;
+    el.style.transform = cs === 'none' ? '' : `translate(${ox}px,${oy}px)`;
     try { el.setPointerCapture(e.pointerId); } catch {}
-    const id = e.pointerId;
+    const id = e.pointerId; el._pid = id;
     const move = ev => {
       if (ev.pointerId !== id) return;
       const dx = ev.clientX - sx, dy = ev.clientY - sy;
@@ -229,13 +239,13 @@ function enableDrag(el, onDrop) {
     };
     const up = ev => {
       if (ev.pointerId !== id) return;
-      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); el.removeEventListener('lostpointercapture', up); el._pid = null;
       el.classList.remove('dragging');
       if (moved && ev.type === 'pointerup' && el.isConnected) { onDrop(ev.clientX, ev.clientY); setTimeout(() => (el._drag = false), 50); }
       else if (moved) { snapBack(el); setTimeout(() => (el._drag = false), 50); }
       else el.style.transform = '';
     };
-    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+    addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
   });
 }
 function snapBack(el) {

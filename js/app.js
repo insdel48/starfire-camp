@@ -31,12 +31,12 @@ async function show(el, kind = 'fade') {
   // 上一次切换还没完：除了眼前正显示的那页，其余（还没显示出来的、正在退场的）全部收掉
   stage.querySelectorAll('.screen').forEach(s => { if (s !== visible) s.remove(); });
   stage.querySelectorAll('.modal').forEach(m => { m._cancelled = true; m.remove(); }); // 切页带走的弹窗不再执行关闭回调
-  if (visible) visible.classList.add('leaving'); // 旧页立刻不能再点
+  if (visible) { visible.classList.add('leaving'); visible.inert = true; } // 旧页立刻不能再点
   screen = el;
-  el.style.opacity = 0; stage.append(el);
+  el.style.opacity = 0; el.inert = true; el.style.pointerEvents = 'none'; stage.append(el);
   await ready(el);
   if (token !== showToken) return;
-  el.style.opacity = '';
+  el.style.opacity = ''; el.inert = false; el.style.pointerEvents = '';
   const [inF, outF] = SHOW[kind] || SHOW.fade;
   const old = visible; visible = el;
   if (old && old.isConnected) anim(old, outF, { duration: T.base, easing: E.in, fill: 'forwards' }).then(() => old.remove());
@@ -206,7 +206,7 @@ function practicePicker() {
   const grid = h('div', 'subj-grid');
   const m = modal('practice', grid);
   for (const [k, name, glyph] of SUBJ) {
-    const b = btn('subj-card s-' + k, `<span class="glyph">${glyph}</span><b>${name}</b>`, () => { closeModal(m); practice(k); say('sub_' + k); });
+    const b = btn('subj-card s-' + k, `<span class="glyph">${glyph}</span><b>${name}</b>`, () => { say('sub_' + k); closeModal(m, () => practice(k)); });
     grid.append(b);
   }
   stagger(grid.children, { from: 'up' });
@@ -217,14 +217,15 @@ function partners(tab = 'hero') {
   say('partner');
   const body = h('div', 'pbody');
   const tabs = h('div', 'tabs');
+  let refreshT;
   const before = JSON.stringify([S.hero, S.pet, S.pets, S.decor]);
   // 关掉时：什么都没换就不动营地；换了英雄、宠物或买了东西才刷新
-  const m = modal('partners', [tabs, body], () => { if (JSON.stringify([S.hero, S.pet, S.pets, S.decor]) !== before) camp(false, 'fade'); });
+  const m = modal('partners', [tabs, body], () => { clearTimeout(refreshT); if (JSON.stringify([S.hero, S.pet, S.pets, S.decor]) !== before) camp(false, 'fade'); });
   const T = [['hero', '英雄'], ['pet', '宠物小摊'], ['badge', '徽章']];
-  let refreshT;
   const render = t => {
     if (!tabs.children.length) T.forEach(([k, n]) => { const b = btn('tab', n, () => render(k)); b.dataset.k = k; tabs.append(b); });
     tabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.k === t));
+    clearTimeout(refreshT);
     const same = body.dataset.t === t; body.dataset.t = t;
     body.innerHTML = '';
     if (!same) anim(body, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: T.base, easing: E.out });
@@ -242,6 +243,7 @@ function partners(tab = 'hero') {
       for (const p of D.PETS) {
         const own = S.pets.includes(p.id);
         const c = btn('pcard' + (S.pet === p.id ? ' on' : ''), `<img src="assets/img/pet/${p.id}.webp" alt=""><b>${p.name}</b>${own ? '' : `<span class="price">${coinIcon}${p.price}</span>`}`, () => {
+          if (c._bought) return;
           if (S.pets.includes(p.id)) { S.pet = S.pet === p.id ? null : p.id; save(); say(S.pet ? 'pet_' + p.id : 'pet_pick');
             body.querySelectorAll('.pcard').forEach(x => x.classList.toggle('on', x === c && !!S.pet)); hop(c.firstChild); return; }
           buy(p.price, () => { S.pets.push(p.id); S.pet = p.id; }, c);
@@ -266,8 +268,10 @@ function partners(tab = 'hero') {
     countTo(line, S.coins);
     // 价签换成“已拥有”：价签缩走，卡片亮起来
     const price$ = card.querySelector('.price'); if (price$) leave(price$, { duration: T.fast });
-    card.classList.add('on'); hop(card.firstChild);
-    clearTimeout(refreshT); refreshT = setTimeout(() => body.dataset.t === 'pet' && render('pet'), T.slow + 120); // 换成已拥有的卡片（同一页不再淡入）
+    if (card.querySelector('img[src*="/pet/"]')) body.querySelectorAll('.pcard').forEach(x => x.querySelector('img[src*="/pet/"]') && x.classList.toggle('on', x === card));
+    else card.classList.add('on');
+    hop(card.firstChild);
+    clearTimeout(refreshT); refreshT = setTimeout(() => body.isConnected && body.dataset.t === 'pet' && render('pet'), T.slow + 120); // 换成已拥有的卡片（同一页不再淡入）
   }
   render(typeof tab === 'string' ? tab : 'hero');
   stagger(body.children, { from: 'up' });
@@ -347,7 +351,7 @@ function levelPopup(r, l, node) {
     h('div', 'lv-title', `${rg.name} · ${l + 1}`),
     h('div', 'lv-mon', `<img src="${chr(mon)}" alt="">`),
     h('div', 'lv-stars', [0, 1, 2].map(i => `<i class="${i < st ? 'on' : ''}"></i>`).join('')),
-    btn('big-btn main go-btn', `<img src="${D.img('signpost')}" alt=""><b>出发！</b>`, () => { closeModal(m); runLevel(r, l); }),
+    btn('big-btn main go-btn', `<img src="${D.img('signpost')}" alt=""><b>出发！</b>`, () => closeModal(m, () => runLevel(r, l))),
   ]);
   if (node) originFrom(m.firstChild, node);
 }
@@ -446,6 +450,7 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
         if (quit) return;
         if (step.kind === 'chest') say('treasure'); else if (step !== plan[0]) say(step.kind === 'boss' ? 'boss_angry' : 'next_mon');
         await B.spawn(step.mon, { kind: step.kind, hue: step.hue });
+        if (quit) return;
         const n = step.subs.length;
         for (let i = 0; i < n; i++) {
           if (quit) return;
@@ -457,6 +462,7 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
           const res = await runQuestion(q, panel, { wrong: () => B.monsterAttack(), idle: () => B.wave(), signal: stop.signal });
           if (quit || res.aborted) return;
           await B.settle();
+          if (quit) return; // 反击演完时可能已经退出：不再记分、不再推进
           const ok = res.mistakes === 0;
           record(subj, q.kp, ok); if (!ok) bad++;
           goalProgress(subj === 'py' ? 'py' : 'ok');
@@ -469,16 +475,18 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
           if (energy >= 3) {
             B.ultBtn.hidden = false; say('ult_ready');
             anim(B.ultBtn, [{ transform: 'translateX(-50%) scale(0)', opacity: 0 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: T.slow, easing: E.spring, channel: 'show' });
-            await new Promise(ok2 => { stop.signal.addEventListener('abort', ok2, { once: true }); B.ultBtn.onclick = () => { B.ultBtn.onclick = null; sfx('tap');
+            await new Promise(ok2 => { if (stop.signal.aborted) return ok2(); stop.signal.addEventListener('abort', () => { B.ultBtn.onclick = null; ok2(); }, { once: true }); B.ultBtn.onclick = () => { B.ultBtn.onclick = null; sfx('tap');
               anim(B.ultBtn, [{ transform: 'translateX(-50%) scale(1)', opacity: 1 }, { transform: 'translateX(-50%) scale(1.4)', opacity: 0 }], { duration: T.fast, easing: E.in, fill: 'forwards', channel: 'show' })
                 .then(() => { B.ultBtn.hidden = true; B.ultBtn.getAnimations().forEach(a => a.cancel()); }); ok2(); }; });
             if (quit) return;
             energy = 0; B.setEnergy(0);
             await B.ultimate(hero.ult, hero.color, frac);
           } else await B.attack(frac);
+          if (quit) return;
           if (step.kind === 'boss' && frac <= .5 && frac + 1 / n > .5) await B.rage();
           if (frac <= 0) await B.defeat();
           await wait(250);
+          if (quit) return;
         }
       }
       S.energy = energy; save();

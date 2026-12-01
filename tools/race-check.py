@@ -56,7 +56,18 @@ async def main():
           const op = getComputedStyle(out).opacity, txt = out.textContent; out.click(); await w(900);
           return {{ op, txt, screens: [...document.querySelectorAll('.screen')].map(s => s.className) }}; }}""")
         print('4 暂停退出', r)
-        await page.wait_for_timeout(3000)
+        # 5 答错后反击还没演完就退出：不能再记分、不能再出现大招按钮
+        r = await page.evaluate(f"""async () => {{ const w = {W}; const m = await import('/js/store.js');
+          document.querySelector('.node.cur').click(); await w(600); document.querySelector('.go-btn').click(); await w(2800);
+          while (!document.querySelector('.qbox:not(.solved) .card')) {{ await __solve(false); await w(2500); }}
+          const n0 = Object.values(m.S.stats).reduce((a, x) => a + x.n, 0);
+          const q = window.__q; const cs = [...document.querySelectorAll('.qbox .card')];
+          cs.find(c => c.dataset.val !== String(q.answer)).click(); await w(200); cs.find(c => c.dataset.val === String(q.answer))?.click();
+          document.querySelector('.pause').click(); await w(120); const out = document.querySelector('.pause-m .small-btn'); out.click(); out.click();
+          await w(3500);
+          return {{ before: n0, after: Object.values(m.S.stats).reduce((a, x) => a + x.n, 0), battle: !!document.querySelector('.battle-screen'), ult: !!document.querySelector('.ult-btn:not([hidden])') }}; }}""")
+        print('5 反击中退出', r)
+        await page.wait_for_timeout(1000)
         print('错误', errs[:5])
         await b.close()
 asyncio.run(main())
