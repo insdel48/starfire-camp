@@ -5,7 +5,11 @@ import { T, E, REDUCED, anim } from './motion.js';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const chr = (id, pose) => `assets/img/chr/${id}_${pose}.webp`;
-const play = (el, kf, opt) => el.animate(kf, { fill: 'forwards', ...opt }).finished;
+// 动作播放：被取消也算播完（不会让战斗流程卡死）；减少动态效果时只保留透明度变化
+const play = (el, kf, opt) => {
+  if (REDUCED) { if (!kf.every(f => Object.keys(f).every(k => k === 'opacity' || k === 'offset'))) return Promise.resolve(); opt = { ...opt, duration: 100 }; }
+  return el.animate(kf, { fill: 'forwards', ...opt }).finished.catch(() => {});
+};
 
 export class Battle {
   constructor(root) {
@@ -30,9 +34,11 @@ export class Battle {
     this.canvas = root.querySelector('.fx'); this.ctx = this.canvas.getContext('2d');
     this.parts = []; this.idleAnims = [];
     this.loop = this.loop.bind(this); this.looping = false;
-    new ResizeObserver(() => this.resize()).observe(this.f); this.resize();
+    this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.f); this.resize();
   }
-  destroy() { this.dead = true; }
+  destroy() { this.dead = true; this.ro.disconnect(); this.stopIdle(); }
+  // 等正在进行的怪物反击演完（答错后马上答对时，先演完反击再出招）
+  settle() { return this.monPromise || Promise.resolve(); }
   resize() { this.canvas.width = Math.round(this.f.offsetWidth / 3); this.canvas.height = Math.round(this.f.offsetHeight / 3); }
   setBg(bg) { this.f.style.backgroundImage = `url(assets/img/bg/${bg}.webp)`; }
   setHero(id) { this.heroId = id; this.pose('idle'); this.idle(); }
@@ -50,6 +56,7 @@ export class Battle {
 
   idle() {
     this.idleAnims.forEach(a => a.cancel());
+    if (REDUCED || this.dead) { this.idleAnims = []; return; }
     this.idleAnims = [
       this.hero.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.03,.96)' }, { transform: 'scale(1,1)' }], { duration: 1100, iterations: Infinity, easing: 'steps(4,end)' }),
       this.mon.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.05,.94)' }, { transform: 'scale(.97,1.04)' }, { transform: 'scale(1,1)' }], { duration: 1000, iterations: Infinity, easing: 'steps(6,end)' }),
@@ -101,8 +108,9 @@ export class Battle {
 
   // 答错：怪物扑过来，英雄举盾挡住（不扣血）
   async monsterAttack() {
-    if (this.monBusy) return; this.monBusy = this.busy = true;
-    try { await this._monsterAttack(); } finally { this.monBusy = this.busy = false; }
+    if (this.monBusy) return this.monPromise; this.monBusy = this.busy = true;
+    this.monPromise = this._monsterAttack().finally(() => { this.monBusy = this.busy = false; this.monPromise = null; });
+    return this.monPromise;
   }
   async _monsterAttack() {
     if (this.kind === 'chest') { await play(this.mon, [{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], { duration: 400, fill: 'none' }); return; }
@@ -180,7 +188,7 @@ export class Battle {
     return this.f.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${-p}px,${p / 2}px)` }, { transform: `translate(${p}px,${-p / 2}px)` }, { transform: `translate(${-p / 2}px,${-p / 2}px)` }, { transform: `translate(${p / 2}px,${p / 2}px)` }, { transform: 'translate(0,0)' }], { duration: dur, easing: 'steps(6,end)' }).finished;
   }
   flashScreen(color, dur = 160, peak = .5) { if (REDUCED) return Promise.resolve(); const f = this.f.querySelector('.flash'); f.style.background = color; return f.animate([{ opacity: peak }, { opacity: 0 }], { duration: dur }).finished; }
-  hitFlash(el) { return el.animate([{ filter: 'brightness(4) saturate(0)' }, { filter: 'none' }, { filter: 'brightness(4) saturate(0)' }, { filter: 'none' }], { duration: 220, easing: 'steps(4,end)' }).finished; }
+  hitFlash(el) { if (REDUCED) return Promise.resolve(); return el.animate([{ filter: 'brightness(4) saturate(0)' }, { filter: 'none' }, { filter: 'brightness(4) saturate(0)' }, { filter: 'none' }], { duration: 220, easing: 'steps(4,end)' }).finished; }
   shield() {
     const s = document.createElement('div'); s.className = 'shield'; const c = this.center(this.hero);
     s.style.left = c.x + 'px'; s.style.top = c.y + 'px'; this.f.append(s); setTimeout(() => s.remove(), 700);
@@ -196,6 +204,7 @@ export class Battle {
     d.animate([{ transform: 'translate(-50%,0) scale(.4)', opacity: 1 }, { transform: 'translate(-50%,-60%) scale(1.3)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-90%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-130%) scale(1)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).finished.then(() => d.remove());
   }
   burst(el, n, colors, o = {}) {
+    if (REDUCED) return;
     const c = this.center(el);
     for (let i = 0; i < n; i++) {
       const ang = o.up ? (-Math.PI / 2 + (Math.random() - .5) * 1.8) : Math.random() * Math.PI * 2;

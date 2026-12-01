@@ -56,7 +56,12 @@ export async function runQuestion(q, panel, hooks) {
   };
 
   const run = { choice, keypad, slots, pair, spot, grid, seq, mix }[q.tpl];
-  const done = new Promise(res => run(q, api, () => { solved = true; clearTimeout(idleT); res(); }));
+  let aborted = false;
+  const done = new Promise(res => {
+    run(q, api, () => { solved = true; clearTimeout(idleT); res(); });
+    // 退出战斗：结束等待、解绑、停掉计时
+    hooks.signal?.addEventListener('abort', () => { aborted = solved = true; clearTimeout(idleT); res(); }, { once: true });
+  });
   // 先读题，第一次见到这种玩法时演示一下
   const first = !S.seenTpl[q.tpl];
   enter(stem, { from: 'up', duration: T.base });
@@ -71,6 +76,7 @@ export async function runQuestion(q, panel, hooks) {
   resetIdle();
   await done;
   voiceBus.removeEventListener('start', onStart); voiceBus.removeEventListener('end', onEnd); onEnd();
+  if (aborted) return { mistakes, aborted: true };
   box.classList.add('solved');
   q.done?.(box); const res$ = box.querySelector('.py-result'); if (res$) enter(res$, { from: 'scale', duration: T.slow });
   if (q.fx) { q.fx(box); await new Promise(r => setTimeout(r, REDUCED ? 300 : 1000)); } // 让孩子看清实验结果
@@ -119,25 +125,28 @@ function choice(q, api, solve) {
 
 // ---------- B 数字键盘 ----------
 function keypad(q, api, solve) {
-  let val = '';
+  let val = '', judging = false, fell = false;
   const boxEl = () => api.stem.querySelector('.box');
   const show = () => { const b = boxEl(); if (b) { b.textContent = val || '?'; b.classList.toggle('typed', !!val); anim(b, [{ transform: 'scale(1.12)' }, { transform: 'none' }], { duration: T.fast, easing: E.out, channel: 'type' }); } };
   const pad = h('div', 'keypad');
   const go = h('button', 'go', GO_HTML);
   for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0']) {
     const b = h('button', 'key' + (k === '⌫' ? ' bs' : ''), k);
-    b.onclick = () => { sfx('tap'); if (k === '⌫') val = val.slice(0, -1); else if (val.length < 2 || (val === '10' && k === '0')) val = (val === '0' ? '' : val) + k; show(); enableGo(go, !!val); };
+    b.onclick = () => { if (judging || fell) return; sfx('tap'); if (k === '⌫') val = val.slice(0, -1); else if (val.length < 2 || (val === '10' && k === '0')) val = (val === '0' ? '' : val) + k; show(); enableGo(go, !!val); };
     pad.append(b);
   }
   go.disabled = true;
   go.onclick = async () => {
-    if (!val) return;
+    if (!val || judging || fell) return;
+    judging = true;
     if (Number(val) === q.answer) { sfx('ok'); boxEl()?.classList.add('right'); pad.classList.add('spent'); solve(); return; } // 键盘淡掉但留着位置，算式不挪动
     const wrongP = api.wrong(boxEl());
     await new Promise(r => setTimeout(r, T.slow)); // 摇完就清空，可以马上重新输入
-    val = ''; show(); go.disabled = true;
+    val = ''; show(); go.disabled = true; judging = false;
     const m = await wrongP;
+    if (fell || !api.box.isConnected) return;
     if (m >= 2) { // 换成 3 个大选项
+      fell = true;
       await leave(pad, { duration: T.fast });
       const opts = { ...q, tpl: 'choice', options: q.fallback.map(v => ({ val: v, html: `<span class="num">${v}</span>` })) };
       api.ans.classList.add('fallback'); // 选项就出现在原来键盘的位置，题目不挪动
@@ -209,7 +218,9 @@ function enableDrag(el, onDrop) {
     const cur = el.getAnimations().find(a => a.playState === 'running'); if (cur) { try { cur.commitStyles(); } catch {} cur.cancel(); }
     const m0 = new DOMMatrix(getComputedStyle(el).transform === 'none' ? undefined : getComputedStyle(el).transform); const ox = m0.m41, oy = m0.m42;
     try { el.setPointerCapture(e.pointerId); } catch {}
+    const id = e.pointerId;
     const move = ev => {
+      if (ev.pointerId !== id) return;
       const dx = ev.clientX - sx, dy = ev.clientY - sy;
       if (!moved && Math.hypot(dx, dy) < 12) return;
       moved = true; el._drag = true; el.classList.add('dragging');
@@ -217,9 +228,12 @@ function enableDrag(el, onDrop) {
       el.style.transform = `translate(${ox + dx / sc}px,${oy + dy / sc}px) scale(1.06)`;
     };
     const up = ev => {
+      if (ev.pointerId !== id) return;
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
       el.classList.remove('dragging');
-      if (moved) { onDrop(ev.clientX, ev.clientY); setTimeout(() => (el._drag = false), 50); } else el.style.transform = '';
+      if (moved && ev.type === 'pointerup' && el.isConnected) { onDrop(ev.clientX, ev.clientY); setTimeout(() => (el._drag = false), 50); }
+      else if (moved) { snapBack(el); setTimeout(() => (el._drag = false), 50); }
+      else el.style.transform = '';
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
@@ -289,7 +303,7 @@ function spot(q, api, solve) {
       if (api.box.classList.contains('solved')) return;
       if (odd) { it.classList.add('right'); sfx('ok'); solve(); return; }
       if (api.mistakes >= 3) return;
-      const m = await api.wrong(it);
+      const m = await api.wrong(it.firstChild);
       if (m >= 2) it.parentElement.querySelectorAll('.spot-item')[items.length - 1].classList.add(m >= 3 ? 'glow' : 'pulse');
     };
     scene.append(it);

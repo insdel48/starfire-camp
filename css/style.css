@@ -43,7 +43,7 @@ button:disabled { cursor: default; }
 .deco, .camp-hero, .camp-pet, .tablet { position: absolute; transform: translate(-50%, -100%); }
 .deco img, .camp-hero img, .camp-pet img, .tablet > img { width: 100%; display: block; }
 .camp-hero { filter: drop-shadow(0 6px 0 #0006); }
-.camp-hero.flip img { transform: scaleX(-1); }
+.camp-hero.flip { transform: translate(-50%, -100%) scaleX(-1); } /* 镜像放在外层，点了跳一下不会翻回来 */
 .camp-hero.main { z-index: 3; animation: idlebob 1.2s steps(4) infinite; }
 @keyframes idlebob { 50% { transform: translate(-50%, -100%) scale(1.03, .97); } }
 .camp-pet { width: 7%; z-index: 2; }
@@ -302,7 +302,8 @@ img.obj.xs { width: 44px; height: 44px; object-fit: contain; }
 .icon-sink { color: #3c7ae8; } .icon-float { color: #46b84a; } .icon-yes { color: #2a8a14; } .icon-no { color: #c8322a; }
 .magnet { font-size: 110px; }
 .scene { position: relative; width: 760px; height: 380px; background-size: cover; background-position: center; border: 5px solid #3a2a14; border-radius: 10px; }
-.spot-item { position: absolute; translate: -50% -50%; }
+.spot-item { position: absolute; transform: translate(-50%, -50%); }
+.spot-item img { transform-origin: 50% 50%; }
 .spot-item img { width: 100%; display: block; }
 .spot-item.right { animation: pop .4s; filter: drop-shadow(0 0 10px #ffd24a) drop-shadow(0 0 4px #fff); }
 .spot-item.pulse::after { content: ''; position: absolute; inset: -40%; border-radius: 50%; border: 6px dashed #ffd24a; animation: spin-only 4s linear infinite; }
@@ -452,8 +453,8 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 .speaker.talking::after { animation: talk 1.1s var(--e-out) infinite; }
 @keyframes talk { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
 .tab, .segb, .kp, .pcard { transition: background-color var(--t-fast) var(--e-out), border-color var(--t-fast) var(--e-out), box-shadow var(--t-fast) var(--e-out), color var(--t-fast) var(--e-out), scale var(--t-fast) var(--e-out); }
-.bar-row i b { transition: width var(--t-slow) var(--e-out); }
-.goals i b { transition: width var(--t-slow) var(--e-out); }
+.bar-row i b { width: 100%; transform-origin: left; transition: transform var(--t-slow) var(--e-out); }
+.goals i b { width: 100%; transform-origin: left; transition: transform var(--t-slow) var(--e-out); }
 .cell.r { transition: background-color var(--t-fast) var(--e-out), scale var(--t-fast) var(--e-out); }
 .rotate-tip { transition: opacity var(--t-base) var(--e-out); }
 .ult-btn { animation: none; }
@@ -489,7 +490,7 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 
 /* 提示出现在题目下方的空位里，题目本身不被挤动 */
 .tpl-keypad .stem { position: relative; }
-.tpl-keypad .stem .dots { position: absolute; top: calc(100% + 14px); left: 50%; translate: -50% 0; }
+.tpl-keypad .stem .dots { position: absolute; top: calc(100% + 14px); left: 0; right: 0; justify-content: center; }
 
 .keypad { transition: opacity var(--t-base) var(--e-out); }
 .keypad.spent { opacity: 0; pointer-events: none; }

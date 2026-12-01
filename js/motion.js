@@ -22,12 +22,21 @@ export function anim(el, frames, opts = {}) {
   const { channel = 'main', decor = false, ...o } = opts;
   if (REDUCED && decor) return Promise.resolve();
   if (REDUCED) { // 只保留首尾、不位移，时间压到很短
-    frames = [frames[0], frames[frames.length - 1]].map(f => { const { transform, ...rest } = f; return Object.keys(rest).length ? rest : { opacity: f.opacity ?? 1 }; });
+    frames = [frames[0], frames[frames.length - 1]].map(f => { const { transform, scale, translate, rotate, offset, ...rest } = f; return Object.keys(rest).length ? rest : { opacity: f.opacity ?? 1 }; });
     o.duration = Math.min(o.duration ?? T.base, 100); o.delay = 0;
   }
   const map = running.get(el) || new Map(); running.set(el, map);
   const prev = map.get(channel);
-  if (prev && prev.playState === 'running') { try { prev.commitStyles(); } catch {} prev.cancel(); }
+  if (prev) {
+    // 上一段还在动：新动画从此刻看到的样子出发，不跳；不把中间状态写进内联样式
+    if (prev.playState === 'running' && !REDUCED) {
+      const cs = getComputedStyle(el); frames = frames.slice(); const f0 = { ...frames[0] };
+      if ('transform' in f0) f0.transform = cs.transform === 'none' ? 'none' : cs.transform;
+      if ('opacity' in f0) f0.opacity = cs.opacity;
+      frames[0] = f0;
+    }
+    prev.cancel();
+  }
   const a = el.animate(frames, { duration: T.base, easing: E.out, fill: 'none', ...o });
   map.set(channel, a);
   return a.finished.catch(() => {});
@@ -55,6 +64,7 @@ export function scaleOf(el) { const r = el.getBoundingClientRect(); return r.wid
 // FLIP：记下位置 → 改 DOM → 从旧位置平滑移到新位置。动画中再次调用会从当前看到的位置接着走。
 export async function flip(el, mutate, { duration, easing = E.move } = {}) {
   const a = el.getBoundingClientRect();
+  running.get(el)?.get('flip')?.cancel(); // 量新位置前先去掉旧的飞行偏移
   mutate();
   const b = el.getBoundingClientRect();
   const s = scaleOf(el.parentElement || el) || 1;

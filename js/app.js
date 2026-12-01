@@ -17,7 +17,7 @@ const chr = (id, pose = 'idle') => `assets/img/chr/${id}_${pose}.webp`;
 const SUBJ = [['py', '拼音', 'ā'], ['math', '数学', '1+2'], ['en', '英语', 'ABC'], ['sci', '科学', '🔬'], ['art', '艺术', '🎨']];
 const coinIcon = `<img class="ic" src="${D.img('coin')}" alt="">`;
 const starIcon = `<img class="ic" src="${D.img('star')}" alt="">`;
-let screen = null, showToken = 0;
+let screen = null, visible = null, showToken = 0;
 // 页面切换。kind：fade 淡入淡出；push 往里走（新页从右边进来）；back 往回走；zoom 进入关卡（放大推进）
 const SHOW = {
   fade: [[{ opacity: 0 }, { opacity: 1 }], [{ opacity: 1 }, { opacity: 0 }]],
@@ -28,15 +28,18 @@ const SHOW = {
 async function show(el, kind = 'fade') {
   stopVoice(); screen?.cleanup?.();
   const token = ++showToken;
-  stage.querySelectorAll('.screen.leaving').forEach(s => s.remove()); // 上一次切换还没完：直接收尾
-  stage.querySelectorAll('.modal').forEach(m => m.remove());
-  const old = screen; screen = el;
+  // 上一次切换还没完：除了眼前正显示的那页，其余（还没显示出来的、正在退场的）全部收掉
+  stage.querySelectorAll('.screen').forEach(s => { if (s !== visible) s.remove(); });
+  stage.querySelectorAll('.modal').forEach(m => { m._cancelled = true; m.remove(); }); // 切页带走的弹窗不再执行关闭回调
+  if (visible) visible.classList.add('leaving'); // 旧页立刻不能再点
+  screen = el;
   el.style.opacity = 0; stage.append(el);
   await ready(el);
   if (token !== showToken) return;
   el.style.opacity = '';
   const [inF, outF] = SHOW[kind] || SHOW.fade;
-  if (old && old.isConnected) { old.classList.add('leaving'); anim(old, outF, { duration: T.base, easing: E.in, fill: 'forwards' }).then(() => old.remove()); }
+  const old = visible; visible = el;
+  if (old && old.isConnected) anim(old, outF, { duration: T.base, easing: E.in, fill: 'forwards' }).then(() => old.remove());
   anim(el, inF, { duration: T.slow, easing: E.out });
 }
 
@@ -44,7 +47,7 @@ async function show(el, kind = 'fade') {
 function closeModal(m, cb) {
   if (!m || m._closing) return; m._closing = true;
   anim(m, [{ opacity: 1 }, { opacity: 0 }], { duration: T.fast, easing: E.in, fill: 'forwards' });
-  leave(m.firstChild, { duration: T.fast }).then(() => { m.remove(); cb?.(); });
+  leave(m.firstChild, { duration: T.fast }).then(() => { m.remove(); if (!m._cancelled) cb?.(); });
 }
 
 // ---------- 缩放：逻辑画面 1200×800，等比放进屏幕 ----------
@@ -57,6 +60,7 @@ function fit() {
   stage.style.transform = `translate(-50%,-50%) scale(${s})`;
   stage.dataset.w = W; stage.dataset.h = H;
   document.body.classList.toggle('portrait', innerHeight > innerWidth);
+  const sc = stage.querySelector('.camp-scene'); if (sc) sizeScene(sc);
 }
 document.addEventListener('touchstart', () => {}, { passive: true }); // 让 iPad 上的按下样式生效
 addEventListener('resize', fit); fit();
@@ -134,7 +138,7 @@ function camp(first, how = 'back') {
   const top = h('div', 'topbar');
   const starsNow = Object.values(S.stars).reduce((a, b) => a + b, 0);
   const prev = shown || { coins: S.coins, stars: starsNow, goals: g.goals.map(x => x.have / x.need) };
-  const goals = btn('goals px', `<img src="${D.img('medal')}" alt=""><span>${g.goals.map((x, i) => `<i class="${x.done ? 'done' : ''}"><b style="width:${(prev.goals[i] ?? 0) * 100}%"></b></i>`).join('')}</span>`, () => say(g.goals.map(x => x.voice)));
+  const goals = btn('goals px', `<img src="${D.img('medal')}" alt=""><span>${g.goals.map((x, i) => `<i class="${x.done ? 'done' : ''}"><b style="transform:scaleX(${prev.goals[i] ?? 0})"></b></i>`).join('')}</span>`, () => say(g.goals.map(x => x.voice)));
   const res = h('div', 'res px', `${coinIcon}<b class="n-coins" data-v="${prev.coins}">${prev.coins}</b>${starIcon}<b class="n-stars" data-v="${prev.stars}">${prev.stars}</b>`);
   const music = btn('icon-btn px ' + (S.settings.bgm ? '' : 'off'), '♪', () => { S.settings.bgm = !S.settings.bgm; save(); setBgm(S.settings.bgm); music.classList.toggle('off', !S.settings.bgm); });
   const gear = h('button', 'icon-btn px gear', '⚙');
@@ -153,7 +157,7 @@ function camp(first, how = 'back') {
   show(el, how).then(() => setTimeout(() => {
     // 数值从上次看到的滚到现在；进度条从旧长度长到新长度；新得到的东西落进营地
     countTo(res.querySelector('.n-coins'), S.coins); countTo(res.querySelector('.n-stars'), starsNow);
-    goals.querySelectorAll('i b').forEach((b, i) => (b.style.width = g.goals[i].have / g.goals[i].need * 100 + '%'));
+    goals.querySelectorAll('i b').forEach((b, i) => (b.style.transform = `scaleX(${g.goals[i].have / g.goals[i].need})`));
     shown = { coins: S.coins, stars: starsNow, goals: g.goals.map(x => x.have / x.need) };
     arrivals.forEach((e, i) => arrive(e, i * 160));
     S.seenCamp = { decor: [...S.decor], pets: [...S.pets], heroes: [...S.heroes] }; save();
@@ -217,6 +221,7 @@ function partners(tab = 'hero') {
   // 关掉时：什么都没换就不动营地；换了英雄、宠物或买了东西才刷新
   const m = modal('partners', [tabs, body], () => { if (JSON.stringify([S.hero, S.pet, S.pets, S.decor]) !== before) camp(false, 'fade'); });
   const T = [['hero', '英雄'], ['pet', '宠物小摊'], ['badge', '徽章']];
+  let refreshT;
   const render = t => {
     if (!tabs.children.length) T.forEach(([k, n]) => { const b = btn('tab', n, () => render(k)); b.dataset.k = k; tabs.append(b); });
     tabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.k === t));
@@ -237,7 +242,7 @@ function partners(tab = 'hero') {
       for (const p of D.PETS) {
         const own = S.pets.includes(p.id);
         const c = btn('pcard' + (S.pet === p.id ? ' on' : ''), `<img src="assets/img/pet/${p.id}.webp" alt=""><b>${p.name}</b>${own ? '' : `<span class="price">${coinIcon}${p.price}</span>`}`, () => {
-          if (own) { S.pet = S.pet === p.id ? null : p.id; save(); say(S.pet ? 'pet_' + p.id : 'pet_pick');
+          if (S.pets.includes(p.id)) { S.pet = S.pet === p.id ? null : p.id; save(); say(S.pet ? 'pet_' + p.id : 'pet_pick');
             body.querySelectorAll('.pcard').forEach(x => x.classList.toggle('on', x === c && !!S.pet)); hop(c.firstChild); return; }
           buy(p.price, () => { S.pets.push(p.id); S.pet = p.id; }, c);
         });
@@ -245,7 +250,7 @@ function partners(tab = 'hero') {
       }
       for (const d of D.DECOR.filter(d => d.shop)) {
         const own = S.decor.includes(d.id);
-        const c = btn('pcard' + (own ? ' on' : ''), `<img src="${D.img(d.id)}" alt="">${own ? '<b>✔</b>' : `<span class="price">${coinIcon}${d.shop}</span>`}`, () => { if (!own) buy(d.shop, () => S.decor.push(d.id), c); else { hop(c.firstChild); say('new_deco'); } });
+        const c = btn('pcard' + (own ? ' on' : ''), `<img src="${D.img(d.id)}" alt="">${own ? '<b>✔</b>' : `<span class="price">${coinIcon}${d.shop}</span>`}`, () => { if (!S.decor.includes(d.id)) buy(d.shop, () => S.decor.push(d.id), c); else { hop(c.firstChild); say('new_deco'); } });
         body.append(c);
       }
     }
@@ -254,14 +259,15 @@ function partners(tab = 'hero') {
     }
   };
   function buy(price, give, card) {
+    if (card._bought) return;
     const line = body.querySelector('.coins-line b');
     if (S.coins < price) { say('need_coins'); anim(line, [{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], { duration: T.slow, decor: true }); return; }
-    S.coins -= price; give(); save(); sfx('fanfare'); say('bought');
+    card._bought = true; S.coins -= price; give(); save(); sfx('fanfare'); say('bought');
     countTo(line, S.coins);
     // 价签换成“已拥有”：价签缩走，卡片亮起来
     const price$ = card.querySelector('.price'); if (price$) leave(price$, { duration: T.fast });
     card.classList.add('on'); hop(card.firstChild);
-    setTimeout(() => render('pet'), T.slow + 120); // 换成已拥有的卡片（同一页不再淡入）
+    clearTimeout(refreshT); refreshT = setTimeout(() => body.dataset.t === 'pet' && render('pet'), T.slow + 120); // 换成已拥有的卡片（同一页不再淡入）
   }
   render(typeof tab === 'string' ? tab : 'hero');
   stagger(body.children, { from: 'up' });
@@ -302,8 +308,9 @@ function worldMap(how = 'push') {
   nodeAt(from).append(heroTag);
   el.append(btn('back px', `<img src="${D.img('tent')}" alt="">`, () => camp()));
   const W = +stage.dataset.w || 1200, centerOn = i => Math.max(0, Math.floor(Math.min(i, 29) / 6) * 1200 + NODE[Math.min(i, 29) % 6][0] - W / 2);
-  scroller.scrollLeft = centerOn(from);
-  show(el, how).then(async () => {
+  const shown$ = show(el, how);
+  scroller.scrollLeft = centerOn(from); // 已经挂到页面上了，滚动位置才生效
+  shown$.then(async () => {
     if (from >= S.cleared || S.cleared > 29) return;
     const target = nodeAt(S.cleared);
     await wait(250);
@@ -421,8 +428,9 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
     const B = new Battle(top); B.setBg(bg); B.setHero(S.hero); B.setPet(S.pet);
     const hero = heroOf(S.hero);
     let energy = S.energy || 0, coins = 0, bad = 0, qn = 0, quit = false; const used = [];
+    const stop = new AbortController();
     B.setEnergy(energy);
-    el.cleanup = () => { B.destroy(); };
+    el.cleanup = () => { quit = true; stop.abort(); B.destroy(); };
     function pauseMenu() {
       say('pause');
       const cont = btn('big-btn main', '<span class="tri"></span><b>继续</b>', () => closeModal(m));
@@ -446,8 +454,9 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
           const kind = step.tkind || (step.hard && subj === 'math' ? pick(['pattern', 'queue', 'trade', 'cubes'].filter(k => KINDS.math(r, mathLevel).includes(k))) : mistakeKind(subj));
           const q = makeQuestion(subj, { region: r, mathLevel, off: S.settings.off, kind, avoid: used }); used.push(`${subj}.${q.kind}`);
           dots.children[qn]?.classList.add('cur');
-          const res = await runQuestion(q, panel, { wrong: () => B.monsterAttack(), idle: () => B.wave() });
-          if (quit) return;
+          const res = await runQuestion(q, panel, { wrong: () => B.monsterAttack(), idle: () => B.wave(), signal: stop.signal });
+          if (quit || res.aborted) return;
+          await B.settle();
           const ok = res.mistakes === 0;
           record(subj, q.kp, ok); if (!ok) bad++;
           goalProgress(subj === 'py' ? 'py' : 'ok');
@@ -460,9 +469,10 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
           if (energy >= 3) {
             B.ultBtn.hidden = false; say('ult_ready');
             anim(B.ultBtn, [{ transform: 'translateX(-50%) scale(0)', opacity: 0 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: T.slow, easing: E.spring, channel: 'show' });
-            await new Promise(ok2 => (B.ultBtn.onclick = () => { B.ultBtn.onclick = null; sfx('tap');
+            await new Promise(ok2 => { stop.signal.addEventListener('abort', ok2, { once: true }); B.ultBtn.onclick = () => { B.ultBtn.onclick = null; sfx('tap');
               anim(B.ultBtn, [{ transform: 'translateX(-50%) scale(1)', opacity: 1 }, { transform: 'translateX(-50%) scale(1.4)', opacity: 0 }], { duration: T.fast, easing: E.in, fill: 'forwards', channel: 'show' })
-                .then(() => { B.ultBtn.hidden = true; B.ultBtn.getAnimations().forEach(a => a.cancel()); }); ok2(); }));
+                .then(() => { B.ultBtn.hidden = true; B.ultBtn.getAnimations().forEach(a => a.cancel()); }); ok2(); }; });
+            if (quit) return;
             energy = 0; B.setEnergy(0);
             await B.ultimate(hero.ult, hero.color, frac);
           } else await B.attack(frac);
@@ -478,7 +488,7 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
 }
 
 function swapText(el, text) {
-  anim(el, [{ opacity: 1 }, { opacity: 0 }], { duration: T.fast / 2, easing: E.in, fill: 'forwards', channel: 'text' }).then(() => { el.textContent = text; anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: T.fast, channel: 'text' }); });
+  anim(el, [{ opacity: 1 }, { opacity: 0 }], { duration: T.fast / 2, easing: E.in, fill: 'forwards', channel: 'text' }).then(() => { el.textContent = text; anim(el, [{ opacity: 0 }, { opacity: 1 }], { duration: T.fast, channel: 'text' }); }); // 新动画会撤掉留着的淡出
 }
 
 // ---------- 结算：敲宝箱 ----------
@@ -562,7 +572,7 @@ function parentGate() {
 function parentPanel() {
   const days = Object.entries(S.days).sort().slice(-7);
   const mins = days.reduce((a, [, d]) => a + d.ms, 0) / 60000, qs = days.reduce((a, [, d]) => a + d.n, 0);
-  const subjRows = SUBJ.map(([k, n]) => { const s = S.stats[k] || { n: 0, ok: 0 }; const p = s.n ? Math.round(s.ok / s.n * 100) : 0; return `<div class="bar-row"><span>${n}</span><i><b style="width:0" data-w="${p}"></b></i><em>${s.n ? p + '%' : '—'}（${s.n} 题）</em></div>`; }).join('');
+  const subjRows = SUBJ.map(([k, n]) => { const s = S.stats[k] || { n: 0, ok: 0 }; const p = s.n ? Math.round(s.ok / s.n * 100) : 0; return `<div class="bar-row"><span>${n}</span><i><b style="transform:scaleX(0)" data-w="${p}"></b></i><em>${s.n ? p + '%' : '—'}（${s.n} 题）</em></div>`; }).join('');
   const weak = Object.entries(S.kp).filter(([, v]) => v.bad > 0).sort((a, b) => b[1].bad - a[1].bad).slice(0, 6)
     .map(([k, v]) => `<li>${KIND_NAME[k] || k}：错 ${v.bad} 次 / 共 ${v.n} 次</li>`).join('') || '<li>暂时没有常错的知识点</li>';
   const body = h('div', 'parent');
@@ -589,7 +599,7 @@ function parentPanel() {
   }
   body.append(kps);
   modal('parent-m', body);
-  requestAnimationFrame(() => requestAnimationFrame(() => body.querySelectorAll('.bar-row b').forEach(b => (b.style.width = b.dataset.w + '%'))));
+  requestAnimationFrame(() => requestAnimationFrame(() => body.querySelectorAll('.bar-row b').forEach(b => (b.style.transform = `scaleX(${b.dataset.w / 100})`))));
 }
 
 // ---------- 竖屏提示 ----------
