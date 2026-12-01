@@ -31,7 +31,7 @@ class Reel {
     return Promise.race([say(keys), this.wait(max, true)]);
   }
   // 延后执行的音效等：换镜头、跳过、关闭以后就不再执行
-  later(fn, ms) { const tok = this.shotCtl.signal; setTimeout(() => { if (!this.skipped && !tok.aborted && this.el.isConnected) fn(); }, REDUCED ? 0 : ms); }
+  later(fn, ms) { const tok = this.shotCtl.signal; setTimeout(() => { if (!this.skipped && !tok.aborted && this.el.isConnected) fn(); }, ms); }
   caption(text) { let c = this.el.querySelector('.reel-cap'); if (!c) { c = h('div', 'reel-cap'); this.el.append(c); } c.textContent = text; anim(c, [{ opacity: 0, transform: 'translate(-50%, 10px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], { duration: T.base }); }
   shot(html) { // 换镜头：新画面淡入，旧画面淡出
     this.shotCtl = new AbortController();
@@ -41,8 +41,11 @@ class Reel {
     old.forEach(o => anim(o, [{ opacity: 1 }, { opacity: 0 }], { duration: T.slow, fill: 'forwards' }).then(() => o.remove()));
     return s;
   }
-  a(el, frames, opt) { if (!el || this.skipped) return Promise.resolve(); return el.animate(frames, { fill: 'forwards', easing: E.inOut, ...opt, duration: REDUCED ? 1 : opt.duration, delay: REDUCED ? 0 : opt.delay || 0 }).finished.catch(() => {}); }
-  async close() { await anim(this.el, [{ opacity: 1 }, { opacity: 0 }], { duration: T.slow, fill: 'forwards' }); this.el.remove(); }
+  a(el, frames, opt) {
+    if (!el || this.skipped) return Promise.resolve();
+    if (REDUCED && frames.length >= 3) { const mid = frames[Math.floor((frames.length - 1) / 2)]; frames = [mid, mid]; } // 减少动态效果：停在最能看清的那一格
+    return el.animate(frames, { fill: 'forwards', easing: E.inOut, ...opt, duration: REDUCED ? 1 : opt.duration, delay: REDUCED ? 0 : opt.delay || 0 }).finished.catch(() => {}); }
+  async close() { stopVoice(); await anim(this.el, [{ opacity: 1 }, { opacity: 0 }], { duration: T.slow, fill: 'forwards' }); this.el.remove(); }
 }
 
 // 萤火虫、火星这类飘浮小光点（只动 transform 和透明度）

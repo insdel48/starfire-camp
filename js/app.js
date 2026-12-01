@@ -510,7 +510,8 @@ function worldMap(how = 'push') {
     target.classList.remove('lock'); target.classList.add('open', 'cur'); sfx('open');
     anim(target, [{ scale: 1 }, { scale: 1.18 }, { scale: 1 }], { duration: T.reward, easing: E.spring, channel: 'unlock' });
   });
-  el.cleanup = enableDragScroll(scroller);
+  const undrag = enableDragScroll(scroller);
+  el.cleanup = () => { undrag(); el.querySelectorAll('.reel').forEach(r => { r.getAnimations({ subtree: true }).forEach(a => a.cancel()); r.remove(); }); stopVoice(); }; // 离开地图：转场一起收掉
 }
 function smoothScroll(el, x, dur = T.reward + 200) { // 自己做缓动，所有浏览器一样顺；手一碰就停
   if (REDUCED) { el.scrollLeft = x; return; }
