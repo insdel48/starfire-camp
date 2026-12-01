@@ -41,7 +41,7 @@ window.__next = async (wrong) => {
   const q0 = window.__q; await window.__solve(wrong);
   for (let t = 0; t < 80; t++) {
     await w(300);
-    const ult = document.querySelector('.ult-btn:not([hidden])'); if (ult) { ult.click(); window.__log.push('大招'); }
+    const ult = document.querySelector('.ult-btn:not([hidden])'); if (ult && ult.onclick) { ult.click(); ult.click(); ult.click(); window.__log.push('大招'); }
     if (document.querySelector('.big-chest')) return 'chest';
     if (window.__q !== q0 && document.querySelector('.qbox:not(.solved)')) { await w(1500); return window.__q.subj + '.' + window.__q.kind; }
   }

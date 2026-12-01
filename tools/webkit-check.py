@@ -15,7 +15,7 @@ async def main():
         page.on('console', lambda m: m.type == 'error' and 'Failed to load' not in m.text and errs.append(m.text))
         await page.goto(url); await page.wait_for_timeout(1500)
         await page.screenshot(path=f'{out}/wk-1-start.png')
-        await page.tap('.play', force=True); await page.wait_for_timeout(1500)
+        await page.tap('.play', force=True); await page.wait_for_timeout(1500); await page.evaluate("document.querySelector('.st-skip')?.click()"); await page.wait_for_timeout(1200)
         await page.screenshot(path=f'{out}/wk-2-camp.png')
         await page.tap('.campbar .main', force=True); await page.wait_for_timeout(1000)
         await page.tap('.node.cur', force=True); await page.wait_for_timeout(800)

@@ -24,7 +24,7 @@ async def main():
         page.on('pageerror', lambda e: errs.append(str(e)))
         await page.add_init_script(PROBE)
         await page.goto(url); await page.wait_for_timeout(1200)
-        await page.click('.play', force=True); await page.wait_for_timeout(1500)
+        await page.click('.play', force=True); await page.wait_for_timeout(1500); await page.evaluate("document.querySelector('.st-skip')?.click()"); await page.wait_for_timeout(1200)
         await page.click('.campbar .main', force=True); await page.wait_for_timeout(1500)
         await page.click('.node.cur', force=True); await page.wait_for_timeout(800)
         await page.click('.go-btn', force=True); await page.wait_for_timeout(3000)
