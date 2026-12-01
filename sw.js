@@ -1,5 +1,5 @@
 // 自动生成（tools/build-sw.mjs），不要手改
-const VERSION = '8bcbfb284c';
+const VERSION = 'd2ce177d74';
 const FILES = [
   './',
   'assets/font/andika.woff2',
@@ -1100,6 +1100,7 @@ const FILES = [
   'js/data.js',
   'js/draw.js',
   'js/gen.js',
+  'js/motion.js',
   'js/store.js',
   'js/tpl.js',
   'manifest.webmanifest'

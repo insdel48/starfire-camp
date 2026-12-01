@@ -3,6 +3,8 @@ let ac = null, master, voiceGain, sfxGain, bgmGain;
 const buffers = new Map();
 let voiceToken = 0, voiceSrc = null;
 export let bgmOn = true;
+// 读题状态：喇叭按钮据此显示“正在读”
+export const voiceBus = new EventTarget();
 
 export function unlock() {
   if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
@@ -38,6 +40,7 @@ export async function say(keys, { rate = 1, gap = 0.12 } = {}) {
   const token = ++voiceToken;
   stopVoice(false);
   bgmDuck(true);
+  voiceBus.dispatchEvent(new Event('start'));
   try {
     for (const k of keys) {
       let buf; try { buf = await load(`assets/voice/${k}.mp3`); } catch { continue; }
@@ -47,10 +50,10 @@ export async function say(keys, { rate = 1, gap = 0.12 } = {}) {
       if (token !== voiceToken) return;
       await wait(gap * 1000);
     }
-  } finally { if (token === voiceToken) { voiceSrc = null; bgmDuck(false); } }
+  } finally { if (token === voiceToken) { voiceSrc = null; bgmDuck(false); voiceBus.dispatchEvent(new Event('end')); } }
 }
 export function stopVoice(all = true) {
-  if (all) voiceToken++;
+  if (all) { voiceToken++; voiceBus.dispatchEvent(new Event('end')); }
   if (voiceSrc) { try { voiceSrc.onended && voiceSrc.onended(); voiceSrc.stop(); } catch {} voiceSrc = null; }
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));

@@ -129,7 +129,7 @@ export function cnNum(n) {
   return CN[t] + '十' + (o ? CN[o] : '');
 }
 for (let n = 0; n <= 100; n++) zh('n' + n, cnNum(n));
-zh('op_add', '加'); zh('op_sub', '减'); zh('op_eq', '等于'); zh('op_q', '等于几？'); zh('op_box', '方框');
+zh('op_add', '加'); zh('op_sub', '减'); zh('op_eq', '等于'); zh('op_q', '等于几？'); zh('op_box', '问号');
 
 // ---------- 拼音 ----------
 // [词, 词拼音, 图, 目标字, 目标字带调拼音, 拆分(无调, - 分隔)]
@@ -249,7 +249,7 @@ export const SCI_ODD = [
 SCI_ODD.forEach((o, i) => { zh('odd_why' + i, o.why); });
 zh('odd_q', '这幅画里，有一个地方不对劲，把它找出来！');
 export const SCI_SENSE = [
-  { q: '不尝一口，怎么分辨白醋和白开水？', ans: 'nose', opts: ['eye', 'nose', 'ear', 'hand'], why: '用鼻子在杯口轻轻扇一扇来闻，醋是酸酸的味道。' },
+  { q: '不尝一口，怎么分辨白醋和白开水？', ans: 'nose', opts: ['eye', 'nose', 'ear', 'hand'], why: '用鼻子在杯口轻轻扇一扇来闻，醋是酸酸的味道。', pic: 'cup' },
   { q: '听小鸟唱歌，用哪里？', ans: 'ear', opts: ['eye', 'nose', 'ear', 'mouth'] },
   { q: '看天上的彩虹，用哪里？', ans: 'eye', opts: ['eye', 'ear', 'hand', 'foot'] },
   { q: '摸一摸小猫的毛软不软，用哪里？', ans: 'hand', opts: ['hand', 'ear', 'nose', 'eye'] },
