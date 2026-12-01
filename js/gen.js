@@ -322,7 +322,7 @@ const SCI = {
         options: [{ val: 1, html: '<div class="icon-yes">✔</div>', say: 'yes' }, { val: 0, html: '<div class="icon-no">✖</div>', say: 'no' }], answer: s.ans, after: ['safe_why' + i] };
     }
     const i = rnd(D.SCI_SENSE.length); const s = D.SCI_SENSE[i];
-    return { subj: 'sci', kind: 'sense', tpl: 'choice', voice: ['sen_q' + i], autoRead: true, stem: '',
+    return { subj: 'sci', kind: 'sense', tpl: 'choice', voice: ['sen_q' + i], autoRead: true, stem: s.pic ? `<div class="stem-pic row2">${imgTag(s.pic, 'big')}${imgTag(s.pic, 'big')}</div>` : '',
       options: s.opts.map(k => ({ val: k, html: imgTag(k), say: 'nm_' + k })), answer: s.ans, after: s.why ? ['sen_why' + i] : [] };
   },
 };

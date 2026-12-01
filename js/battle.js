@@ -1,10 +1,15 @@
 // 战斗区：英雄、宠物、怪物的动作和特效（关键姿势图 + 程序动作）。
 import { sfx } from './audio.js';
 import { img } from './data.js';
+import { T, E, REDUCED, anim } from './motion.js';
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const chr = (id, pose) => `assets/img/chr/${id}_${pose}.webp`;
-const play = (el, kf, opt) => el.animate(kf, { fill: 'forwards', ...opt }).finished;
+// 动作播放：被取消也算播完（不会让战斗流程卡死）；减少动态效果时只保留透明度变化
+const play = (el, kf, opt) => {
+  if (REDUCED) { if (!kf.every(f => Object.keys(f).every(k => k === 'opacity' || k === 'offset'))) return Promise.resolve(); opt = { ...opt, duration: 100 }; }
+  return el.animate(kf, { fill: 'forwards', ...opt }).finished.catch(() => {});
+};
 
 export class Battle {
   constructor(root) {
@@ -14,35 +19,44 @@ export class Battle {
         <div class="shadow hs"></div><div class="shadow ms"></div>
         <div class="actor hero"><img alt=""></div>
         <div class="actor pet"><img alt=""></div>
-        <div class="actor mon"><div class="mhp"><i></i></div><img alt=""></div>
+        <div class="actor mon"><div class="mhp"><b></b><i></i></div><img alt=""></div>
         <div class="energy"><i></i><i></i><i></i></div>
         <canvas class="fx"></canvas><div class="flash"></div>
-        <button class="ult-btn" hidden><span>大招</span></button>
+        <button class="ult-btn" hidden><span class="ult-ic">⚡</span><span>大招</span></button>
       </div>`;
     this.f = root.querySelector('.bfield');
     this.hero = root.querySelector('.hero'); this.heroImg = this.hero.querySelector('img');
     this.pet = root.querySelector('.pet'); this.petImg = this.pet.querySelector('img');
     this.mon = root.querySelector('.mon'); this.monImg = this.mon.querySelector('img');
-    this.hpBar = root.querySelector('.mhp i');
+    this.hpBar = root.querySelector('.mhp i'); this.hpGhost = root.querySelector('.mhp b');
     this.energyEl = root.querySelector('.energy');
     this.ultBtn = root.querySelector('.ult-btn');
     this.canvas = root.querySelector('.fx'); this.ctx = this.canvas.getContext('2d');
     this.parts = []; this.idleAnims = [];
-    this.loop = this.loop.bind(this); requestAnimationFrame(this.loop);
-    new ResizeObserver(() => this.resize()).observe(this.f); this.resize();
+    this.loop = this.loop.bind(this); this.looping = false;
+    this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.f); this.resize();
   }
-  destroy() { this.dead = true; }
+  destroy() { this.dead = true; this.ro.disconnect(); this.stopIdle(); }
+  // 等正在进行的怪物反击演完（答错后马上答对时，先演完反击再出招）
+  settle() { return this.monPromise || Promise.resolve(); }
   resize() { this.canvas.width = Math.round(this.f.offsetWidth / 3); this.canvas.height = Math.round(this.f.offsetHeight / 3); }
   setBg(bg) { this.f.style.backgroundImage = `url(assets/img/bg/${bg}.webp)`; }
   setHero(id) { this.heroId = id; this.pose('idle'); this.idle(); }
   setPet(id) { this.pet.hidden = !id; if (id) this.petImg.src = `assets/img/pet/${id}.webp`; }
   pose(p) { this.heroImg.src = chr(this.heroId, p); }
   mpose(p) { if (this.monId) this.monImg.src = this.monId === 'chest' ? img(p === 'hurt' ? 'chestopen' : 'chest') : chr(this.monId, p); }
-  setEnergy(n) { [...this.energyEl.children].forEach((e, i) => e.classList.toggle('on', i < n)); }
-  setHp(frac) { this.hpBar.style.width = Math.max(0, frac * 100) + '%'; }
+  // 能量：新亮起的那一格弹一下；清空时一起熄灭
+  setEnergy(n) { [...this.energyEl.children].forEach((e, i) => { const was = e.classList.contains('on'); e.classList.toggle('on', i < n); if (!was && i < n) anim(e, [{ transform: 'rotate(45deg) scale(1.5)' }, { transform: 'rotate(45deg) scale(1)' }], { duration: T.slow, easing: E.spring }); }); }
+  // 血条：红色立刻减少，后面的浅色条稍后跟上，看得出“刚刚掉了多少”
+  setHp(frac, instant) {
+    const v = `scaleX(${Math.max(0, frac)})`;
+    if (instant) { [this.hpBar, this.hpGhost].forEach(b => { b.style.transition = 'none'; b.style.transform = v; void b.offsetWidth; b.style.transition = ''; }); return; }
+    this.hpBar.style.transform = v; this.hpGhost.style.transform = v;
+  }
 
   idle() {
     this.idleAnims.forEach(a => a.cancel());
+    if (REDUCED || this.dead) { this.idleAnims = []; return; }
     this.idleAnims = [
       this.hero.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.03,.96)' }, { transform: 'scale(1,1)' }], { duration: 1100, iterations: Infinity, easing: 'steps(4,end)' }),
       this.mon.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.05,.94)' }, { transform: 'scale(.97,1.04)' }, { transform: 'scale(1,1)' }], { duration: 1000, iterations: Infinity, easing: 'steps(6,end)' }),
@@ -55,17 +69,17 @@ export class Battle {
   async spawn(id, { kind = 'mon', hue = 0 } = {}) {
     this.monId = id; this.kind = kind;
     this.stopIdle(); this.mon.getAnimations().forEach(a => a.cancel()); this.f.classList.remove('rage');
-    this.mon.className = 'actor mon ' + kind;
+    this.mon.className = 'actor mon ' + kind; this.f.classList.remove('rage');
     this.mon.style.filter = hue ? `hue-rotate(${hue}deg) saturate(1.2)` : '';
-    this.mpose('idle'); this.setHp(1); this.mon.style.opacity = 1;
-    this.f.querySelector('.ms').style.opacity = 1;
+    this.mpose('idle'); this.setHp(1, true); this.mon.style.opacity = 1;
+    this.f.querySelector('.ms').getAnimations().forEach(a => a.cancel());
     sfx('pop');
-    await play(this.mon, [{ transform: 'translateY(-150%)' }, { transform: 'translateY(0) scale(1.25,.75)' }, { transform: 'translateY(-6%) scale(.92,1.08)' }, { transform: 'translateY(0)' }], { duration: 600, easing: 'ease-in', fill: 'none' });
+    await play(this.mon, [{ transform: 'translateY(-150%)', easing: E.in }, { transform: 'translateY(0) scale(1.22,.78)', offset: .5, easing: E.out }, { transform: 'translateY(-6%) scale(.94,1.06)', offset: .75, easing: E.inOut }, { transform: 'translateY(0)' }], { duration: 620, fill: 'none' });
     this.idle();
   }
 
   async attack(frac) {
-    this.stopIdle();
+    this.busy = true; this.stopIdle();
     this.pose('windup');
     await play(this.hero, [{ transform: 'translateX(0)' }, { transform: 'translateX(-8%) rotate(-6deg) scale(.96,1.04)' }], { duration: 200, easing: 'steps(3,end)' });
     await wait(80);
@@ -73,11 +87,11 @@ export class Battle {
     const d = this.dist();
     this.burst(this.hero, 8, ['#c9d6c0', '#8fa38a'], { up: true, speed: 1.4, g: .05 });
     if (!this.pet.hidden) play(this.pet, [{ transform: 'translateY(0)' }, { transform: 'translateY(-40%)' }, { transform: 'translateY(0)' }], { duration: 400, fill: 'none' });
-    await play(this.hero, [{ transform: 'translateX(-8%)' }, { transform: `translateX(${d}px) rotate(4deg) scale(1.08,.94)` }], { duration: 140, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    await play(this.hero, [{ transform: 'translateX(-8%) rotate(-6deg) scale(.96,1.04)' }, { transform: `translateX(${d}px) rotate(4deg) scale(1.08,.94)` }], { duration: 140, easing: 'cubic-bezier(.2,.8,.3,1)' });
     this.slash();
     await this.hurt(frac, false);
     await play(this.hero, [{ transform: `translateX(${d}px)` }, { transform: `translateX(${d * .5}px) translateY(-18%)` }, { transform: 'translateX(0)' }], { duration: 300, easing: 'ease-out' });
-    this.hero.getAnimations().forEach(a => a.cancel()); this.pose('idle'); this.idle();
+    this.hero.getAnimations().forEach(a => a.cancel()); this.pose('idle'); this.idle(); this.busy = false;
   }
 
   async hurt(frac, big) {
@@ -94,12 +108,17 @@ export class Battle {
 
   // 答错：怪物扑过来，英雄举盾挡住（不扣血）
   async monsterAttack() {
+    if (this.monBusy) return this.monPromise; this.monBusy = this.busy = true;
+    this.monPromise = this._monsterAttack().finally(() => { this.monBusy = this.busy = false; this.monPromise = null; });
+    return this.monPromise;
+  }
+  async _monsterAttack() {
     if (this.kind === 'chest') { await play(this.mon, [{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], { duration: 400, fill: 'none' }); return; }
     this.stopIdle();
     await play(this.mon, [{ transform: 'scale(1,1)' }, { transform: 'scale(1.2,.75)' }], { duration: 220, easing: 'steps(4,end)' });
     this.mpose('attack');
     const d = this.dist() * 0.85;
-    await play(this.mon, [{ transform: 'translate(0,0) scale(.9,1.12)' }, { transform: `translate(${-d * .5}px,-35%)` }, { transform: `translate(${-d}px,0) scale(1.15,.88)` }], { duration: 340, easing: 'linear' });
+    await play(this.mon, [{ transform: 'translate(0,0) scale(1.2,.75)' }, { transform: 'translate(0,0) scale(.9,1.12)', offset: .15 }, { transform: `translate(${-d * .5}px,-35%)`, offset: .55 }, { transform: `translate(${-d}px,0) scale(1.15,.88)` }], { duration: 380, easing: 'linear' });
     this.pose('guard'); sfx('block');
     this.shield();
     this.burst(this.hero, 14, ['#bfe8ff', '#ffffff', '#6ab0ff'], { speed: 2 });
@@ -110,6 +129,7 @@ export class Battle {
 
   // 大招：每位英雄不同
   async ultimate(type, color, frac) {
+    if (REDUCED) { this.pose('attack'); sfx('ult'); await this.hurt(frac, true); this.pose('idle'); return; } // 不压暗、不发光、不放特效
     this.stopIdle();
     const dim = this.f.querySelector('.flash'); dim.style.background = '#000';
     const dimA = dim.animate([{ opacity: 0 }, { opacity: .55 }], { duration: 250, fill: 'forwards' });
@@ -125,7 +145,9 @@ export class Battle {
     await wait(380);
     this.flashScreen('#fff', 240, .85);
     await this.hurt(frac, true);
-    fxEl.remove(); glow.cancel(); dimA.cancel();
+    glow.cancel();
+    fxEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.then(() => fxEl.remove());
+    dim.animate([{ opacity: .55 }, { opacity: 0 }], { duration: 220, easing: E.out }).finished.then(() => dimA.cancel());
     await play(this.hero, [{ transform: 'translateY(-25%) scale(1.08)' }, { transform: 'translateY(0)' }], { duration: 240, easing: 'ease-in' });
     this.hero.getAnimations().forEach(a => a.cancel()); this.hero.style.zIndex = ''; this.mon.style.zIndex = '';
     this.pose('idle'); this.idle();
@@ -140,8 +162,8 @@ export class Battle {
       return;
     }
     this.mpose('hurt');
-    await this.mon.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: 480, easing: 'steps(6,end)', fill: 'forwards' }).finished;
-    this.f.querySelector('.ms').style.opacity = 0;
+    await this.mon.animate(REDUCED ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }, { opacity: 1 }, { opacity: 0 }], { duration: REDUCED ? 160 : 480, easing: REDUCED ? 'linear' : 'steps(6,end)', fill: 'forwards' }).finished.catch(() => {});
+    this.f.querySelector('.ms').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: 'forwards' });
     sfx('boom');
     this.burst(this.mon, 90, ['#c77dff', '#7b2cbf', '#e0aaff', '#fff', '#ffd24a'], { speed: 3.2 });
     await wait(180);
@@ -151,9 +173,8 @@ export class Battle {
     this.pose('idle'); this.idle();
   }
 
-  async rage() { // 守关怪半血：变暗、变大
-    this.f.classList.add('rage'); sfx('boom'); await this.shake(14, 500);
-    this.mon.classList.add('angry');
+  async rage() { // 守关怪半血：背景慢慢变暗、怪物变大
+    this.f.classList.add('rage'); this.mon.classList.add('angry'); sfx('boom'); await this.shake(14, 500);
   }
   async wave() {
     if (this.busy) return;
@@ -164,10 +185,11 @@ export class Battle {
   dist() { return this.mon.offsetLeft - this.hero.offsetLeft - this.hero.offsetWidth * 0.5; }
   center(el) { return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight * 0.55, w: el.offsetWidth }; }
   shake(p = 10, dur = 260) {
+    if (REDUCED) return Promise.resolve();
     return this.f.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${-p}px,${p / 2}px)` }, { transform: `translate(${p}px,${-p / 2}px)` }, { transform: `translate(${-p / 2}px,${-p / 2}px)` }, { transform: `translate(${p / 2}px,${p / 2}px)` }, { transform: 'translate(0,0)' }], { duration: dur, easing: 'steps(6,end)' }).finished;
   }
-  flashScreen(color, dur = 160, peak = .5) { const f = this.f.querySelector('.flash'); f.style.background = color; return f.animate([{ opacity: peak }, { opacity: 0 }], { duration: dur }).finished; }
-  hitFlash(el) { return el.animate([{ filter: 'brightness(4) saturate(0)' }, { filter: 'none' }, { filter: 'brightness(4) saturate(0)' }, { filter: 'none' }], { duration: 220, easing: 'steps(4,end)' }).finished; }
+  flashScreen(color, dur = 160, peak = .5) { if (REDUCED) return Promise.resolve(); const f = this.f.querySelector('.flash'); f.style.background = color; return f.animate([{ opacity: peak }, { opacity: 0 }], { duration: dur }).finished; }
+  hitFlash(el) { if (REDUCED) return Promise.resolve(); return el.animate([{ filter: 'brightness(4) saturate(0)' }, { filter: 'none' }, { filter: 'brightness(4) saturate(0)' }, { filter: 'none' }], { duration: 220, easing: 'steps(4,end)' }).finished; }
   shield() {
     const s = document.createElement('div'); s.className = 'shield'; const c = this.center(this.hero);
     s.style.left = c.x + 'px'; s.style.top = c.y + 'px'; this.f.append(s); setTimeout(() => s.remove(), 700);
@@ -180,19 +202,23 @@ export class Battle {
     const c = this.center(el), d = document.createElement('div');
     d.className = 'dmg'; d.textContent = text; d.style.color = color; d.style.left = c.x + 'px'; d.style.top = (c.y - c.w * .45) + 'px';
     this.f.append(d);
+    if (REDUCED) { d.style.transform = 'translate(-50%,-60%)'; d.animate([{ opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 700 }).finished.then(() => d.remove()); return; }
     d.animate([{ transform: 'translate(-50%,0) scale(.4)', opacity: 1 }, { transform: 'translate(-50%,-60%) scale(1.3)', opacity: 1, offset: .25 }, { transform: 'translate(-50%,-90%) scale(1)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-130%) scale(1)', opacity: 0 }], { duration: 900, easing: 'ease-out' }).finished.then(() => d.remove());
   }
   burst(el, n, colors, o = {}) {
+    if (REDUCED) return;
     const c = this.center(el);
     for (let i = 0; i < n; i++) {
       const ang = o.up ? (-Math.PI / 2 + (Math.random() - .5) * 1.8) : Math.random() * Math.PI * 2;
       const sp = (o.speed || 2.2) * (0.5 + Math.random());
-      this.parts.push({ x: c.x / 3, y: c.y / 3, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (o.lift || 0), g: o.g ?? .12, life: 40 + Math.random() * 30, s: 1 + (Math.random() * 2 | 0), col: colors[(Math.random() * colors.length) | 0], coin: o.coin, floor: o.floor });
+      this.kick(); this.parts.push({ x: c.x / 3, y: c.y / 3, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (o.lift || 0), g: o.g ?? .12, life: 40 + Math.random() * 30, s: 1 + (Math.random() * 2 | 0), col: colors[(Math.random() * colors.length) | 0], coin: o.coin, floor: o.floor });
     }
   }
+  kick() { if (!this.looping && !this.dead) { this.looping = true; requestAnimationFrame(this.loop); } }
   loop() {
     if (this.dead) return;
     const { ctx, canvas } = this; ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!this.parts.length) { this.looping = false; return; }
     this.parts = this.parts.filter(p => p.life-- > 0);
     for (const p of this.parts) {
       p.vy += p.g; p.x += p.vx; p.y += p.vy;
