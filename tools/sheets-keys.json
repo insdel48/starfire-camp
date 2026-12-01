@@ -13,5 +13,7 @@
  "obj_cycle1": "xylophone trumpet drum bfegg caterpillar chrysalis seed sprout seedling",
  "obj_cycle2": "bloom frogeggs tadpole tadpolelegs hatching chick chest chestopen coin",
  "deco1": "tent telescope easel gramophone marshmallow lanternpost bookshelf flowerpot banner",
- "deco2": "tablet stall flame1 flame2 flame3 crown medal swing signpost"
+ "deco2": "tablet stall flame1 flame2 flame3 crown medal swing signpost",
+ "eggs": "egg_c0 egg_c1 egg_c2 egg_r0 egg_r1 egg_r2 egg_g0 egg_g1 egg_g2",
+ "fun1": "mole molehole shard rod bucket bowl trophy wand partyhat"
 }

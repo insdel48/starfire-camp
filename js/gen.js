@@ -8,7 +8,7 @@ export const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i
 export const sample = (a, k) => shuffle(a).slice(0, k);
 const pickNot = (a, not) => pick(a.filter(x => !not.includes(x)));
 // 数字选项：正确答案 + 3 个相近的错误答案（都大于等于 0）
-const numOpts = (ans, extra = [], k = 4) => shuffle([ans, ...sample([...new Set([ans + 1, ans - 1, ans + 2, ans - 2, ...(ans >= 10 ? [ans + 10, ans - 10] : []), ...extra])].filter(v => v >= 0 && v !== ans), k - 1)]).map(v => ({ val: v, html: `<span class="num">${v}</span>` }));
+export const numOpts = (ans, extra = [], k = 4) => shuffle([ans, ...sample([...new Set([ans + 1, ans - 1, ans + 2, ans - 2, ...(ans >= 10 ? [ans + 10, ans - 10] : []), ...extra])].filter(v => v >= 0 && v !== ans), k - 1)]).map(v => ({ val: v, html: `<span class="num">${v}</span>` }));
 const imgTag = (k, cls = '') => `<img class="obj ${cls}" src="${D.img(k)}" alt="">`;
 const recent = [];
 function fresh(list, keyFn) { // 尽量不和最近出现的重复
@@ -110,7 +110,7 @@ function showPinyinHint(el, it) {
 
 // ---------- 数学 ----------
 const eq = s => `<div class="equation">${s.replace(/□/g, '<span class="box">?</span>')}</div>`;
-function calcQ(L) {
+export function calcQ(L) {
   let a, b, op, ans, txt;
   const r2 = (lo, hi) => lo + rnd(hi - lo + 1);
   if (L <= 1) {
@@ -371,6 +371,7 @@ export const KIND_NAME = {
   'math.calc': '计算', 'math.trade': '等量代换', 'math.pattern': '找规律', 'math.queue': '排队问题', 'math.cubes': '数方块', 'math.clock': '认钟表',
   'en.find': '听词选图', 'en.letter': '开头字母', 'en.give': '听指令', 'en.count': '数数', 'en.box': '单词分类',
   'sci.home': '动物的家', 'sci.float': '沉和浮', 'sci.magnet': '磁铁', 'sci.cycle': '生长顺序', 'sci.odd': '找不对劲', 'sci.sense': '感官与安全',
+  'py.fish': '拼音钓鱼', 'math.mole': '打地鼠', 'en.balloon': '射气球', 'py.run': '跑酷·拼音', 'math.run': '跑酷·数学', 'en.run': '跑酷·英语',
   'art.mix': '调颜色', 'art.sym': '对称', 'art.inst': '认乐器', 'art.pitch': '高音低音', 'art.rhythm': '节奏', 'art.warm': '冷暖色', 'art.line': '线条',
 };
 

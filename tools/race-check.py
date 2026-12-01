@@ -12,7 +12,7 @@ async def main():
         page = await ctx.new_page(); errs = []
         page.on('pageerror', lambda e: errs.append(str(e)))
         await page.goto(url); await page.evaluate("localStorage.clear()"); await page.reload(); await page.wait_for_timeout(1000)
-        await page.tap('.play', force=True); await page.wait_for_timeout(1200)
+        await page.tap('.play', force=True); await page.wait_for_timeout(1200); await page.evaluate("document.querySelector('.st-skip')?.click()"); await page.wait_for_timeout(1200)
         await page.add_script_tag(path='tools/autoplay.js')
 
         # 1 连续切页：营地→地图→营地 三连点，最后只能剩一页

@@ -20,6 +20,8 @@ export const SHEETS = {
   obj_cycle2: 'bloom frogeggs tadpole tadpolelegs hatching chick chest chestopen coin',
   deco1: 'tent telescope easel gramophone marshmallow lanternpost bookshelf flowerpot banner',
   deco2: 'tablet stall flame1 flame2 flame3 crown medal swing signpost',
+  eggs: 'egg_c0 egg_c1 egg_c2 egg_r0 egg_r1 egg_r2 egg_g0 egg_g1 egg_g2',
+  fun1: 'mole molehole shard rod bucket bowl trophy wand partyhat',
 };
 export const img = k => `assets/img/obj/${k}.webp`;
 
@@ -328,3 +330,37 @@ zh('final_win', '你打败了暗影小龙，整个世界都亮起来啦！你是
 zh('badge', '这是学习徽章，答对的题越多，徽章越亮。');
 zh('pet_pick', '选一只小宠物，陪你去冒险。');
 zh('again', '再来一轮！');
+
+// ---------- 小游戏 ----------
+zh('mini_fish', '拼音钓鱼！听一听，把背着对的字母的小鱼钓上来。');
+zh('mini_mole', '数学打地鼠！算一算，敲举着答案的地鼠。');
+zh('mini_balloon', '英语射气球！听一听，点中对的气球。');
+zh('mini_run', '星光跑酷！一边跑，一边点对的牌子跳过去。');
+zh('m_mole', '敲一敲举着答案的地鼠！');
+zh('mini_lv', '这一关是小游戏关！');
+
+// ---------- 宠物蛋、故事、惊喜 ----------
+zh('egg_get', '得到一个宠物蛋！它会在营地的窝里，答对题就能给它加热。');
+zh('egg_warm', '蛋宝宝还要再暖一暖，多答对几道题吧！');
+zh('egg_ready', '蛋宝宝要出来啦！快回营地看看！');
+zh('egg_tap', '用力点，帮它破壳！');
+zh('nest_empty', '这是宠物窝，打赢关卡有机会得到宠物蛋哦。');
+zh('hatch', '孵出来啦！');
+zh('shiny', '哇，是闪闪发光的宠物！');
+zh('pet_grow', '宠物长大啦！');
+zh('feed', '好吃！谢谢你！');
+zh('story1', '很久很久以前，星火营地的篝火又大又亮，照着整片森林。');
+zh('story2', '一天晚上，暗影小龙飞来，偷走了星火，把它摔成了五块碎片，藏到了五个地方！');
+zh('story3', '勇敢的小英雄，答对题目、打败怪物，就能把星火碎片一块一块找回来！出发吧！');
+zh('shard_get', '找回了一块星火碎片！营地的篝火更亮了！');
+zh('chest_gold', '哇，是金宝箱！');
+zh('chest_silver', '是银宝箱！');
+zh('gift', '今天的惊喜礼物！');
+const RG_INTRO = ['萤火森林里藏着第一块星火碎片，打败古树精就能拿回来！', '石桥遗迹里藏着第二块星火碎片，石像守卫在看守它！', '水晶矿洞亮晶晶，第三块星火碎片在水晶巨魔手里！', '星光高塔上，星象猫头鹰守着第四块星火碎片！', '最后一块星火碎片在暗影城堡，暗影小龙就在里面！'];
+RG_INTRO.forEach((t, i) => zh('rgi_' + i, t));
+zh('ult_tap', '快点三下，把大招变大！');
+zh('combo', '连击！');
+zh('special', '拿手好戏！');
+zh('roast_more', '再烤一会儿！按住不要放。');
+zh('roast_ok', '烤好啦，金黄金黄的，真香！');
+zh('roast_burnt', '哎呀，烤焦啦！黑乎乎的，哈哈！');

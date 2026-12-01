@@ -109,11 +109,11 @@ for base, poses in groups.items():
     print('角色', base, list(ks))
 
 # 3. 宠物
-for f in glob.glob(f'{RAW}/pets/pet_*.png'):
+for f in glob.glob(f'{RAW}/pets/pet_*.png') + glob.glob(f'{RAW}/pets_adult/adult_*.png'):
     n = os.path.basename(f)[:-4]
     if not want(n): continue
     k = key(np.array(Image.open(f).convert('RGBA')).astype(int)); b = bbox(k)
-    save(Image.fromarray(k).crop((b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6)), f'{OUT}/pet/{n[4:]}.webp', 256)
+    save(Image.fromarray(k).crop((b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6)), f'{OUT}/pet/{n[4:] if n.startswith("pet_") else n}.webp', 256)
     print('宠物', n)
 
 # 4. 背景与场景
