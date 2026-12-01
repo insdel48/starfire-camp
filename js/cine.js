@@ -14,23 +14,32 @@ class Reel {
   constructor(parent, { bars = true, skip = true } = {}) {
     this.el = h('div', 'reel' + (bars ? ' bars' : ''));
     this.layer = h('div', 'reel-layer'); this.el.append(this.layer);
-    this.ctl = new AbortController();
+    this.ctl = new AbortController(); this.shotCtl = new AbortController();
+    this.el.addEventListener('click', () => { if (skip) { sfx('tap'); this.shotCtl.abort(); stopVoice(); } }); // 点画面：这一幕直接放完
     if (skip) { const b = h('button', 'reel-skip', '跳过 ⏭'); b.onclick = e => { e.stopPropagation(); sfx('tap'); this.skip(); }; this.el.append(b); }
     parent.append(this.el);
     anim(this.el, [{ opacity: 0 }, { opacity: 1 }], { duration: T.base });
   }
   get skipped() { return this.ctl.signal.aborted; }
   skip() { if (this.skipped) return; this.ctl.abort(); stopVoice(); this.layer.getAnimations({ subtree: true }).forEach(a => { try { if (a.effect?.getTiming().iterations !== Infinity) a.finish(); } catch {} }); }
-  wait(ms) { return new Promise(r => { if (this.skipped) return r(); const t = setTimeout(r, REDUCED ? Math.min(ms, 400) : ms); this.ctl.signal.addEventListener('abort', () => { clearTimeout(t); r(); }, { once: true }); }); }
-  say(keys) { return this.skipped ? Promise.resolve() : Promise.race([say(keys), new Promise(r => this.ctl.signal.addEventListener('abort', r, { once: true }))]); }
+  wait(ms, keep) { // keep：减少动态效果时也留够看清文字的时间
+    const sig = [this.ctl.signal, this.shotCtl.signal];
+    return new Promise(r => { if (sig.some(s => s.aborted)) return r(); const t = setTimeout(r, REDUCED && !keep ? Math.min(ms, 400) : ms); sig.forEach(s => s.addEventListener('abort', () => { clearTimeout(t); r(); }, { once: true })); });
+  }
+  say(keys, max = 9000) { // 配音最多等 max 毫秒（加载卡住也不会停在这一幕）
+    if (this.skipped || this.shotCtl.signal.aborted) return Promise.resolve();
+    return Promise.race([say(keys), this.wait(max, true)]);
+  }
+  caption(text) { let c = this.el.querySelector('.reel-cap'); if (!c) { c = h('div', 'reel-cap'); this.el.append(c); } c.textContent = text; anim(c, [{ opacity: 0, transform: 'translate(-50%, 10px)' }, { opacity: 1, transform: 'translate(-50%, 0)' }], { duration: T.base }); }
   shot(html) { // 换镜头：新画面淡入，旧画面淡出
+    this.shotCtl = new AbortController();
     const s = h('div', 'shot', html); this.layer.append(s);
     const old = [...this.layer.children].filter(x => x !== s);
     anim(s, [{ opacity: 0 }, { opacity: 1 }], { duration: T.slow });
     old.forEach(o => anim(o, [{ opacity: 1 }, { opacity: 0 }], { duration: T.slow, fill: 'forwards' }).then(() => o.remove()));
     return s;
   }
-  a(el, frames, opt) { if (!el || this.skipped) return Promise.resolve(); return el.animate(frames, { fill: 'forwards', easing: E.inOut, ...opt, duration: REDUCED ? 1 : opt.duration }).finished.catch(() => {}); }
+  a(el, frames, opt) { if (!el || this.skipped) return Promise.resolve(); return el.animate(frames, { fill: 'forwards', easing: E.inOut, ...opt, duration: REDUCED ? 1 : opt.duration, delay: REDUCED ? 0 : opt.delay || 0 }).finished.catch(() => {}); }
   async close() { await anim(this.el, [{ opacity: 1 }, { opacity: 0 }], { duration: T.slow, fill: 'forwards' }); this.el.remove(); }
 }
 
@@ -82,12 +91,14 @@ export async function openingFilm(parent) {
   motes(s.querySelector('.motes'), 30, { color: '#ffcf5a', up: true, size: 5 });
   R.a(s.querySelector('.cam'), [{ transform: 'scale(1.02)' }, { transform: 'scale(1.14)' }], { duration: 9000, easing: 'linear' });
   s.querySelectorAll('.spr').forEach((x, i) => R.a(x, [{ transform: 'translateY(0)' }, { transform: 'translateY(-14%)' }, { transform: 'translateY(0)' }], { duration: 700, delay: i * 200, iterations: 6 }));
+  R.caption('很久很久以前，星火营地的篝火又大又亮，照着整片森林。');
   await Promise.all([R.say('story1'), R.wait(5200)]);
   // 2 暗影小龙飞过，篝火被扑灭，碎片四散
   if (!R.skipped) {
     s = R.shot(`<div class="cam dark" style="background-image:url(${C('cine_sky')})"></div><img class="dragon" src="${C('cine_dragon_big')}">`);
     sfx('boom'); tone(110, .8, 'sawtooth', .2);
     R.a(s.querySelector('.dragon'), [{ transform: 'translate(-130%, 10%) scale(.7)' }, { transform: 'translate(-20%, -5%) scale(1.05)', offset: .5 }, { transform: 'translate(80%, -20%) scale(.8)' }], { duration: 3400, easing: E.inOut });
+    R.caption('一天晚上，暗影小龙飞来，偷走了星火，把它摔成了五块碎片！');
     const say2 = R.say('story2');
     await R.wait(2600);
     if (!R.skipped) {
@@ -104,6 +115,7 @@ export async function openingFilm(parent) {
     R.a(s.querySelector('.mapcam'), [{ transform: 'scale(1.35) translateX(12%)' }, { transform: 'scale(1.05) translateX(-4%)' }], { duration: 7000, easing: E.inOut });
     s.querySelectorAll('.mshard').forEach((x, i) => R.a(x, [{ transform: 'translate(-50%,-50%) scale(0)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.3)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 700, delay: 600 + i * 650, easing: E.out }));
     s.querySelectorAll('.mshard').forEach((x, i) => setTimeout(() => !R.skipped && tone(523 * Math.pow(1.12, i), .2, 'triangle', .2), 600 + i * 650));
+    R.caption('答对题目、打败怪物，就能把星火碎片一块一块找回来！');
     await Promise.all([R.say('story3'), R.wait(5200)]);
   }
   // 4 小英雄集合，标题出现
@@ -112,6 +124,7 @@ export async function openingFilm(parent) {
     R.a(s.querySelector('.lineup'), [{ transform: 'translate(-50%, 60%)', opacity: 0 }, { transform: 'translate(-50%, 0)', opacity: 1 }], { duration: 1100, easing: E.out });
     R.a(s.querySelector('.film-logo'), [{ transform: 'translateX(-50%) scale(2.2)', opacity: 0 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: 700, delay: 1100, easing: E.spring });
     setTimeout(() => !R.skipped && sfx('fanfare'), 1100);
+    R.caption('小英雄们，出发！');
     await Promise.all([R.say('heroes_go'), R.wait(3200)]);
   }
   await R.close();
@@ -131,8 +144,8 @@ export async function levelIntro(parent, { region, level, hero, mon, boss, mini 
   R.a(q('.vs-hero'), [{ transform: 'translateX(-120%)' }, { transform: 'none' }], { duration: 480, delay: 120, easing: E.out });
   if (q('.vs-mon')) R.a(q('.vs-mon'), [{ transform: 'translateX(120%)' }, { transform: 'none' }], { duration: 480, delay: 120, easing: E.out });
   R.a(q('.vs-mark'), [{ transform: 'translate(-50%,-50%) scale(3) rotate(-20deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1) rotate(0)', opacity: 1 }], { duration: 380, delay: 520, easing: E.spring });
-  setTimeout(() => sfx('hit'), 560);
-  await R.wait(1500);
+  setTimeout(() => sfx('hit'), REDUCED ? 0 : 560);
+  await R.wait(1500, true);
   await R.a(R.layer, [{ clipPath: 'circle(80% at 50% 50%)' }, { clipPath: 'circle(0% at 50% 50%)' }], { duration: 420, easing: E.in });
   R.el.remove();
 }
@@ -155,16 +168,16 @@ export async function victory(battleRoot, { stars = 3, boss = false, shard = 0, 
     if (st.classList.contains('on')) tone(660 * Math.pow(1.26, i), .2, 'square', .2);
     await R.wait(220);
   }
-  await R.wait(900);
+  await R.wait(900, true);
   // 打败守关大怪：星火碎片从光柱里升起来
   if (boss && shard) {
     anim(R.layer.querySelector('.win-hero'), [{ opacity: 1 }, { opacity: .25 }], { duration: T.slow, fill: 'forwards' });
     const sh = h('div', 'shard-rise', `<div class="pillar"></div><img src="${D.img('shard')}"><b>星火碎片 ${shard} / 5</b>`); R.layer.append(sh);
-    say('shard_get'); sfx('open');
+    sfx('open');
     R.a(sh.querySelector('.pillar'), [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 500, easing: E.out });
     R.a(sh.querySelector('img'), [{ transform: 'translateY(160px) scale(.3) rotate(0)', opacity: 0 }, { transform: 'translateY(-10px) scale(1.25) rotate(360deg)', opacity: 1, offset: .7 }, { transform: 'translateY(0) scale(1) rotate(360deg)', opacity: 1 }], { duration: 1300, easing: E.out });
     R.a(sh.querySelector('b'), [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 900 });
-    await R.wait(2600);
+    await Promise.all([R.say('shard_get', 6500), R.wait(2600, true)]);
   }
   field?.getAnimations().forEach(a => a.cancel());
   await R.close();
@@ -177,8 +190,9 @@ export async function travel(parent, region) {
   R.layer.innerHTML = `<div class="travel"><img src="${C('cine_worldmap')}"><div class="tv-word">前往 ${rg.name}！</div></div>`;
   say('go_r' + region); sfx('fanfare');
   const q = s => R.layer.querySelector(s);
-  R.a(q('.travel img'), [{ transform: `scale(1.6) translateX(${(2 - region) * 18}%)` }, { transform: `scale(1.9) translateX(${(2 - region) * 20}%)` }], { duration: 2400, easing: 'linear' });
+  const tx = (k, lim) => Math.max(-lim, Math.min(lim, (2 - region) * k)); // 平移不超过放大后多出来的那一截，不露黑边
+  R.a(q('.travel img'), [{ transform: `scale(1.6) translateX(${tx(18, 17)}%)` }, { transform: `scale(1.9) translateX(${tx(20, 22)}%)` }], { duration: 2400, easing: 'linear' });
   R.a(q('.tv-word'), [{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 500, easing: E.spring });
-  await R.wait(2200);
+  await R.wait(2200, true);
   await R.close();
 }

@@ -723,3 +723,9 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 .win-word { top: 16%; } .win-stars { top: 27%; }
 .shard-rise { top: 52%; }
 .shot .rays, .reel .rays, .reel.win .rays { margin: 0; transform: translate(-50%, -50%); } /* 旋转动画自带居中，不再额外偏移 */
+
+/* 地图镜头：地图保持 3:2 完整比例居中，碎片坐标和图片对得上 */
+.mapcam { inset: auto; left: 50%; top: 50%; width: max(100%, calc(var(--H, 800px) * 1.5)); aspect-ratio: 3 / 2; translate: -50% -50%; }
+.mapcam > img:first-child { object-fit: fill; }
+.travel img { position: absolute; left: 50%; top: 50%; width: max(100%, calc(var(--H, 800px) * 1.5)); height: auto; aspect-ratio: 3 / 2; object-fit: fill; translate: -50% -50%; }
+.reel-cap { position: absolute; left: 50%; bottom: 10.5%; transform: translateX(-50%); z-index: 6; max-width: 86%; padding: 10px 26px; border-radius: 10px; background: #000b; color: #fff3c8; font-size: 30px; line-height: 1.4; text-align: center; pointer-events: none; }

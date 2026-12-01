@@ -86,9 +86,10 @@ document.fonts?.load('700 40px Andika');
 export function start() {
   const el = h('div', 'screen start');
   const playBtn = btn('play', '<span class="tri"></span><b>开始</b>', () => {
-    unlock(); S.started = true; save();
-    if (!S.storyIntro) { S.storyIntro = 1; save(); openingFilm(stage).then(() => camp(true, 'fade')); } else camp(true, 'zoom');
-    setTimeout(() => { if (!stage.querySelector('.reel')) bgm('camp'); setBgm(S.settings.bgm); preload(['ok0', 'ok1', 'ok2', 'no0', 'no1', 'no2']); }, T.slow + 100); // 等画面切完再开音乐、预读语音
+    if (playBtn._go) return; playBtn._go = true; playBtn.disabled = true; // 连按也只开一次
+    unlock(); S.started = true; save(); setBgm(S.settings.bgm);
+    if (!S.storyIntro) { S.storyIntro = 1; save(); openingFilm(stage).then(() => { if (screen === el) camp(true, 'fade'); }); } else camp(true, 'zoom');
+    setTimeout(() => { if (!stage.querySelector('.reel')) bgm('camp'); preload(['ok0', 'ok1', 'ok2', 'no0', 'no1', 'no2']); }, T.slow + 100); // 等画面切完再开音乐、预读语音
   });
   // 打开游戏：星空 → 营地 → 标题一个字一个字落下，最后弹出“开始”。点一下画面可以直接跳到最后
   const delay = titleIntro(el);
@@ -498,8 +499,10 @@ function worldMap(how = 'push') {
     const target = nodeAt(S.cleared);
     if (S.cleared % 6 === 0) await travel(el, S.cleared / 6); // 新区域
     await wait(250);
+    if (screen !== el) return; // 已经离开地图
     smoothScroll(scroller, centerOn(S.cleared));
     await wait(REDUCED ? 0 : 300);
+    if (screen !== el) return;
     flip(heroTag, () => target.append(heroTag), { duration: T.reward, easing: E.inOut });
     sfx('step');
     await wait(REDUCED ? 0 : T.reward - 100);
@@ -623,7 +626,7 @@ function miniRun(kind, r, practice, { intro, outro } = {}) {
     let startT;
     el.append(root, pause); el.cleanup = () => { clearTimeout(startT); stop.abort(); };
     stop.signal.addEventListener('abort', () => resolve(null), { once: true });
-    show(el, 'zoom').then(async () => { if (intro) await levelIntro(el, intro); say('mini_' + kind); });
+    show(el, 'zoom').then(async () => { if (intro) await levelIntro(el, intro); if (!stop.signal.aborted) say('mini_' + kind); });
     const L = Math.max(1, Math.min(5, r + 1 + (S.settings.mathShift || 0) + (S.adapt || 0)));
     startT = setTimeout(() => !stop.signal.aborted && runMini(kind, { region: r, root, signal: stop.signal, mathLevel: L, hero: S.hero, paused: () => !!stage.querySelector('.pause-m') }).then(async res => { if (res.aborted) return; if (outro) await victory(root, { stars: res.bad <= 1 ? 3 : res.bad <= 3 ? 2 : 1, ...outro }); if (!stop.signal.aborted) resolve(res); }), intro ? 4000 : 2200);
   });
