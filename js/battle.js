@@ -45,6 +45,7 @@ export class Battle {
   setPet(id, src, cls = '', hat) { this.pet.hidden = !id; if (id) { this.petImg.src = src || `assets/img/pet/${id}.webp`; this.pet.className = 'actor pet ' + cls; this.pet.querySelector('.hat')?.remove(); if (hat) this.pet.insertAdjacentHTML('beforeend', `<img class="hat" src="${hat}" alt="">`); } }
   // 宠物助攻：冲到怪物面前撞一下，冒星星，再跑回来
   async petAssist() {
+    if (this.dead) return;
     if (this.pet.hidden || this.dead || this.monId === 'chest') return;
     const d = this.mon.offsetLeft - this.pet.offsetLeft - this.pet.offsetWidth;
     sfx('pop');
@@ -91,6 +92,7 @@ export class Battle {
 
   // 连击：英雄头上冒出“2 连击”，越连越大
   combo(n) {
+    if (this.dead) return;
     const c = this.center(this.hero), d = document.createElement('div');
     d.className = 'combo'; d.innerHTML = `<b>${n}</b> 连击！`; d.style.left = c.x + 'px'; d.style.top = (c.y - c.w * .7) + 'px';
     d.style.fontSize = Math.min(60, 30 + n * 5) + 'px'; this.f.append(d);
@@ -98,9 +100,11 @@ export class Battle {
     d.animate([{ transform: 'translate(-50%,0) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-40%) scale(1.15)', opacity: 1, offset: .3 }, { transform: 'translate(-50%,-70%) scale(1)', opacity: 1, offset: .75 }, { transform: 'translate(-50%,-90%)', opacity: 0 }], { duration: 1100, easing: 'ease-out' }).finished.catch(() => {}).then(() => d.remove());
     this.burst(this.hero, 10 + n * 3, ['#ffe36b', '#ff9a2a', '#fff'], { up: true, speed: 2 });
   }
-  specialty() { this.damageText(this.hero, '拿手好戏！', '#9fffb0'); this.burst(this.hero, 14, ['#9fffb0', '#fff'], { up: true, speed: 1.8 }); }
+  specialty() {
+    if (this.dead) return; this.damageText(this.hero, '拿手好戏！', '#9fffb0'); this.burst(this.hero, 14, ['#9fffb0', '#fff'], { up: true, speed: 1.8 }); }
   // 远程英雄的普通攻击：从手里飞出自己的招式
   async shoot() {
+    if (this.dead) return;
     const kind = { mage: 'star', mech: 'gear', ranger: 'arrow', alchemist: 'bubble', bard: 'note' }[this.heroId];
     const p = document.createElement('i'); p.className = 'proj proj-' + kind;
     const a = this.center(this.hero), b = this.center(this.mon);
@@ -109,12 +113,15 @@ export class Battle {
     p.remove();
   }
   async attack(frac, crit) {
+    if (this.dead) return;
     this.busy = true; this.stopIdle();
     if (this.heroId !== 'knight') { // 远程：原地出招
       this.pose('windup');
       await play(this.hero, [{ transform: 'none' }, { transform: 'translateX(-6%) scale(.96,1.04)' }], { duration: 180, easing: 'steps(3,end)' });
+      if (this.dead) return;
       this.pose('attack'); sfx('swing');
       await this.shoot();
+      if (this.dead) return;
       if (this.shielded) { this.shielded = false; this.mon.classList.remove('shield-on'); this.damageText(this.mon, '破盾！', '#9fe0ff'); sfx('boom'); this.burst(this.mon, 40, ['#bfe8ff', '#ffffff', '#6ab0ff'], { speed: 3 }); }
       if (crit) this.flashScreen('#fff', 140, .5);
       await Promise.all([this.hurt(frac, !!crit, crit ? '暴击！' : null), play(this.hero, [{ transform: 'translateX(-6%)' }, { transform: 'none' }], { duration: 200, fill: 'none' })]);
@@ -124,11 +131,13 @@ export class Battle {
     this.pose('windup');
     await play(this.hero, [{ transform: 'translateX(0)' }, { transform: 'translateX(-8%) rotate(-6deg) scale(.96,1.04)' }], { duration: 200, easing: 'steps(3,end)' });
     await wait(80);
+    if (this.dead) return;
     this.pose('attack'); sfx('swing');
     const d = this.dist();
     this.burst(this.hero, 8, ['#c9d6c0', '#8fa38a'], { up: true, speed: 1.4, g: .05 });
     if (!this.pet.hidden) play(this.pet, [{ transform: 'translateY(0)' }, { transform: 'translateY(-40%)' }, { transform: 'translateY(0)' }], { duration: 400, fill: 'none' });
     await play(this.hero, [{ transform: 'translateX(-8%) rotate(-6deg) scale(.96,1.04)' }, { transform: `translateX(${d}px) rotate(4deg) scale(1.08,.94)` }], { duration: 140, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    if (this.dead) return;
     this.slash();
     if (this.shielded) { this.shielded = false; this.mon.classList.remove('shield-on'); this.damageText(this.mon, '破盾！', '#9fe0ff'); sfx('boom'); this.burst(this.mon, 40, ['#bfe8ff', '#ffffff', '#6ab0ff'], { speed: 3 }); }
     if (crit) { this.flashScreen('#fff', 140, .5); }
@@ -138,6 +147,7 @@ export class Battle {
   }
 
   async hurt(frac, big, label) {
+    if (this.dead) return;
     this.mpose('hurt');
     this.burst(this.mon, big ? 60 : 22, ['#fff', '#ffd24a', '#ff9a2a', '#c77dff'], { speed: big ? 3.5 : 2.4 });
     this.damageText(this.mon, label || (big ? '大招！' : '+1'), big ? '#ffe36b' : '#fff4a8');
@@ -156,6 +166,7 @@ export class Battle {
     return this.monPromise;
   }
   async _monsterAttack() {
+    if (this.dead) return;
     if (this.kind === 'chest') { await play(this.mon, [{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], { duration: 400, fill: 'none' }); return; }
     this.stopIdle();
     await play(this.mon, [{ transform: 'scale(1,1)' }, { transform: 'scale(1.2,.75)' }], { duration: 220, easing: 'steps(4,end)' });
@@ -200,6 +211,7 @@ export class Battle {
   }
 
   async defeat() {
+    if (this.dead) return;
     this.stopIdle();
     if (this.kind === 'chest') {
       this.mpose('hurt'); sfx('open');
@@ -237,14 +249,17 @@ export class Battle {
   flashScreen(color, dur = 160, peak = .5) { if (REDUCED) return Promise.resolve(); const f = this.f.querySelector('.flash'); f.style.background = color; return f.animate([{ opacity: peak }, { opacity: 0 }], { duration: dur }).finished.catch(() => {}); }
   hitFlash(el) { if (REDUCED) return Promise.resolve(); return el.animate([{ filter: 'brightness(4) saturate(0)' }, { filter: 'none' }, { filter: 'brightness(4) saturate(0)' }, { filter: 'none' }], { duration: 220, easing: 'steps(4,end)' }).finished.catch(() => {}); }
   shield() {
+    if (this.dead) return;
     const s = document.createElement('div'); s.className = 'shield'; const c = this.center(this.hero);
     s.style.left = c.x + 'px'; s.style.top = c.y + 'px'; this.f.append(s); setTimeout(() => s.remove(), 700);
   }
   slash() {
+    if (this.dead) return;
     const s = document.createElement('div'); s.className = 'slash'; const c = this.center(this.mon);
     s.style.left = c.x + 'px'; s.style.top = c.y + 'px'; this.f.append(s); setTimeout(() => s.remove(), 400);
   }
   damageText(el, text, color) {
+    if (this.dead) return;
     const c = this.center(el), d = document.createElement('div');
     d.className = 'dmg'; d.textContent = text; d.style.color = color; d.style.left = c.x + 'px'; d.style.top = (c.y - c.w * .45) + 'px';
     this.f.append(d);

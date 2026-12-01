@@ -105,8 +105,9 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
         record('py', 'py.fish', true); // 记分、加热、目标都在这一个点一起写
         anim(bucket, [{ transform: 'none' }, { transform: 'scale(1.15,.9)' }, { transform: 'none' }], { duration: T.slow, easing: E.spring });
         win(bucket);
-        await wait(700); busy = false;
-        if (round < def.rounds && await gate()) newTarget();
+        await wait(700);
+        if (round < def.rounds && await gate()) await newTarget(); // 换好新鱼再放开
+        busy = false;
       } else {
         record('py', 'py.fish', false); miss(f); f.fast = 40; f.dir *= -1; f.classList.toggle('left', f.dir < 0);
         drawLine(x0, y0); busy = false;
@@ -175,7 +176,9 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
         if (b.k === target) {
           b.popped = true; busy = true; a.pause(); record('en', 'en.balloon', true); sfx('boom');
           b.classList.add('pop'); win(b); say('ew_' + target);
-          await wait(450); a.cancel(); b.remove(); await wait(500); if (!alive) return; busy = false; if (round < def.rounds && await gate()) newT();
+          await wait(450); a.cancel(); b.remove(); await wait(500); if (!alive) return;
+          if (round < def.rounds && await gate()) { newT(); field.querySelectorAll('.bal').forEach(x => x.k !== target && x.k === b.k && x.remove()); } // 换好新词、清掉旧答案的气球再放开
+          busy = false;
         } else { record('en', 'en.balloon', false); miss(b); }
       };
     };

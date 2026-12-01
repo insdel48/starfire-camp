@@ -39,12 +39,12 @@ button:disabled { cursor: default; }
 @keyframes breathe { 50% { transform: scale(var(--breathe, 1.04)); } }
 
 /* 营地 */
-.camp-scene { position: absolute; inset: 0; background: url(../assets/img/bg/bg_camp.webp) center / cover; }
+.camp-scene { position: absolute; inset: 0; z-index: 0; background: url(../assets/img/bg/bg_camp.webp) center / cover; } /* 自成一层：里面的前后排序不会盖过按钮 */
 .deco, .camp-hero, .camp-pet, .tablet { position: absolute; transform: translate(-50%, -100%); }
 .deco > img:first-child, .camp-hero > img:first-child, .camp-pet > img:first-child, .tablet > img { width: 100%; display: block; }
 .camp-hero { filter: drop-shadow(0 6px 0 #0006); }
 .camp-hero.flip { transform: translate(-50%, -100%) scaleX(-1); } /* 镜像放在外层，点了跳一下不会翻回来 */
-.camp-hero.main { z-index: 3; animation: idlebob 1.2s steps(4) infinite; }
+.camp-hero.main { animation: idlebob 1.2s steps(4) infinite; }
 @keyframes idlebob { 50% { transform: translate(-50%, -100%) scale(1.03, .97); } }
 .camp-pet { width: 7%; z-index: 2; }
 .camp-pet.main { z-index: 4; }
@@ -52,14 +52,14 @@ button:disabled { cursor: default; }
 .camp-pet.walk img { animation: face 14s steps(1, end) infinite; animation-delay: inherit; }
 @keyframes walk { 0%, 5% { translate: 0 0; } 45%, 55% { translate: 160% 0; } 95%, 100% { translate: 0 0; } }
 @keyframes face { 0% { scale: 1 1; } 50% { scale: -1 1; } }
-.fire { position: absolute; left: 49%; top: 63.5%; width: calc(6.5% * var(--big, 1)); transform: translate(-50%, -88%); z-index: 2; }
+.fire { position: absolute; left: 49%; top: 63.5%; width: calc(6.5% * var(--big, 1)); transform: translate(-50%, -88%); z-index: 63; }
 .fire img { width: 100%; display: block; }
 .fire img + img { position: absolute; left: 0; top: 0; }
 .fire img.off { visibility: hidden; }
 .fire::before { content: ''; position: absolute; left: 50%; top: 60%; width: 600%; height: 300%; transform: translate(-50%, -50%); pointer-events: none;
   background: radial-gradient(ellipse, #ffb04a40 0, #ff8a2a18 35%, #0000 65%); animation: glow 1.6s var(--e-inout) infinite alternate; }
 @keyframes glow { to { opacity: .65; } }
-.tablet { left: 59%; top: 57%; width: 6.5%; z-index: 1; }
+.tablet { left: 59%; top: 57%; width: 6.5%; z-index: 57; }
 .badges { position: absolute; left: 18%; right: 18%; top: 30%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
 .badges i { aspect-ratio: 1; border-radius: 50%; background: #0004; border: 2px solid #0005; }
 .b-1 { background: #c87a3a !important; } .b-2 { background: #d8dce8 !important; } .b-3 { background: #ffd24a !important; box-shadow: 0 0 8px #ffd24a; }
@@ -569,7 +569,7 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 .node .mini-ic { font-size: 50px; }
 
 /* ===== 宠物、蛋、营地小玩具、故事、惊喜 ===== */
-.nest { position: absolute; left: 31%; top: 84%; width: 8%; transform: translate(-50%, -100%); z-index: 3; }
+.nest { position: absolute; left: 31%; top: 84%; width: 8%; transform: translate(-50%, -100%); z-index: 84; }
 .nest img { width: 100%; display: block; position: relative; z-index: 1; }
 .nest .straw { position: absolute; left: -15%; right: -15%; bottom: -8%; height: 38%; border-radius: 50%; background: repeating-linear-gradient(60deg, #c89a4a 0 6px, #8a5a2b 6px 10px); border: 3px solid #4a2e10; }
 .nest.empty { height: 40px; }
@@ -577,15 +577,15 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 @keyframes eggwob { 0%, 60%, 100% { rotate: 0deg; } 70% { rotate: -10deg; } 80% { rotate: 9deg; } 90% { rotate: -5deg; } }
 .nest .heat { position: absolute; left: 0; right: 0; bottom: -30px; height: 12px; border: 2px solid #e9d9a8; border-radius: 6px; background: #0007; overflow: hidden; }
 .nest .heat b { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, #ffb02a, #ff5a2a); }
-.shards { position: absolute; left: 49%; top: 58%; width: 0; height: 0; z-index: 2; pointer-events: none; animation: orbit 12s linear infinite; }
+.shards { position: absolute; left: 49%; top: 58%; width: 0; height: 0; z-index: 64; pointer-events: none; animation: orbit 12s linear infinite; }
 .shards img { position: absolute; width: 34px; margin: -17px; transform: rotate(calc(var(--i) / var(--n) * 360deg)) translateX(95px) rotate(calc(var(--i) / var(--n) * -360deg)); filter: drop-shadow(0 0 8px #ffb02a); }
 @keyframes orbit { to { rotate: 360deg; } }
-.gift { position: absolute; left: 70%; top: 88%; width: 7%; transform: translate(-50%, -100%); z-index: 4; }
+.gift { position: absolute; left: 72%; top: 80%; width: 7%; transform: translate(-50%, -100%); z-index: 80; }
 .gift > img { width: 100%; display: block; animation: breathe 1.4s var(--e-inout) infinite; }
 .gift i { position: absolute; top: -40%; left: 50%; translate: -50% 0; font-size: 40px; font-style: normal; animation: bob 1.4s var(--e-inout) infinite; }
 .gift-tag { position: absolute; bottom: 110%; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 4px; font-size: 30px; color: #ffd24a; -webkit-text-stroke: 3px #3b1d00; paint-order: stroke; white-space: nowrap; }
 .gift-tag img { width: 50px; }
-.deco.lifting { z-index: 9; filter: drop-shadow(0 18px 10px #0007); scale: 1.08; }
+.deco.lifting { z-index: 99 !important; filter: drop-shadow(0 18px 10px #0007); scale: 1.08; }
 .lanternpost.lit, .deco.lit img { filter: drop-shadow(0 0 26px #ffd24a) brightness(1.2); }
 .camp-scene.dance .camp-hero img, .camp-scene.dance .camp-pet img { animation: dance .5s var(--e-inout) infinite alternate; }
 @keyframes dance { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-14%) rotate(6deg); } }

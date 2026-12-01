@@ -107,7 +107,9 @@ function camp(first, how = 'back') {
   for (const d of D.DECOR) if (S.decor.includes(d.id)) {
     const e = h('button', 'deco', `<img src="${D.img(d.id)}" alt="">`);
     Object.assign(e.style, { left: d.x + '%', top: d.y + '%', width: d.w + '%' });
-    const pos = S.decorPos?.[d.id]; if (pos) Object.assign(e.style, { left: Math.max(6, Math.min(94, pos[0])) + '%', top: Math.max(55, Math.min(78, pos[1])) + '%' });
+    const pos = S.decorPos?.[d.id];
+    if (pos) { let x = Math.max(6, Math.min(94, pos[0])), y = Math.max(55, Math.min(76, pos[1])); if (Math.abs(x - 40) < 9 && y > 62) x = x < 40 ? 28 : 52; Object.assign(e.style, { left: x + '%', top: y + '%' }); }
+    e.style.zIndex = Math.round(parseFloat(e.style.top));
     if (d.id === 'marshmallow') e.addEventListener('pointerdown', ev => roast(e, scene, ev.pointerId)); // 按住烤
     e.onclick = () => { if (e._moved || d.id === 'marshmallow') return; toy(e, d.id, scene); };
     dragDecor(e, d.id, scene);
@@ -128,7 +130,7 @@ function camp(first, how = 'back') {
   order.forEach((id, i) => {
     const [x, y, s] = HERO_SPOTS[i];
     const e = h('button', 'camp-hero' + (i === 0 ? ' main' : ''), `<img src="${chr(id)}" alt="">`);
-    Object.assign(e.style, { left: x + '%', top: y + '%', width: 13 * s + '%' });
+    Object.assign(e.style, { left: x + '%', top: y + '%', width: 13 * s + '%', zIndex: y });
     if (i > 0 && x > 50) e.classList.add('flip');
     e.onclick = () => { hop(e.firstChild); sfx('pop'); say('hero_hi_' + id); };
     if (!seen.heroes.includes(id)) arrivals.push(e);
@@ -138,7 +140,7 @@ function camp(first, how = 'back') {
   S.pets.forEach((id, i) => {
     const main = id === S.pet;
     const e = h('button', 'camp-pet ' + P.petCls(id) + (main ? ' main' : ' walk'), `<img src="${P.petImg(id)}" alt="">${hatOf(id)}`);
-    Object.assign(e.style, main ? { left: '50%', top: '82%' } : { left: 20 + i * 12 + '%', top: 60 + (i % 2) * 6 + '%', animationDelay: -i * 2 + 's' });
+    Object.assign(e.style, main ? { left: '50%', top: '82%', zIndex: 82 } : { left: 20 + i * 12 + '%', top: 60 + (i % 2) * 6 + '%', zIndex: 60 + (i % 2) * 6, animationDelay: -i * 2 + 's' });
     e.onclick = () => { sfx('pop'); say('pet_' + id); hop(e.firstChild); };
     if (!seen.pets.includes(id)) arrivals.push(e);
     scene.append(e);
@@ -199,7 +201,7 @@ function toy(e, id, scene) {
   if (id === 'gramophone') { // 放音乐：大家一起跳舞，音符飘出来
     toyBusy[id] = true; sfx('pop'); scene.classList.add('dance');
     const notes = setInterval(() => { if (!e.isConnected) return clearInterval(notes); const n = h('i', 'note', pick(['♪', '♫', '♬'])); e.append(n); setTimeout(() => n.remove(), 1600); }, 300);
-    [523, 659, 784, 880, 784, 659, 523, 587, 659, 523].forEach((f, i) => setTimeout(() => e.isConnected && tone(f, .22, 'triangle', .18), i * 300));
+    [523, 659, 784, 880, 784, 659, 523, 587, 659, 523].forEach((f, i) => setTimeout(() => e.isConnected && !e.closest('.leaving') && tone(f, .22, 'triangle', .18), i * 300));
     setTimeout(() => { clearInterval(notes); scene.classList.remove('dance'); toyBusy[id] = false; }, 3200); return;
   }
   if (id === 'swing') { toyBusy[id] = true; sfx('step'); anim(img, [{ transform: 'rotate(0)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-12deg)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(0)' }], { duration: 2400, easing: E.inOut, channel: 'tap' }).then(() => (toyBusy[id] = false)); return; }
@@ -218,12 +220,13 @@ function roast(e, scene, pid) {
   if (e._roasting) return;
   const m = h('i', 'mallow'); e.append(m); e._roasting = true;
   let t0 = performance.now(), done = false, raf;
-  const step = () => { if (!e.isConnected) { cancelAnimationFrame(raf); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); return; } const k = Math.min(1.4, (performance.now() - t0) / 2200); m.style.setProperty('--roast', k); if (k >= 1.4 && !m._burnt) { m._burnt = true; sfx('no'); } raf = requestAnimationFrame(step); };
+  const gone = () => !e.isConnected || !!e.closest('.leaving');
+  const step = () => { if (gone()) { cancelAnimationFrame(raf); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); return; } const k = Math.min(1.4, (performance.now() - t0) / 2200); m.style.setProperty('--roast', k); if (k >= 1.4 && !m._burnt) { m._burnt = true; sfx('no'); } raf = requestAnimationFrame(step); };
   raf = requestAnimationFrame(step); sfx('pop');
   const end = async ev => {
     if (done || (ev && ev.pointerId !== pid)) return; done = true; cancelAnimationFrame(raf); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
     const k = parseFloat(m.style.getPropertyValue('--roast')) || 0;
-    if (e._moved || ev?.type === 'pointercancel') { m.remove(); e._roasting = false; return; } // 其实是在拖动摆件
+    if (e._moved || ev?.type === 'pointercancel' || gone()) { m.remove(); e._roasting = false; return; } // 拖动摆件、或者已经离开营地
     const hero = scene.querySelector('.camp-hero.main');
     if (k < .5) { say('roast_more'); m.remove(); e._roasting = false; return; }
     await flyBetween(m.cloneNode(), m, hero, stage, { size: 34, lift: 60, duration: T.slow }); m.remove();
@@ -283,13 +286,13 @@ function dragDecor(e, id, scene) {
       const dx = (m.clientX - sx) / r.width * 100, dy = (m.clientY - sy) / r.height * 100;
       if (!e._moved && Math.hypot(m.clientX - sx, m.clientY - sy) < 12) return;
       if (!e._moved) { e._moved = true; e.classList.add('lifting'); try { e.setPointerCapture(pid); } catch {} }
-      e.style.left = Math.max(6, Math.min(94, x0 + dx)) + '%'; e.style.top = Math.max(55, Math.min(78, y0 + dy)) + '%';
+      e.style.left = Math.max(6, Math.min(94, x0 + dx)) + '%'; e.style.top = Math.max(55, Math.min(76, y0 + dy)) + '%';
     };
     const up = u => {
       if (u.pointerId !== pid) return;
       removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); e._pid = null;
       if (e._moved && u.type === 'pointercancel') { e.classList.remove('lifting'); e.style.left = x0 + '%'; e.style.top = y0 + '%'; setTimeout(() => { if (e._gest === gest) e._moved = false; }, 50); return; }
-      if (e._moved) { e.classList.remove('lifting'); (S.decorPos ||= {})[id] = [parseFloat(e.style.left), parseFloat(e.style.top)]; save(); sfx('step'); setTimeout(() => { if (e._gest === gest) e._moved = false; }, 50); }
+      if (e._moved) { e.classList.remove('lifting'); e.style.zIndex = Math.round(parseFloat(e.style.top)); (S.decorPos ||= {})[id] = [parseFloat(e.style.left), parseFloat(e.style.top)]; save(); sfx('step'); setTimeout(() => { if (e._gest === gest) e._moved = false; }, 50); }
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   });
