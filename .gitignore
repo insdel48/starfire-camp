@@ -1,0 +1,12 @@
+raw/
+jobs/*.txt
+tts-test/
+.DS_Store
+node_modules/
+tools/*.log
+tools/*.txt
+tools/vt.json
+docs/style-ref.jpg
+docs/knight_idle_ref.png
+docs/frames-sheet.png
+docs/battle-demo.html

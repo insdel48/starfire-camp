@@ -1,0 +1,17 @@
+{
+ "obj_animals1": "duck rabbit cat dog fish bird horse cow sheep",
+ "obj_animals2": "pig hen frog panda tiger monkey elephant lion butterfly",
+ "obj_animals3": "turtle camel shark woodpecker goldfish squirrel snail octopus penguin",
+ "obj_food1": "apple greenapple banana watermelon grapes pear strawberry orange peach",
+ "obj_food2": "radish carrot cake bread egg milk rice mushroom corn",
+ "obj_things1": "umbrella book schoolbag pencil ruler eraser ball kite hat",
+ "obj_things2": "shoe cup lamp bed chair table door key scissors",
+ "obj_things3": "paperclip nail block stone leaf rubberduck paper plane car",
+ "obj_things4": "boat train bike kettle socket thunder snowman rainbow flower",
+ "obj_nature": "sun moon star cloud raincloud tree grass mountain cactus",
+ "obj_body": "eye nose ear mouth hand foot piano violin flute",
+ "obj_cycle1": "xylophone trumpet drum bfegg caterpillar chrysalis seed sprout seedling",
+ "obj_cycle2": "bloom frogeggs tadpole tadpolelegs hatching chick chest chestopen coin",
+ "deco1": "tent telescope easel gramophone marshmallow lanternpost bookshelf flowerpot banner",
+ "deco2": "tablet stall flame1 flame2 flame3 crown medal swing signpost"
+}

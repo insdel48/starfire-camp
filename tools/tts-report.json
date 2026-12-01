@@ -1,0 +1,5875 @@
+{
+"nm_duck": {
+"ok": true,
+"score": 1.0,
+"heard": "鸭子。",
+"dur": 0.82,
+"text": "鸭子"
+},
+"nm_rabbit": {
+"ok": true,
+"score": 1.0,
+"heard": "兔子。",
+"dur": 1.14,
+"text": "兔子"
+},
+"nm_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "小猫。",
+"dur": 0.53,
+"text": "小猫"
+},
+"nm_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "小狗。",
+"dur": 1.33,
+"text": "小狗"
+},
+"nm_fish": {
+"ok": true,
+"score": 1.0,
+"heard": "小鱼。",
+"dur": 1.01,
+"text": "小鱼"
+},
+"nm_bird": {
+"ok": true,
+"score": 1.0,
+"heard": "小鸟。",
+"dur": 1.17,
+"text": "小鸟"
+},
+"nm_horse": {
+"ok": true,
+"score": 1.0,
+"heard": "马。",
+"dur": 1.01,
+"text": "马"
+},
+"nm_cow": {
+"ok": true,
+"score": 1.0,
+"heard": "奶牛。",
+"dur": 1.1,
+"text": "奶牛"
+},
+"nm_sheep": {
+"ok": true,
+"score": 1.0,
+"heard": "绵羊。",
+"dur": 0.98,
+"text": "绵羊"
+},
+"nm_pig": {
+"ok": true,
+"score": 1.0,
+"heard": "小猪。",
+"dur": 0.89,
+"text": "小猪"
+},
+"nm_hen": {
+"ok": true,
+"score": 1.0,
+"heard": "母鸡。",
+"dur": 1.4,
+"text": "母鸡"
+},
+"nm_frog": {
+"ok": true,
+"score": 1.0,
+"heard": "青蛙。",
+"dur": 1.5,
+"text": "青蛙"
+},
+"nm_panda": {
+"ok": true,
+"score": 1.0,
+"heard": "熊猫。",
+"dur": 1.37,
+"text": "熊猫"
+},
+"nm_tiger": {
+"ok": true,
+"score": 1.0,
+"heard": "老虎。",
+"dur": 2.02,
+"text": "老虎"
+},
+"nm_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "猴子。",
+"dur": 1.41,
+"text": "猴子"
+},
+"nm_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "大象。",
+"dur": 1.03,
+"text": "大象"
+},
+"nm_lion": {
+"ok": true,
+"score": 1.0,
+"heard": "狮子。",
+"dur": 1.39,
+"text": "狮子"
+},
+"nm_butterfly": {
+"ok": true,
+"score": 1.0,
+"heard": "蝴蝶。",
+"dur": 1.19,
+"text": "蝴蝶"
+},
+"nm_turtle": {
+"ok": true,
+"score": 1.0,
+"heard": "乌龟。",
+"dur": 1.06,
+"text": "乌龟"
+},
+"nm_camel": {
+"ok": true,
+"score": 1.0,
+"heard": "骆驼。",
+"dur": 0.86,
+"text": "骆驼"
+},
+"nm_shark": {
+"ok": true,
+"score": 1.0,
+"heard": "鲨鱼。",
+"dur": 0.87,
+"text": "鲨鱼"
+},
+"nm_woodpecker": {
+"ok": true,
+"score": 1.0,
+"heard": "啄木鸟。",
+"dur": 1.75,
+"text": "啄木鸟"
+},
+"nm_goldfish": {
+"ok": true,
+"score": 1.0,
+"heard": "金鱼。",
+"dur": 0.93,
+"text": "金鱼"
+},
+"nm_squirrel": {
+"ok": true,
+"score": 1.0,
+"heard": "松鼠。",
+"dur": 1.49,
+"text": "松鼠"
+},
+"nm_snail": {
+"ok": true,
+"score": 1.0,
+"heard": "蜗牛。",
+"dur": 0.94,
+"text": "蜗牛"
+},
+"nm_octopus": {
+"ok": true,
+"score": 1.0,
+"heard": "章鱼。",
+"dur": 0.92,
+"text": "章鱼"
+},
+"nm_penguin": {
+"ok": true,
+"score": 1.0,
+"heard": "企鹅。",
+"dur": 0.99,
+"text": "企鹅"
+},
+"nm_apple": {
+"ok": true,
+"score": 1.0,
+"heard": "苹果。",
+"dur": 1.67,
+"text": "苹果"
+},
+"nm_banana": {
+"ok": true,
+"score": 1.0,
+"heard": "香蕉。",
+"dur": 0.94,
+"text": "香蕉"
+},
+"nm_watermelon": {
+"ok": true,
+"score": 1.0,
+"heard": "西瓜。",
+"dur": 1.54,
+"text": "西瓜"
+},
+"nm_grapes": {
+"ok": true,
+"score": 1.0,
+"heard": "葡萄。",
+"dur": 0.93,
+"text": "葡萄"
+},
+"nm_pear": {
+"ok": true,
+"score": 1.0,
+"heard": "梨。",
+"dur": 0.51,
+"text": "梨"
+},
+"nm_strawberry": {
+"ok": true,
+"score": 1.0,
+"heard": "草莓。",
+"dur": 0.93,
+"text": "草莓"
+},
+"nm_orange": {
+"ok": true,
+"score": 1.0,
+"heard": "橙子。",
+"dur": 1.33,
+"text": "橙子"
+},
+"nm_peach": {
+"ok": true,
+"score": 1.0,
+"heard": "桃子。",
+"dur": 1.53,
+"text": "桃子"
+},
+"nm_carrot": {
+"ok": true,
+"score": 1.0,
+"heard": "胡萝卜。",
+"dur": 1.47,
+"text": "胡萝卜"
+},
+"nm_cake": {
+"ok": true,
+"score": 1.0,
+"heard": "蛋糕。",
+"dur": 1.44,
+"text": "蛋糕"
+},
+"nm_bread": {
+"ok": true,
+"score": 1.0,
+"heard": "面包。",
+"dur": 1.42,
+"text": "面包"
+},
+"nm_egg": {
+"ok": true,
+"score": 1.0,
+"heard": "鸡蛋。",
+"dur": 0.95,
+"text": "鸡蛋"
+},
+"nm_milk": {
+"ok": true,
+"score": 1.0,
+"heard": "牛奶。",
+"dur": 0.99,
+"text": "牛奶"
+},
+"nm_corn": {
+"ok": true,
+"score": 1.0,
+"heard": "玉米。",
+"dur": 1.5,
+"text": "玉米"
+},
+"nm_mushroom": {
+"ok": true,
+"score": 1.0,
+"heard": "蘑菇。",
+"dur": 0.74,
+"text": "蘑菇"
+},
+"nm_key": {
+"ok": true,
+"score": 1.0,
+"heard": "铁钥匙。",
+"dur": 1.18,
+"text": "铁钥匙"
+},
+"nm_nail": {
+"ok": true,
+"score": 1.0,
+"heard": "铁钉。",
+"dur": 1.22,
+"text": "铁钉"
+},
+"nm_paperclip": {
+"ok": true,
+"score": 1.0,
+"heard": "回形针。",
+"dur": 1.7,
+"text": "回形针"
+},
+"nm_scissors": {
+"ok": true,
+"score": 1.0,
+"heard": "剪刀。",
+"dur": 0.75,
+"text": "剪刀"
+},
+"nm_block": {
+"ok": true,
+"score": 1.0,
+"heard": "木块。",
+"dur": 1.15,
+"text": "木块"
+},
+"nm_ruler": {
+"ok": true,
+"score": 1.0,
+"heard": "塑料尺。",
+"dur": 1.72,
+"text": "塑料尺"
+},
+"nm_eraser": {
+"ok": true,
+"score": 1.0,
+"heard": "橡皮。",
+"dur": 1.68,
+"text": "橡皮"
+},
+"nm_paper": {
+"ok": true,
+"score": 1.0,
+"heard": "纸片。",
+"dur": 1.9,
+"text": "纸片"
+},
+"nm_leaf": {
+"ok": true,
+"score": 1.0,
+"heard": "树叶。",
+"dur": 1.58,
+"text": "树叶"
+},
+"nm_stone": {
+"ok": true,
+"score": 1.0,
+"heard": "石头。",
+"dur": 1.13,
+"text": "石头"
+},
+"nm_rubberduck": {
+"ok": true,
+"score": 1.0,
+"heard": "橡皮鸭。",
+"dur": 1.5,
+"text": "橡皮鸭"
+},
+"nm_piano": {
+"ok": true,
+"score": 1.0,
+"heard": "钢琴。",
+"dur": 1.22,
+"text": "钢琴"
+},
+"nm_violin": {
+"ok": true,
+"score": 1.0,
+"heard": "小提琴。",
+"dur": 1.88,
+"text": "小提琴"
+},
+"nm_flute": {
+"ok": true,
+"score": 1.0,
+"heard": "笛子。",
+"dur": 1.01,
+"text": "笛子"
+},
+"nm_xylophone": {
+"ok": true,
+"score": 1.0,
+"heard": "木琴。",
+"dur": 1.27,
+"text": "木琴"
+},
+"nm_trumpet": {
+"ok": true,
+"score": 1.0,
+"heard": "小号。",
+"dur": 1.38,
+"text": "小号"
+},
+"nm_drum": {
+"ok": true,
+"score": 1.0,
+"heard": "大鼓。",
+"dur": 1.11,
+"text": "大鼓"
+},
+"nm_eye": {
+"ok": true,
+"score": 1.0,
+"heard": "眼睛。",
+"dur": 0.92,
+"text": "眼睛"
+},
+"nm_nose": {
+"ok": true,
+"score": 1.0,
+"heard": "鼻子。",
+"dur": 1.06,
+"text": "鼻子"
+},
+"nm_ear": {
+"ok": true,
+"score": 1.0,
+"heard": "耳朵。",
+"dur": 1.23,
+"text": "耳朵"
+},
+"nm_mouth": {
+"ok": true,
+"score": 1.0,
+"heard": "嘴巴。",
+"dur": 0.86,
+"text": "嘴巴"
+},
+"nm_hand": {
+"ok": true,
+"score": 1.0,
+"heard": "小手。",
+"dur": 1.71,
+"text": "小手"
+},
+"nm_foot": {
+"ok": true,
+"score": 1.0,
+"heard": "小脚。",
+"dur": 2.02,
+"text": "小脚"
+},
+"rg_forest": {
+"ok": true,
+"score": 1.0,
+"heard": "萤火森林。",
+"dur": 1.13,
+"text": "萤火森林"
+},
+"rg_ruins": {
+"ok": true,
+"score": 1.0,
+"heard": "石桥遗迹。",
+"dur": 1.98,
+"text": "石桥遗迹"
+},
+"rg_cave": {
+"ok": true,
+"score": 1.0,
+"heard": "水晶矿洞。",
+"dur": 1.71,
+"text": "水晶矿洞"
+},
+"rg_tower": {
+"ok": true,
+"score": 1.0,
+"heard": "星光高塔。",
+"dur": 1.86,
+"text": "星光高塔"
+},
+"rg_castle": {
+"ok": true,
+"score": 1.0,
+"heard": "暗影城堡。",
+"dur": 1.73,
+"text": "暗影城堡"
+},
+"hero_hi_knight": {
+"ok": true,
+"score": 1.0,
+"heard": "我是小骑士，我们一起去冒险吧。",
+"dur": 2.67,
+"text": "我是小骑士，我们一起去冒险吧！"
+},
+"hero_go_knight": {
+"ok": true,
+"score": 1.0,
+"heard": "出发。",
+"dur": 0.76,
+"text": "出发！"
+},
+"hero_nm_knight": {
+"ok": true,
+"score": 1.0,
+"heard": "小骑士。",
+"dur": 1.46,
+"text": "小骑士"
+},
+"hero_hi_mage": {
+"ok": true,
+"score": 1.0,
+"heard": "我是声调法师，拼音的魔法交给我。",
+"dur": 2.88,
+"text": "我是声调法师，拼音的魔法交给我！"
+},
+"hero_go_mage": {
+"ok": true,
+"score": 1.0,
+"heard": "一、二、三、四声变。",
+"dur": 4.06,
+"text": "一二三四声，变！"
+},
+"hero_nm_mage": {
+"ok": true,
+"score": 1.0,
+"heard": "声调法师。",
+"dur": 1.3,
+"text": "声调法师"
+},
+"hero_hi_mech": {
+"ok": true,
+"score": 1.0,
+"heard": "我是齿轮机甲，算数最快啦。",
+"dur": 4.78,
+"text": "我是齿轮机甲，算数最快啦！"
+},
+"hero_go_mech": {
+"ok": true,
+"score": 1.0,
+"heard": "齿轮转起来。",
+"dur": 0.89,
+"text": "齿轮转起来！"
+},
+"hero_nm_mech": {
+"ok": true,
+"score": 1.0,
+"heard": "齿轮机甲。",
+"dur": 1.48,
+"text": "齿轮机甲"
+},
+"hero_hi_ranger": {
+"ok": true,
+"score": 0.92,
+"heard": "我是风雨游侠，我会说英语哦。",
+"dur": 4.15,
+"text": "我是风语游侠，我会说英语哦。"
+},
+"hero_go_ranger": {
+"ok": true,
+"score": 1.0,
+"heard": "Let's go.",
+"dur": 0.96,
+"text": "Let's go!"
+},
+"hero_nm_ranger": {
+"ok": false,
+"score": 0.75,
+"heard": "风雨游侠。",
+"dur": 2.23,
+"text": "风语游侠"
+},
+"hero_hi_alchemist": {
+"ok": true,
+"score": 0.92,
+"heard": "我是星夜药剂师，最喜欢做实验。",
+"dur": 2.95,
+"text": "我是星叶药剂师，最喜欢做实验！"
+},
+"hero_go_alchemist": {
+"ok": true,
+"score": 1.0,
+"heard": "看我的药水。",
+"dur": 1.47,
+"text": "看我的药水！"
+},
+"hero_nm_alchemist": {
+"ok": true,
+"score": 0.8,
+"heard": "星夜药剂师。",
+"dur": 1.83,
+"text": "星叶药剂师"
+},
+"hero_hi_bard": {
+"ok": true,
+"score": 1.0,
+"heard": "我是彩虹诗人，我们来画画、唱歌吧。",
+"dur": 4.67,
+"text": "我是彩虹诗人，我们来画画唱歌吧！"
+},
+"hero_go_bard": {
+"ok": true,
+"score": 1.0,
+"heard": "啦啦啦！彩虹来啦！",
+"dur": 2.69,
+"text": "啦啦啦，彩虹来啦！"
+},
+"hero_nm_bard": {
+"ok": true,
+"score": 1.0,
+"heard": "彩虹诗人。",
+"dur": 1.92,
+"text": "彩虹诗人"
+},
+"pet_flame": {
+"ok": true,
+"score": 1.0,
+"heard": "小火苗。",
+"dur": 1.06,
+"text": "小火苗"
+},
+"pet_owl": {
+"ok": true,
+"score": 1.0,
+"heard": "猫头鹰宝宝。",
+"dur": 2.74,
+"text": "猫头鹰宝宝"
+},
+"pet_fox": {
+"ok": true,
+"score": 1.0,
+"heard": "小狐狸。",
+"dur": 1.44,
+"text": "小狐狸"
+},
+"pet_robodog": {
+"ok": true,
+"score": 1.0,
+"heard": "机器狗。",
+"dur": 1.26,
+"text": "机器狗"
+},
+"pet_slime": {
+"ok": true,
+"score": 1.0,
+"heard": "史莱姆宝宝。",
+"dur": 1.4,
+"text": "史莱姆宝宝"
+},
+"pet_turtle": {
+"ok": true,
+"score": 1.0,
+"heard": "小石龟。",
+"dur": 1.43,
+"text": "小石龟"
+},
+"ok0": {
+"ok": true,
+"score": 1.0,
+"heard": "太棒了！",
+"dur": 1.09,
+"text": "太棒了！"
+},
+"ok1": {
+"ok": true,
+"score": 1.0,
+"heard": "答对啦！",
+"dur": 1.19,
+"text": "答对啦！"
+},
+"ok2": {
+"ok": true,
+"score": 1.0,
+"heard": "真厉害！",
+"dur": 0.89,
+"text": "真厉害！"
+},
+"ok3": {
+"ok": true,
+"score": 1.0,
+"heard": "好聪明。",
+"dur": 1.24,
+"text": "好聪明！"
+},
+"ok4": {
+"ok": true,
+"score": 1.0,
+"heard": "完全正确。",
+"dur": 1.44,
+"text": "完全正确！"
+},
+"ok5": {
+"ok": true,
+"score": 1.0,
+"heard": "你真行。",
+"dur": 1.41,
+"text": "你真行！"
+},
+"no0": {
+"ok": true,
+"score": 1.0,
+"heard": "再想想哦。",
+"dur": 1.01,
+"text": "再想想哦。"
+},
+"no1": {
+"ok": true,
+"score": 1.0,
+"heard": "没关系，再试一次。",
+"dur": 1.86,
+"text": "没关系，再试一次。"
+},
+"no2": {
+"ok": true,
+"score": 1.0,
+"heard": "差一点点，加油！",
+"dur": 2.12,
+"text": "差一点点，加油！"
+},
+"show_answer": {
+"ok": true,
+"score": 1.0,
+"heard": "看，答案在这里，点一下它。",
+"dur": 4.1,
+"text": "看，答案在这里，点一下它。"
+},
+"idle_hint": {
+"ok": true,
+"score": 1.0,
+"heard": "点小喇叭，可以再听一遍哦。",
+"dur": 3.37,
+"text": "点小喇叭，可以再听一遍哦。"
+},
+"locked": {
+"ok": true,
+"score": 1.0,
+"heard": "先打赢前面这一关哦。",
+"dur": 2.91,
+"text": "先打赢前面这一关哦。"
+},
+"start": {
+"ok": true,
+"score": 1.0,
+"heard": "欢迎来到星火营地。",
+"dur": 3.43,
+"text": "欢迎来到星火营地！"
+},
+"go_adventure": {
+"ok": true,
+"score": 1.0,
+"heard": "出发，冒险。",
+"dur": 1.39,
+"text": "出发冒险！"
+},
+"practice": {
+"ok": true,
+"score": 1.0,
+"heard": "选一个你想练的。",
+"dur": 2.2,
+"text": "选一个你想练的。"
+},
+"partner": {
+"ok": true,
+"score": 1.0,
+"heard": "这里是伙伴们。",
+"dur": 2.85,
+"text": "这里是伙伴们。"
+},
+"sub_py": {
+"ok": true,
+"score": 1.0,
+"heard": "拼音。",
+"dur": 1.45,
+"text": "拼音"
+},
+"sub_math": {
+"ok": true,
+"score": 1.0,
+"heard": "数学。",
+"dur": 1.4,
+"text": "数学"
+},
+"sub_en": {
+"ok": true,
+"score": 1.0,
+"heard": "英语。",
+"dur": 1.11,
+"text": "英语"
+},
+"sub_sci": {
+"ok": true,
+"score": 1.0,
+"heard": "科学。",
+"dur": 1.08,
+"text": "科学"
+},
+"sub_art": {
+"ok": true,
+"score": 1.0,
+"heard": "艺术。",
+"dur": 1.13,
+"text": "艺术"
+},
+"chest_tap": {
+"ok": true,
+"score": 1.0,
+"heard": "用力点宝箱，把它敲开。",
+"dur": 2.03,
+"text": "用力点宝箱，把它敲开！"
+},
+"win": {
+"ok": true,
+"score": 1.0,
+"heard": "胜利。",
+"dur": 0.77,
+"text": "胜利！"
+},
+"ult_ready": {
+"ok": true,
+"score": 0.88,
+"heard": "能量满了，快点大招！",
+"dur": 2.39,
+"text": "能量满啦！快点大招！"
+},
+"boss_angry": {
+"ok": true,
+"score": 0.88,
+"heard": "大怪物生气了！加油！",
+"dur": 3.13,
+"text": "大怪物生气啦，加油！"
+},
+"next_mon": {
+"ok": true,
+"score": 1.0,
+"heard": "又来一只。",
+"dur": 1.69,
+"text": "又来一只！"
+},
+"new_hero": {
+"ok": true,
+"score": 0.83,
+"heard": "新伙伴加入了。",
+"dur": 1.63,
+"text": "新伙伴加入啦！"
+},
+"new_deco": {
+"ok": true,
+"score": 1.0,
+"heard": "营地多了新东西。",
+"dur": 2.26,
+"text": "营地多了新东西！"
+},
+"rotate": {
+"ok": true,
+"score": 1.0,
+"heard": "请把平板横过来玩哦。",
+"dur": 1.79,
+"text": "请把平板横过来玩哦。"
+},
+"daily_done": {
+"ok": true,
+"score": 0.88,
+"heard": "今日小目标完成了。",
+"dur": 2.49,
+"text": "今日小目标完成啦！"
+},
+"need_coins": {
+"ok": true,
+"score": 1.0,
+"heard": "金币还不够哦，再去冒险吧。",
+"dur": 3.16,
+"text": "金币还不够哦，再去冒险吧。"
+},
+"bought": {
+"ok": true,
+"score": 1.0,
+"heard": "买到啦！",
+"dur": 1.17,
+"text": "买到啦！"
+},
+"round_done": {
+"ok": true,
+"score": 0.83,
+"heard": "这一轮完成了。",
+"dur": 0.96,
+"text": "这一轮完成啦！"
+},
+"treasure": {
+"ok": true,
+"score": 1.0,
+"heard": "前面有个宝箱机关。",
+"dur": 2.09,
+"text": "前面有个宝箱机关！"
+},
+"pause": {
+"ok": true,
+"score": 1.0,
+"heard": "休息一下。",
+"dur": 1.01,
+"text": "休息一下。"
+},
+"demo_tap": {
+"ok": true,
+"score": 1.0,
+"heard": "看小手，点一下就可以。",
+"dur": 4.14,
+"text": "看小手，点一下就可以。"
+},
+"demo_slot": {
+"ok": true,
+"score": 1.0,
+"heard": "点一下小方块，它会飞进格子里。",
+"dur": 3.38,
+"text": "点一下小方块，它会飞进格子里。"
+},
+"demo_pair": {
+"ok": true,
+"score": 1.0,
+"heard": "先点一个，再点和它配对的。",
+"dur": 4.36,
+"text": "先点一个，再点和它配对的。"
+},
+"demo_key": {
+"ok": true,
+"score": 1.0,
+"heard": "点数字，再点出招。",
+"dur": 2.32,
+"text": "点数字，再点出招。"
+},
+"demo_grid": {
+"ok": true,
+"score": 1.0,
+"heard": "点格子，涂上颜色，画好了，点出招。",
+"dur": 3.32,
+"text": "点格子涂上颜色，画好了点出招。"
+},
+"demo_seq": {
+"ok": true,
+"score": 1.0,
+"heard": "看蘑菇怎么亮，照着顺序点一遍。",
+"dur": 3.79,
+"text": "看蘑菇怎么亮，照着顺序点一遍。"
+},
+"demo_spot": {
+"ok": true,
+"score": 1.0,
+"heard": "在画里找一找，点一下。",
+"dur": 3.95,
+"text": "在画里找一找，点一下。"
+},
+"goal_win": {
+"ok": true,
+"score": 1.0,
+"heard": "今日小目标，打赢一关。",
+"dur": 4.47,
+"text": "今日小目标：打赢一关。"
+},
+"goal_py": {
+"ok": true,
+"score": 1.0,
+"heard": "今日小目标：答对五道拼音题。",
+"dur": 5.33,
+"text": "今日小目标：答对五道拼音题。"
+},
+"goal_any": {
+"ok": true,
+"score": 1.0,
+"heard": "今日小目标，答对十道题。",
+"dur": 4.24,
+"text": "今日小目标：答对十道题。"
+},
+"n0": {
+"ok": true,
+"score": 1.0,
+"heard": "零。",
+"dur": 0.82,
+"text": "零"
+},
+"n1": {
+"ok": true,
+"score": 1.0,
+"heard": "一。",
+"dur": 0.82,
+"text": "一"
+},
+"n2": {
+"ok": true,
+"score": 1.0,
+"heard": "二。",
+"dur": 0.69,
+"text": "二"
+},
+"n3": {
+"ok": true,
+"score": 1.0,
+"heard": "三。",
+"dur": 0.51,
+"text": "三"
+},
+"n4": {
+"ok": true,
+"score": 1.0,
+"heard": "四。",
+"dur": 1.25,
+"text": "四"
+},
+"n5": {
+"ok": true,
+"score": 1.0,
+"heard": "五。",
+"dur": 0.83,
+"text": "五"
+},
+"n6": {
+"ok": true,
+"score": 1.0,
+"heard": "六。",
+"dur": 0.58,
+"text": "六"
+},
+"n7": {
+"ok": true,
+"score": 1.0,
+"heard": "七。",
+"dur": 1.13,
+"text": "七"
+},
+"n8": {
+"ok": true,
+"score": 1.0,
+"heard": "八。",
+"dur": 0.45,
+"text": "八"
+},
+"n9": {
+"ok": true,
+"score": 1.0,
+"heard": "九。",
+"dur": 0.86,
+"text": "九"
+},
+"n10": {
+"ok": true,
+"score": 1.0,
+"heard": "十。",
+"dur": 1.24,
+"text": "十"
+},
+"n11": {
+"ok": true,
+"score": 1.0,
+"heard": "十一。",
+"dur": 1.33,
+"text": "十一"
+},
+"n12": {
+"ok": true,
+"score": 1.0,
+"heard": "十二。",
+"dur": 0.74,
+"text": "十二"
+},
+"n13": {
+"ok": true,
+"score": 1.0,
+"heard": "十三。",
+"dur": 1.05,
+"text": "十三"
+},
+"n14": {
+"ok": true,
+"score": 1.0,
+"heard": "十四。",
+"dur": 0.98,
+"text": "十四"
+},
+"n15": {
+"ok": true,
+"score": 1.0,
+"heard": "十五。",
+"dur": 1.31,
+"text": "十五"
+},
+"n16": {
+"ok": true,
+"score": 1.0,
+"heard": "十六。",
+"dur": 1.68,
+"text": "十六"
+},
+"n17": {
+"ok": true,
+"score": 1.0,
+"heard": "十七。",
+"dur": 1.3,
+"text": "十七"
+},
+"n18": {
+"ok": true,
+"score": 1.0,
+"heard": "十八。",
+"dur": 0.99,
+"text": "十八"
+},
+"n19": {
+"ok": true,
+"score": 1.0,
+"heard": "十九。",
+"dur": 1.12,
+"text": "十九"
+},
+"n20": {
+"ok": true,
+"score": 1.0,
+"heard": "二十。",
+"dur": 0.97,
+"text": "二十"
+},
+"n21": {
+"ok": true,
+"score": 1.0,
+"heard": "二十一。",
+"dur": 1.86,
+"text": "二十一"
+},
+"n22": {
+"ok": true,
+"score": 1.0,
+"heard": "二十二。",
+"dur": 1.08,
+"text": "二十二"
+},
+"n23": {
+"ok": true,
+"score": 1.0,
+"heard": "二十三。",
+"dur": 1.29,
+"text": "二十三"
+},
+"n24": {
+"ok": true,
+"score": 1.0,
+"heard": "二十四。",
+"dur": 1.14,
+"text": "二十四"
+},
+"n25": {
+"ok": true,
+"score": 1.0,
+"heard": "二十五。",
+"dur": 1.12,
+"text": "二十五"
+},
+"n26": {
+"ok": true,
+"score": 1.0,
+"heard": "二十六。",
+"dur": 1.02,
+"text": "二十六"
+},
+"n27": {
+"ok": true,
+"score": 1.0,
+"heard": "二十七。",
+"dur": 0.88,
+"text": "二十七"
+},
+"n28": {
+"ok": true,
+"score": 1.0,
+"heard": "二十八。",
+"dur": 1.32,
+"text": "二十八"
+},
+"n29": {
+"ok": true,
+"score": 1.0,
+"heard": "二十九。",
+"dur": 0.93,
+"text": "二十九"
+},
+"n30": {
+"ok": true,
+"score": 1.0,
+"heard": "三十。",
+"dur": 1.78,
+"text": "三十"
+},
+"n31": {
+"ok": true,
+"score": 1.0,
+"heard": "三十一。",
+"dur": 2.03,
+"text": "三十一"
+},
+"n32": {
+"ok": true,
+"score": 1.0,
+"heard": "三十二。",
+"dur": 0.78,
+"text": "三十二"
+},
+"n33": {
+"ok": true,
+"score": 1.0,
+"heard": "三十三。",
+"dur": 1.65,
+"text": "三十三"
+},
+"n34": {
+"ok": true,
+"score": 1.0,
+"heard": "三十四。",
+"dur": 1.69,
+"text": "三十四"
+},
+"n35": {
+"ok": true,
+"score": 1.0,
+"heard": "三十五。",
+"dur": 1.23,
+"text": "三十五"
+},
+"n36": {
+"ok": true,
+"score": 1.0,
+"heard": "三十六。",
+"dur": 1.27,
+"text": "三十六"
+},
+"n37": {
+"ok": true,
+"score": 1.0,
+"heard": "三十七。",
+"dur": 1.34,
+"text": "三十七"
+},
+"n38": {
+"ok": true,
+"score": 1.0,
+"heard": "三十八。",
+"dur": 1.22,
+"text": "三十八"
+},
+"n39": {
+"ok": true,
+"score": 1.0,
+"heard": "三十九。",
+"dur": 1.14,
+"text": "三十九"
+},
+"n40": {
+"ok": true,
+"score": 1.0,
+"heard": "四十。",
+"dur": 1.59,
+"text": "四十"
+},
+"n41": {
+"ok": true,
+"score": 1.0,
+"heard": "四十一。",
+"dur": 2.26,
+"text": "四十一"
+},
+"n42": {
+"ok": true,
+"score": 1.0,
+"heard": "四十二。",
+"dur": 1.55,
+"text": "四十二"
+},
+"n43": {
+"ok": true,
+"score": 1.0,
+"heard": "四十三。",
+"dur": 1.43,
+"text": "四十三"
+},
+"n44": {
+"ok": true,
+"score": 1.0,
+"heard": "四十四。",
+"dur": 0.77,
+"text": "四十四"
+},
+"n45": {
+"ok": true,
+"score": 1.0,
+"heard": "四十五。",
+"dur": 1.9,
+"text": "四十五"
+},
+"n46": {
+"ok": true,
+"score": 1.0,
+"heard": "四十六。",
+"dur": 1.05,
+"text": "四十六"
+},
+"n47": {
+"ok": true,
+"score": 1.0,
+"heard": "四十七。",
+"dur": 1.65,
+"text": "四十七"
+},
+"n48": {
+"ok": true,
+"score": 1.0,
+"heard": "四十八。",
+"dur": 1.42,
+"text": "四十八"
+},
+"n49": {
+"ok": true,
+"score": 1.0,
+"heard": "四十九。",
+"dur": 1.54,
+"text": "四十九"
+},
+"n50": {
+"ok": true,
+"score": 1.0,
+"heard": "五十。",
+"dur": 1.01,
+"text": "五十"
+},
+"n51": {
+"ok": true,
+"score": 1.0,
+"heard": "五十一。",
+"dur": 1.25,
+"text": "五十一"
+},
+"n52": {
+"ok": true,
+"score": 1.0,
+"heard": "五十二。",
+"dur": 1.05,
+"text": "五十二"
+},
+"n53": {
+"ok": true,
+"score": 1.0,
+"heard": "五十三。",
+"dur": 1.86,
+"text": "五十三"
+},
+"n54": {
+"ok": true,
+"score": 1.0,
+"heard": "五十四。",
+"dur": 1.29,
+"text": "五十四"
+},
+"n55": {
+"ok": true,
+"score": 1.0,
+"heard": "五十五。",
+"dur": 1.6,
+"text": "五十五"
+},
+"n56": {
+"ok": true,
+"score": 1.0,
+"heard": "五十六。",
+"dur": 1.23,
+"text": "五十六"
+},
+"n57": {
+"ok": true,
+"score": 1.0,
+"heard": "五十七。",
+"dur": 0.91,
+"text": "五十七"
+},
+"n58": {
+"ok": true,
+"score": 1.0,
+"heard": "五十八。",
+"dur": 1.23,
+"text": "五十八"
+},
+"n59": {
+"ok": true,
+"score": 1.0,
+"heard": "五十九。",
+"dur": 1.87,
+"text": "五十九"
+},
+"n60": {
+"ok": true,
+"score": 1.0,
+"heard": "六十。",
+"dur": 0.74,
+"text": "六十"
+},
+"n61": {
+"ok": true,
+"score": 1.0,
+"heard": "六十一。",
+"dur": 1.42,
+"text": "六十一"
+},
+"n62": {
+"ok": true,
+"score": 1.0,
+"heard": "六十二。",
+"dur": 1.13,
+"text": "六十二"
+},
+"n63": {
+"ok": true,
+"score": 1.0,
+"heard": "六十三。",
+"dur": 0.67,
+"text": "六十三"
+},
+"n64": {
+"ok": true,
+"score": 1.0,
+"heard": "六十四。",
+"dur": 0.85,
+"text": "六十四"
+},
+"n65": {
+"ok": true,
+"score": 1.0,
+"heard": "六十五。",
+"dur": 1.7,
+"text": "六十五"
+},
+"n66": {
+"ok": true,
+"score": 1.0,
+"heard": "六十六。",
+"dur": 1.49,
+"text": "六十六"
+},
+"n67": {
+"ok": true,
+"score": 1.0,
+"heard": "六十七。",
+"dur": 1.58,
+"text": "六十七"
+},
+"n68": {
+"ok": true,
+"score": 1.0,
+"heard": "六十八。",
+"dur": 1.3,
+"text": "六十八"
+},
+"n69": {
+"ok": true,
+"score": 1.0,
+"heard": "六十九。",
+"dur": 1.19,
+"text": "六十九"
+},
+"n70": {
+"ok": true,
+"score": 1.0,
+"heard": "七十。",
+"dur": 0.95,
+"text": "七十"
+},
+"n71": {
+"ok": true,
+"score": 1.0,
+"heard": "七十一。",
+"dur": 1.97,
+"text": "七十一"
+},
+"n72": {
+"ok": true,
+"score": 1.0,
+"heard": "七十二。",
+"dur": 1.9,
+"text": "七十二"
+},
+"n73": {
+"ok": true,
+"score": 1.0,
+"heard": "七十三。",
+"dur": 1.14,
+"text": "七十三"
+},
+"n74": {
+"ok": true,
+"score": 1.0,
+"heard": "七十四。",
+"dur": 1.24,
+"text": "七十四"
+},
+"n75": {
+"ok": true,
+"score": 1.0,
+"heard": "七十五。",
+"dur": 2.29,
+"text": "七十五"
+},
+"n76": {
+"ok": true,
+"score": 1.0,
+"heard": "七十六。",
+"dur": 1.53,
+"text": "七十六"
+},
+"n77": {
+"ok": true,
+"score": 1.0,
+"heard": "七十七。",
+"dur": 1.81,
+"text": "七十七"
+},
+"n78": {
+"ok": true,
+"score": 1.0,
+"heard": "七十八。",
+"dur": 1.1,
+"text": "七十八"
+},
+"n79": {
+"ok": true,
+"score": 1.0,
+"heard": "七十九。",
+"dur": 1.28,
+"text": "七十九"
+},
+"n80": {
+"ok": true,
+"score": 1.0,
+"heard": "八十。",
+"dur": 1.3,
+"text": "八十"
+},
+"n81": {
+"ok": true,
+"score": 1.0,
+"heard": "八十一。",
+"dur": 1.71,
+"text": "八十一"
+},
+"n82": {
+"ok": true,
+"score": 1.0,
+"heard": "八十二。",
+"dur": 1.51,
+"text": "八十二"
+},
+"n83": {
+"ok": true,
+"score": 1.0,
+"heard": "八十三。",
+"dur": 1.29,
+"text": "八十三"
+},
+"n84": {
+"ok": true,
+"score": 1.0,
+"heard": "八十四。",
+"dur": 1.42,
+"text": "八十四"
+},
+"n85": {
+"ok": true,
+"score": 1.0,
+"heard": "八十五。",
+"dur": 2.43,
+"text": "八十五"
+},
+"n86": {
+"ok": true,
+"score": 1.0,
+"heard": "八十六。",
+"dur": 1.43,
+"text": "八十六"
+},
+"n87": {
+"ok": true,
+"score": 1.0,
+"heard": "八十七。",
+"dur": 1.47,
+"text": "八十七"
+},
+"n88": {
+"ok": true,
+"score": 1.0,
+"heard": "八十八。",
+"dur": 1.05,
+"text": "八十八"
+},
+"n89": {
+"ok": true,
+"score": 1.0,
+"heard": "八十九。",
+"dur": 1.09,
+"text": "八十九"
+},
+"n90": {
+"ok": true,
+"score": 1.0,
+"heard": "九十。",
+"dur": 1.38,
+"text": "九十"
+},
+"n91": {
+"ok": true,
+"score": 1.0,
+"heard": "九十一。",
+"dur": 0.94,
+"text": "九十一"
+},
+"n92": {
+"ok": true,
+"score": 1.0,
+"heard": "九十二。",
+"dur": 1.2,
+"text": "九十二"
+},
+"n93": {
+"ok": true,
+"score": 1.0,
+"heard": "九十三。",
+"dur": 1.12,
+"text": "九十三"
+},
+"n94": {
+"ok": true,
+"score": 1.0,
+"heard": "九十四。",
+"dur": 0.99,
+"text": "九十四"
+},
+"n95": {
+"ok": true,
+"score": 1.0,
+"heard": "九十五。",
+"dur": 1.6,
+"text": "九十五"
+},
+"n96": {
+"ok": true,
+"score": 1.0,
+"heard": "九十六。",
+"dur": 1.38,
+"text": "九十六"
+},
+"n97": {
+"ok": true,
+"score": 1.0,
+"heard": "九十七。",
+"dur": 0.87,
+"text": "九十七"
+},
+"n98": {
+"ok": true,
+"score": 1.0,
+"heard": "九十八。",
+"dur": 0.83,
+"text": "九十八"
+},
+"n99": {
+"ok": true,
+"score": 1.0,
+"heard": "九十九。",
+"dur": 1.34,
+"text": "九十九"
+},
+"n100": {
+"ok": true,
+"score": 1.0,
+"heard": "一百。",
+"dur": 1.22,
+"text": "一百"
+},
+"op_add": {
+"ok": true,
+"score": 1.0,
+"heard": "加。",
+"dur": 0.8,
+"text": "加"
+},
+"op_sub": {
+"ok": true,
+"score": 1.0,
+"heard": "减。",
+"dur": 1.0,
+"text": "减"
+},
+"op_eq": {
+"ok": true,
+"score": 1.0,
+"heard": "等于。",
+"dur": 1.06,
+"text": "等于"
+},
+"op_q": {
+"ok": true,
+"score": 1.0,
+"heard": "等于几？",
+"dur": 1.03,
+"text": "等于几？"
+},
+"op_box": {
+"ok": true,
+"score": 1.0,
+"heard": "方框。",
+"dur": 1.32,
+"text": "方框"
+},
+"pyw0": {
+"ok": true,
+"score": 1.0,
+"heard": "鸭子。",
+"dur": 0.75,
+"text": "鸭子"
+},
+"pyc0": {
+"ok": true,
+"score": 1.0,
+"heard": "鸭子的鸭。",
+"dur": 0.95,
+"text": "鸭子的鸭"
+},
+"pyw1": {
+"ok": true,
+"score": 1.0,
+"heard": "兔子。",
+"dur": 1.29,
+"text": "兔子"
+},
+"pyc1": {
+"ok": true,
+"score": 1.0,
+"heard": "兔子的兔。",
+"dur": 1.81,
+"text": "兔子的兔"
+},
+"pyw2": {
+"ok": true,
+"score": 1.0,
+"heard": "小猫。",
+"dur": 1.02,
+"text": "小猫"
+},
+"pyc2": {
+"ok": true,
+"score": 1.0,
+"heard": "小猫的猫。",
+"dur": 1.2,
+"text": "小猫的猫"
+},
+"pyw3": {
+"ok": true,
+"score": 1.0,
+"heard": "小狗。",
+"dur": 1.46,
+"text": "小狗"
+},
+"pyc3": {
+"ok": true,
+"score": 1.0,
+"heard": "小狗的狗。",
+"dur": 1.8,
+"text": "小狗的狗"
+},
+"pyw4": {
+"ok": true,
+"score": 1.0,
+"heard": "小鸟。",
+"dur": 1.43,
+"text": "小鸟"
+},
+"pyc4": {
+"ok": true,
+"score": 1.0,
+"heard": "小鸟的鸟。",
+"dur": 2.05,
+"text": "小鸟的鸟"
+},
+"pyw5": {
+"ok": false,
+"score": 0.0,
+"heard": "Ma.",
+"dur": 0.84,
+"text": "马"
+},
+"pyc5": {
+"ok": true,
+"score": 1.0,
+"heard": "马的马。",
+"dur": 1.11,
+"text": "马的马"
+},
+"pyw6": {
+"ok": true,
+"score": 1.0,
+"heard": "牛。",
+"dur": 0.59,
+"text": "牛"
+},
+"pyc6": {
+"ok": true,
+"score": 1.0,
+"heard": "牛的牛。",
+"dur": 1.07,
+"text": "牛的牛"
+},
+"pyw7": {
+"ok": true,
+"score": 1.0,
+"heard": "羊。",
+"dur": 0.8,
+"text": "羊"
+},
+"pyc7": {
+"ok": true,
+"score": 1.0,
+"heard": "羊的羊。",
+"dur": 1.62,
+"text": "羊的羊"
+},
+"pyw8": {
+"ok": true,
+"score": 1.0,
+"heard": "猪。",
+"dur": 0.79,
+"text": "猪"
+},
+"pyc8": {
+"ok": true,
+"score": 1.0,
+"heard": "猪的猪。",
+"dur": 1.17,
+"text": "猪的猪"
+},
+"pyw9": {
+"ok": true,
+"score": 1.0,
+"heard": "母鸡。",
+"dur": 1.79,
+"text": "母鸡"
+},
+"pyc9": {
+"ok": true,
+"score": 1.0,
+"heard": "母鸡的鸡。",
+"dur": 2.36,
+"text": "母鸡的鸡"
+},
+"pyw10": {
+"ok": true,
+"score": 1.0,
+"heard": "青蛙。",
+"dur": 0.86,
+"text": "青蛙"
+},
+"pyc10": {
+"ok": true,
+"score": 1.0,
+"heard": "青蛙的蛙。",
+"dur": 1.19,
+"text": "青蛙的蛙"
+},
+"pyw11": {
+"ok": true,
+"score": 1.0,
+"heard": "熊猫。",
+"dur": 1.17,
+"text": "熊猫"
+},
+"pyc11": {
+"ok": true,
+"score": 1.0,
+"heard": "熊猫的熊。",
+"dur": 1.9,
+"text": "熊猫的熊"
+},
+"pyw12": {
+"ok": true,
+"score": 1.0,
+"heard": "老虎。",
+"dur": 0.97,
+"text": "老虎"
+},
+"pyc12": {
+"ok": true,
+"score": 1.0,
+"heard": "老虎的虎。",
+"dur": 2.49,
+"text": "老虎的虎"
+},
+"pyw13": {
+"ok": true,
+"score": 1.0,
+"heard": "猴子。",
+"dur": 1.03,
+"text": "猴子"
+},
+"pyc13": {
+"ok": true,
+"score": 1.0,
+"heard": "猴子的猴。",
+"dur": 1.71,
+"text": "猴子的猴"
+},
+"pyw14": {
+"ok": true,
+"score": 1.0,
+"heard": "大象。",
+"dur": 0.7,
+"text": "大象"
+},
+"pyc14": {
+"ok": true,
+"score": 1.0,
+"heard": "大象的象。",
+"dur": 1.87,
+"text": "大象的象"
+},
+"pyw15": {
+"ok": true,
+"score": 1.0,
+"heard": "蝴蝶。",
+"dur": 0.93,
+"text": "蝴蝶"
+},
+"pyc15": {
+"ok": true,
+"score": 1.0,
+"heard": "蝴蝶的蝶。",
+"dur": 1.79,
+"text": "蝴蝶的蝶"
+},
+"pyw16": {
+"ok": true,
+"score": 1.0,
+"heard": "乌龟。",
+"dur": 1.34,
+"text": "乌龟"
+},
+"pyc16": {
+"ok": true,
+"score": 1.0,
+"heard": "乌龟的龟。",
+"dur": 1.86,
+"text": "乌龟的龟"
+},
+"pyw17": {
+"ok": true,
+"score": 1.0,
+"heard": "鲨鱼。",
+"dur": 1.25,
+"text": "鲨鱼"
+},
+"pyc17": {
+"ok": true,
+"score": 1.0,
+"heard": "鲨鱼的鲨。",
+"dur": 1.17,
+"text": "鲨鱼的鲨"
+},
+"pyw18": {
+"ok": true,
+"score": 1.0,
+"heard": "金鱼。",
+"dur": 0.97,
+"text": "金鱼"
+},
+"pyc18": {
+"ok": true,
+"score": 1.0,
+"heard": "金鱼的金。",
+"dur": 1.63,
+"text": "金鱼的金"
+},
+"pyw19": {
+"ok": true,
+"score": 1.0,
+"heard": "松鼠。",
+"dur": 2.01,
+"text": "松鼠"
+},
+"pyc19": {
+"ok": true,
+"score": 1.0,
+"heard": "松鼠的松。",
+"dur": 1.5,
+"text": "松鼠的松"
+},
+"pyw20": {
+"ok": true,
+"score": 1.0,
+"heard": "苹果。",
+"dur": 1.04,
+"text": "苹果"
+},
+"pyc20": {
+"ok": true,
+"score": 1.0,
+"heard": "苹果的果。",
+"dur": 1.36,
+"text": "苹果的果"
+},
+"pyw21": {
+"ok": true,
+"score": 1.0,
+"heard": "香蕉。",
+"dur": 1.18,
+"text": "香蕉"
+},
+"pyc21": {
+"ok": true,
+"score": 1.0,
+"heard": "香蕉的蕉。",
+"dur": 1.75,
+"text": "香蕉的蕉"
+},
+"pyw22": {
+"ok": true,
+"score": 1.0,
+"heard": "西瓜。",
+"dur": 1.21,
+"text": "西瓜"
+},
+"pyc22": {
+"ok": true,
+"score": 1.0,
+"heard": "西瓜的瓜。",
+"dur": 1.48,
+"text": "西瓜的瓜"
+},
+"pyw23": {
+"ok": true,
+"score": 1.0,
+"heard": "梨。",
+"dur": 0.57,
+"text": "梨"
+},
+"pyc23": {
+"ok": true,
+"score": 1.0,
+"heard": "梨的梨。",
+"dur": 0.69,
+"text": "梨的梨"
+},
+"pyw24": {
+"ok": true,
+"score": 1.0,
+"heard": "草莓。",
+"dur": 0.84,
+"text": "草莓"
+},
+"pyc24": {
+"ok": true,
+"score": 1.0,
+"heard": "草莓的莓。",
+"dur": 1.03,
+"text": "草莓的莓"
+},
+"pyw25": {
+"ok": true,
+"score": 1.0,
+"heard": "桃子。",
+"dur": 1.51,
+"text": "桃子"
+},
+"pyc25": {
+"ok": true,
+"score": 1.0,
+"heard": "桃子的桃。",
+"dur": 1.39,
+"text": "桃子的桃"
+},
+"pyw26": {
+"ok": true,
+"score": 1.0,
+"heard": "面包。",
+"dur": 1.11,
+"text": "面包"
+},
+"pyc26": {
+"ok": true,
+"score": 1.0,
+"heard": "面包的包。",
+"dur": 1.72,
+"text": "面包的包"
+},
+"pyw27": {
+"ok": true,
+"score": 1.0,
+"heard": "蛋糕。",
+"dur": 0.98,
+"text": "蛋糕"
+},
+"pyc27": {
+"ok": true,
+"score": 1.0,
+"heard": "蛋糕的糕。",
+"dur": 1.42,
+"text": "蛋糕的糕"
+},
+"pyw28": {
+"ok": true,
+"score": 1.0,
+"heard": "雨伞。",
+"dur": 1.43,
+"text": "雨伞"
+},
+"pyc28": {
+"ok": true,
+"score": 1.0,
+"heard": "雨伞的伞。",
+"dur": 1.7,
+"text": "雨伞的伞"
+},
+"pyw29": {
+"ok": true,
+"score": 1.0,
+"heard": "书。",
+"dur": 1.02,
+"text": "书"
+},
+"pyc29": {
+"ok": true,
+"score": 1.0,
+"heard": "书的书。",
+"dur": 1.36,
+"text": "书的书"
+},
+"pyw30": {
+"ok": true,
+"score": 1.0,
+"heard": "铅笔。",
+"dur": 1.54,
+"text": "铅笔"
+},
+"pyc30": {
+"ok": true,
+"score": 1.0,
+"heard": "铅笔的笔。",
+"dur": 1.45,
+"text": "铅笔的笔"
+},
+"pyw31": {
+"ok": true,
+"score": 1.0,
+"heard": "皮球。",
+"dur": 0.71,
+"text": "皮球"
+},
+"pyc31": {
+"ok": true,
+"score": 1.0,
+"heard": "皮球的球。",
+"dur": 1.23,
+"text": "皮球的球"
+},
+"pyw32": {
+"ok": true,
+"score": 1.0,
+"heard": "帽子。",
+"dur": 1.01,
+"text": "帽子"
+},
+"pyc32": {
+"ok": true,
+"score": 1.0,
+"heard": "帽子的帽。",
+"dur": 1.1,
+"text": "帽子的帽"
+},
+"pyw33": {
+"ok": true,
+"score": 1.0,
+"heard": "鞋子。",
+"dur": 1.37,
+"text": "鞋子"
+},
+"pyc33": {
+"ok": true,
+"score": 1.0,
+"heard": "鞋子的鞋。",
+"dur": 1.39,
+"text": "鞋子的鞋"
+},
+"pyw34": {
+"ok": true,
+"score": 1.0,
+"heard": "杯子。",
+"dur": 1.05,
+"text": "杯子"
+},
+"pyc34": {
+"ok": true,
+"score": 1.0,
+"heard": "杯子的杯。",
+"dur": 1.02,
+"text": "杯子的杯"
+},
+"pyw35": {
+"ok": true,
+"score": 1.0,
+"heard": "台灯。",
+"dur": 0.87,
+"text": "台灯"
+},
+"pyc35": {
+"ok": true,
+"score": 1.0,
+"heard": "台灯的灯。",
+"dur": 1.44,
+"text": "台灯的灯"
+},
+"pyw36": {
+"ok": true,
+"score": 1.0,
+"heard": "小床。",
+"dur": 1.11,
+"text": "小床"
+},
+"pyc36": {
+"ok": true,
+"score": 1.0,
+"heard": "小床的床。",
+"dur": 2.23,
+"text": "小床的床"
+},
+"pyw37": {
+"ok": true,
+"score": 1.0,
+"heard": "桌子。",
+"dur": 0.71,
+"text": "桌子"
+},
+"pyc37": {
+"ok": true,
+"score": 1.0,
+"heard": "桌子的桌。",
+"dur": 1.1,
+"text": "桌子的桌"
+},
+"pyw38": {
+"ok": true,
+"score": 1.0,
+"heard": "木门。",
+"dur": 1.76,
+"text": "木门"
+},
+"pyc38": {
+"ok": true,
+"score": 1.0,
+"heard": "木门的门。",
+"dur": 1.27,
+"text": "木门的门"
+},
+"pyw39": {
+"ok": true,
+"score": 1.0,
+"heard": "剪刀。",
+"dur": 1.01,
+"text": "剪刀"
+},
+"pyc39": {
+"ok": true,
+"score": 1.0,
+"heard": "剪刀的刀。",
+"dur": 1.86,
+"text": "剪刀的刀"
+},
+"pyw40": {
+"ok": true,
+"score": 1.0,
+"heard": "飞机。",
+"dur": 1.13,
+"text": "飞机"
+},
+"pyc40": {
+"ok": true,
+"score": 1.0,
+"heard": "飞机的飞。",
+"dur": 1.08,
+"text": "飞机的飞"
+},
+"pyw41": {
+"ok": true,
+"score": 1.0,
+"heard": "汽车。",
+"dur": 1.24,
+"text": "汽车"
+},
+"pyc41": {
+"ok": true,
+"score": 1.0,
+"heard": "汽车的车。",
+"dur": 1.48,
+"text": "汽车的车"
+},
+"pyw42": {
+"ok": true,
+"score": 1.0,
+"heard": "火车。",
+"dur": 0.63,
+"text": "火车"
+},
+"pyc42": {
+"ok": true,
+"score": 1.0,
+"heard": "火车的火。",
+"dur": 1.77,
+"text": "火车的火"
+},
+"pyw43": {
+"ok": true,
+"score": 1.0,
+"heard": "红花。",
+"dur": 1.42,
+"text": "红花"
+},
+"pyc43": {
+"ok": true,
+"score": 1.0,
+"heard": "红花的花。",
+"dur": 2.36,
+"text": "红花的花"
+},
+"pyw44": {
+"ok": true,
+"score": 1.0,
+"heard": "太阳。",
+"dur": 1.01,
+"text": "太阳"
+},
+"pyc44": {
+"ok": true,
+"score": 1.0,
+"heard": "太阳的太。",
+"dur": 2.61,
+"text": "太阳的太"
+},
+"pyw45": {
+"ok": true,
+"score": 1.0,
+"heard": "大树。",
+"dur": 1.52,
+"text": "大树"
+},
+"pyc45": {
+"ok": true,
+"score": 1.0,
+"heard": "大树的树。",
+"dur": 1.76,
+"text": "大树的树"
+},
+"pyw46": {
+"ok": true,
+"score": 1.0,
+"heard": "小草。",
+"dur": 1.41,
+"text": "小草"
+},
+"pyc46": {
+"ok": true,
+"score": 1.0,
+"heard": "小草的草。",
+"dur": 2.18,
+"text": "小草的草"
+},
+"pyw47": {
+"ok": true,
+"score": 1.0,
+"heard": "大山。",
+"dur": 0.96,
+"text": "大山"
+},
+"pyc47": {
+"ok": true,
+"score": 1.0,
+"heard": "大山的山。",
+"dur": 1.07,
+"text": "大山的山"
+},
+"pyw48": {
+"ok": true,
+"score": 1.0,
+"heard": "鼻子。",
+"dur": 0.69,
+"text": "鼻子"
+},
+"pyc48": {
+"ok": true,
+"score": 1.0,
+"heard": "鼻子的鼻。",
+"dur": 1.69,
+"text": "鼻子的鼻"
+},
+"pyw49": {
+"ok": true,
+"score": 1.0,
+"heard": "嘴巴。",
+"dur": 1.04,
+"text": "嘴巴"
+},
+"pyc49": {
+"ok": true,
+"score": 1.0,
+"heard": "嘴巴的嘴。",
+"dur": 1.23,
+"text": "嘴巴的嘴"
+},
+"pyw50": {
+"ok": true,
+"score": 1.0,
+"heard": "小手。",
+"dur": 1.24,
+"text": "小手"
+},
+"pyc50": {
+"ok": true,
+"score": 1.0,
+"heard": "小手的手。",
+"dur": 1.52,
+"text": "小手的手"
+},
+"pyw51": {
+"ok": true,
+"score": 1.0,
+"heard": "小脚。",
+"dur": 1.24,
+"text": "小脚"
+},
+"pyc51": {
+"ok": true,
+"score": 1.0,
+"heard": "小脚的脚。",
+"dur": 1.5,
+"text": "小脚的脚"
+},
+"pyw52": {
+"ok": true,
+"score": 1.0,
+"heard": "大鼓。",
+"dur": 0.96,
+"text": "大鼓"
+},
+"pyc52": {
+"ok": true,
+"score": 1.0,
+"heard": "大鼓的鼓。",
+"dur": 1.43,
+"text": "大鼓的鼓"
+},
+"pyw53": {
+"ok": true,
+"score": 1.0,
+"heard": "牛奶。",
+"dur": 1.54,
+"text": "牛奶"
+},
+"pyc53": {
+"ok": true,
+"score": 1.0,
+"heard": "牛奶的奶。",
+"dur": 1.76,
+"text": "牛奶的奶"
+},
+"pyw54": {
+"ok": true,
+"score": 1.0,
+"heard": "玉米。",
+"dur": 1.31,
+"text": "玉米"
+},
+"pyc54": {
+"ok": true,
+"score": 1.0,
+"heard": "玉米的米。",
+"dur": 2.04,
+"text": "玉米的米"
+},
+"pyw55": {
+"ok": true,
+"score": 1.0,
+"heard": "小船。",
+"dur": 1.14,
+"text": "小船"
+},
+"pyc55": {
+"ok": true,
+"score": 1.0,
+"heard": "小船的船。",
+"dur": 1.54,
+"text": "小船的船"
+},
+"pyw56": {
+"ok": true,
+"score": 1.0,
+"heard": "蘑菇。",
+"dur": 0.8,
+"text": "蘑菇"
+},
+"pyc56": {
+"ok": true,
+"score": 1.0,
+"heard": "蘑菇的蘑。",
+"dur": 1.14,
+"text": "蘑菇的蘑"
+},
+"pyw57": {
+"ok": true,
+"score": 1.0,
+"heard": "骆驼。",
+"dur": 1.37,
+"text": "骆驼"
+},
+"pyc57": {
+"ok": true,
+"score": 1.0,
+"heard": "骆驼的骆。",
+"dur": 1.18,
+"text": "骆驼的骆"
+},
+"pyw58": {
+"ok": true,
+"score": 1.0,
+"heard": "风筝。",
+"dur": 0.88,
+"text": "风筝"
+},
+"pyc58": {
+"ok": true,
+"score": 1.0,
+"heard": "风筝的风。",
+"dur": 1.43,
+"text": "风筝的风"
+},
+"pyw59": {
+"ok": true,
+"score": 1.0,
+"heard": "彩虹。",
+"dur": 0.73,
+"text": "彩虹"
+},
+"pyc59": {
+"ok": false,
+"score": 0.75,
+"heard": "彩虹的红。",
+"dur": 1.89,
+"text": "彩虹的虹"
+},
+"pyw60": {
+"ok": true,
+"score": 1.0,
+"heard": "蜗牛。",
+"dur": 1.04,
+"text": "蜗牛"
+},
+"pyc60": {
+"ok": true,
+"score": 1.0,
+"heard": "蜗牛的蜗。",
+"dur": 2.08,
+"text": "蜗牛的蜗"
+},
+"pyw61": {
+"ok": true,
+"score": 1.0,
+"heard": "企鹅。",
+"dur": 1.71,
+"text": "企鹅"
+},
+"pyc61": {
+"ok": true,
+"score": 1.0,
+"heard": "企鹅的企。",
+"dur": 1.81,
+"text": "企鹅的企"
+},
+"pyw62": {
+"ok": true,
+"score": 1.0,
+"heard": "橙子。",
+"dur": 1.37,
+"text": "橙子"
+},
+"pyc62": {
+"ok": true,
+"score": 1.0,
+"heard": "橙子的橙。",
+"dur": 1.85,
+"text": "橙子的橙"
+},
+"py_ini": {
+"ok": true,
+"score": 1.0,
+"heard": "它的声母是哪一个？",
+"dur": 2.37,
+"text": "它的声母是哪一个？"
+},
+"py_fin": {
+"ok": true,
+"score": 1.0,
+"heard": "它的韵母是哪一个？",
+"dur": 1.95,
+"text": "它的韵母是哪一个？"
+},
+"py_build": {
+"ok": true,
+"score": 1.0,
+"heard": "用小方块把它的拼音拼出来。",
+"dur": 4.04,
+"text": "用小方块，把它的拼音拼出来。"
+},
+"py_tone": {
+"ok": true,
+"score": 0.8,
+"heard": "他是第几声？",
+"dur": 1.52,
+"text": "它是第几声？"
+},
+"py_match": {
+"ok": true,
+"score": 1.0,
+"heard": "把图和拼音连起来。",
+"dur": 4.31,
+"text": "把图和拼音连起来。"
+},
+"py_pick": {
+"ok": true,
+"score": 1.0,
+"heard": "哪一个拼音是对的？",
+"dur": 1.67,
+"text": "哪一个拼音是对的？"
+},
+"tone1": {
+"ok": true,
+"score": 1.0,
+"heard": "第一声。",
+"dur": 2.0,
+"text": "第一声"
+},
+"tone2": {
+"ok": true,
+"score": 1.0,
+"heard": "第二声。",
+"dur": 1.29,
+"text": "第二声"
+},
+"tone3": {
+"ok": true,
+"score": 1.0,
+"heard": "第三声。",
+"dur": 1.62,
+"text": "第三声"
+},
+"tone4": {
+"ok": true,
+"score": 1.0,
+"heard": "第四声。",
+"dur": 1.31,
+"text": "第四声"
+},
+"ew_apple": {
+"ok": true,
+"score": 1.0,
+"heard": "Apple.",
+"dur": 0.89,
+"text": "apple."
+},
+"ef_apple": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the apple.",
+"dur": 1.18,
+"text": "Find the apple."
+},
+"ew_banana": {
+"ok": true,
+"score": 1.0,
+"heard": "Banana.",
+"dur": 0.74,
+"text": "banana."
+},
+"ef_banana": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the banana.",
+"dur": 1.43,
+"text": "Find the banana."
+},
+"ew_pear": {
+"ok": false,
+"score": 0.75,
+"heard": "Pair.",
+"dur": 0.56,
+"text": "pear."
+},
+"ef_pear": {
+"ok": false,
+"score": 0.7,
+"heard": "Find a pair.",
+"dur": 1.19,
+"text": "Find the pear."
+},
+"ew_grapes": {
+"ok": true,
+"score": 1.0,
+"heard": "Grapes.",
+"dur": 0.77,
+"text": "grapes."
+},
+"ef_grapes": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the grapes.",
+"dur": 1.25,
+"text": "Find the grapes."
+},
+"ew_orange": {
+"ok": true,
+"score": 1.0,
+"heard": "Orange.",
+"dur": 0.95,
+"text": "orange."
+},
+"ef_orange": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the orange.",
+"dur": 1.32,
+"text": "Find the orange."
+},
+"ew_strawberry": {
+"ok": true,
+"score": 1.0,
+"heard": "Strawberry.",
+"dur": 1.31,
+"text": "strawberry."
+},
+"ef_strawberry": {
+"ok": true,
+"score": 0.88,
+"heard": "Find a strawberry.",
+"dur": 1.42,
+"text": "Find the strawberry."
+},
+"ew_watermelon": {
+"ok": true,
+"score": 1.0,
+"heard": "watermelon.",
+"dur": 1.23,
+"text": "watermelon."
+},
+"ef_watermelon": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the watermelon.",
+"dur": 1.65,
+"text": "Find the watermelon."
+},
+"ew_peach": {
+"ok": true,
+"score": 1.0,
+"heard": "Peach.",
+"dur": 0.75,
+"text": "peach."
+},
+"ef_peach": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the peach.",
+"dur": 1.21,
+"text": "Find the peach."
+},
+"ew_cake": {
+"ok": true,
+"score": 1.0,
+"heard": "Cake.",
+"dur": 0.65,
+"text": "cake."
+},
+"ef_cake": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the cake.",
+"dur": 1.63,
+"text": "Find the cake."
+},
+"ew_bread": {
+"ok": true,
+"score": 1.0,
+"heard": "Bread.",
+"dur": 0.79,
+"text": "bread."
+},
+"ef_bread": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the bread.",
+"dur": 1.09,
+"text": "Find the bread."
+},
+"ew_egg": {
+"ok": true,
+"score": 1.0,
+"heard": "Egg.",
+"dur": 0.6,
+"text": "egg."
+},
+"ef_egg": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the egg.",
+"dur": 1.06,
+"text": "Find the egg."
+},
+"ew_milk": {
+"ok": true,
+"score": 1.0,
+"heard": "Milk.",
+"dur": 0.59,
+"text": "milk."
+},
+"ef_milk": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the milk.",
+"dur": 1.08,
+"text": "Find the milk."
+},
+"ew_corn": {
+"ok": true,
+"score": 1.0,
+"heard": "Corn.",
+"dur": 0.9,
+"text": "corn."
+},
+"ef_corn": {
+"ok": true,
+"score": 0.87,
+"heard": "Binds the corn.",
+"dur": 1.22,
+"text": "Find the corn."
+},
+"ew_carrot": {
+"ok": true,
+"score": 1.0,
+"heard": "Carrot.",
+"dur": 0.81,
+"text": "carrot."
+},
+"ef_carrot": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the carrot.",
+"dur": 1.82,
+"text": "Find the carrot."
+},
+"ew_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "Cat.",
+"dur": 0.67,
+"text": "cat."
+},
+"ef_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the cat.",
+"dur": 1.19,
+"text": "Find the cat."
+},
+"ew_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "Dog.",
+"dur": 0.65,
+"text": "dog."
+},
+"ef_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the dog.",
+"dur": 1.25,
+"text": "Find the dog."
+},
+"ew_duck": {
+"ok": true,
+"score": 1.0,
+"heard": "Duck.",
+"dur": 0.42,
+"text": "duck."
+},
+"ef_duck": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the duck.",
+"dur": 1.21,
+"text": "Find the duck."
+},
+"ew_rabbit": {
+"ok": true,
+"score": 1.0,
+"heard": "Rabbit.",
+"dur": 0.93,
+"text": "rabbit."
+},
+"ef_rabbit": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the rabbit.",
+"dur": 1.06,
+"text": "Find the rabbit."
+},
+"ew_fish": {
+"ok": true,
+"score": 1.0,
+"heard": "Fish.",
+"dur": 0.62,
+"text": "fish."
+},
+"ef_fish": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the fish.",
+"dur": 1.25,
+"text": "Find the fish."
+},
+"ew_bird": {
+"ok": true,
+"score": 1.0,
+"heard": "Bird.",
+"dur": 0.71,
+"text": "bird."
+},
+"ef_bird": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the bird.",
+"dur": 0.99,
+"text": "Find the bird."
+},
+"ew_horse": {
+"ok": true,
+"score": 0.91,
+"heard": "Horses.",
+"dur": 0.84,
+"text": "horse."
+},
+"ef_horse": {
+"ok": true,
+"score": 0.92,
+"heard": "Bind the horse.",
+"dur": 1.18,
+"text": "Find the horse."
+},
+"ew_cow": {
+"ok": true,
+"score": 1.0,
+"heard": "Cow.",
+"dur": 0.64,
+"text": "cow."
+},
+"ef_cow": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the cow.",
+"dur": 1.29,
+"text": "Find the cow."
+},
+"ew_sheep": {
+"ok": true,
+"score": 1.0,
+"heard": "Sheep.",
+"dur": 0.72,
+"text": "sheep."
+},
+"ef_sheep": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the sheep.",
+"dur": 0.95,
+"text": "Find the sheep."
+},
+"ew_pig": {
+"ok": true,
+"score": 1.0,
+"heard": "Pig.",
+"dur": 0.58,
+"text": "pig."
+},
+"ef_pig": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the pig.",
+"dur": 0.93,
+"text": "Find the pig."
+},
+"ew_hen": {
+"ok": true,
+"score": 1.0,
+"heard": "Hen.",
+"dur": 0.71,
+"text": "hen."
+},
+"ef_hen": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the hen.",
+"dur": 1.14,
+"text": "Find the hen."
+},
+"ew_frog": {
+"ok": true,
+"score": 1.0,
+"heard": "Frog.",
+"dur": 0.82,
+"text": "frog."
+},
+"ef_frog": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the frog.",
+"dur": 1.15,
+"text": "Find the frog."
+},
+"ew_panda": {
+"ok": true,
+"score": 1.0,
+"heard": "Panda.",
+"dur": 0.64,
+"text": "panda."
+},
+"ef_panda": {
+"ok": true,
+"score": 0.82,
+"heard": "Find a panda.",
+"dur": 1.31,
+"text": "Find the panda."
+},
+"ew_tiger": {
+"ok": true,
+"score": 1.0,
+"heard": "Tiger.",
+"dur": 1.16,
+"text": "tiger."
+},
+"ef_tiger": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the tiger.",
+"dur": 1.35,
+"text": "Find the tiger."
+},
+"ew_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "Monkey.",
+"dur": 0.9,
+"text": "monkey."
+},
+"ef_monkey": {
+"ok": true,
+"score": 0.83,
+"heard": "Find a monkey.",
+"dur": 1.12,
+"text": "Find the monkey."
+},
+"ew_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "Elephant.",
+"dur": 0.75,
+"text": "elephant."
+},
+"ef_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the elephant.",
+"dur": 1.31,
+"text": "Find the elephant."
+},
+"ew_lion": {
+"ok": true,
+"score": 1.0,
+"heard": "Lion.",
+"dur": 0.71,
+"text": "lion."
+},
+"ef_lion": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the lion.",
+"dur": 1.36,
+"text": "Find the lion."
+},
+"ew_butterfly": {
+"ok": true,
+"score": 1.0,
+"heard": "Butterfly.",
+"dur": 0.97,
+"text": "butterfly."
+},
+"ef_butterfly": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the butterfly.",
+"dur": 1.69,
+"text": "Find the butterfly."
+},
+"ew_turtle": {
+"ok": true,
+"score": 1.0,
+"heard": "Turtle.",
+"dur": 0.75,
+"text": "turtle."
+},
+"ef_turtle": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the turtle.",
+"dur": 0.98,
+"text": "Find the turtle."
+},
+"ew_penguin": {
+"ok": true,
+"score": 1.0,
+"heard": "Penguin.",
+"dur": 0.92,
+"text": "penguin."
+},
+"ef_penguin": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the penguin.",
+"dur": 1.34,
+"text": "Find the penguin."
+},
+"ew_ball": {
+"ok": true,
+"score": 1.0,
+"heard": "Ball.",
+"dur": 0.7,
+"text": "ball."
+},
+"ef_ball": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the ball.",
+"dur": 1.16,
+"text": "Find the ball."
+},
+"ew_book": {
+"ok": true,
+"score": 1.0,
+"heard": "Book.",
+"dur": 0.54,
+"text": "book."
+},
+"ef_book": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the book.",
+"dur": 1.18,
+"text": "Find the book."
+},
+"ew_schoolbag": {
+"ok": true,
+"score": 1.0,
+"heard": "Bag.",
+"dur": 0.74,
+"text": "bag."
+},
+"ef_schoolbag": {
+"ok": true,
+"score": 0.82,
+"heard": "Fine bag.",
+"dur": 1.75,
+"text": "Find the bag."
+},
+"ew_pencil": {
+"ok": true,
+"score": 1.0,
+"heard": "Pencil.",
+"dur": 0.91,
+"text": "pencil."
+},
+"ef_pencil": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the pencil.",
+"dur": 1.33,
+"text": "Find the pencil."
+},
+"ew_hat": {
+"ok": true,
+"score": 1.0,
+"heard": "Hat.",
+"dur": 0.77,
+"text": "hat."
+},
+"ef_hat": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the hat.",
+"dur": 1.02,
+"text": "Find the hat."
+},
+"ew_shoe": {
+"ok": true,
+"score": 1.0,
+"heard": "Shoe.",
+"dur": 0.68,
+"text": "shoe."
+},
+"ef_shoe": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the shoe.",
+"dur": 1.35,
+"text": "Find the shoe."
+},
+"ew_cup": {
+"ok": true,
+"score": 1.0,
+"heard": "Cup.",
+"dur": 0.49,
+"text": "cup."
+},
+"ef_cup": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the cup.",
+"dur": 1.12,
+"text": "Find the cup."
+},
+"ew_bed": {
+"ok": true,
+"score": 1.0,
+"heard": "Bed.",
+"dur": 0.39,
+"text": "bed."
+},
+"ef_bed": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the bed.",
+"dur": 1.17,
+"text": "Find the bed."
+},
+"ew_chair": {
+"ok": true,
+"score": 1.0,
+"heard": "Chair.",
+"dur": 0.7,
+"text": "chair."
+},
+"ef_chair": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the chair.",
+"dur": 1.18,
+"text": "Find the chair."
+},
+"ew_table": {
+"ok": true,
+"score": 1.0,
+"heard": "Table.",
+"dur": 0.95,
+"text": "table."
+},
+"ef_table": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the table.",
+"dur": 1.34,
+"text": "Find the table."
+},
+"ew_door": {
+"ok": true,
+"score": 1.0,
+"heard": "Door.",
+"dur": 0.72,
+"text": "door."
+},
+"ef_door": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the door.",
+"dur": 1.47,
+"text": "Find the door."
+},
+"ew_kite": {
+"ok": true,
+"score": 1.0,
+"heard": "Kite.",
+"dur": 0.71,
+"text": "kite."
+},
+"ef_kite": {
+"ok": true,
+"score": 0.8,
+"heard": "Find a kite.",
+"dur": 1.06,
+"text": "Find the kite."
+},
+"ew_umbrella": {
+"ok": true,
+"score": 1.0,
+"heard": "Umbrella.",
+"dur": 1.02,
+"text": "umbrella."
+},
+"ef_umbrella": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the umbrella.",
+"dur": 1.42,
+"text": "Find the umbrella."
+},
+"ew_car": {
+"ok": true,
+"score": 1.0,
+"heard": "Car.",
+"dur": 0.64,
+"text": "car."
+},
+"ef_car": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the car.",
+"dur": 0.99,
+"text": "Find the car."
+},
+"ew_plane": {
+"ok": true,
+"score": 0.8,
+"heard": "Plain.",
+"dur": 0.92,
+"text": "plane."
+},
+"ef_plane": {
+"ok": true,
+"score": 0.82,
+"heard": "Find a plane.",
+"dur": 1.25,
+"text": "Find the plane."
+},
+"ew_boat": {
+"ok": true,
+"score": 1.0,
+"heard": "Boat.",
+"dur": 0.57,
+"text": "boat."
+},
+"ef_boat": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the boat.",
+"dur": 1.09,
+"text": "Find the boat."
+},
+"ew_train": {
+"ok": true,
+"score": 1.0,
+"heard": "Train.",
+"dur": 0.98,
+"text": "train."
+},
+"ef_train": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the train.",
+"dur": 1.0,
+"text": "Find the train."
+},
+"ew_bike": {
+"ok": true,
+"score": 1.0,
+"heard": "Bike.",
+"dur": 0.57,
+"text": "bike."
+},
+"ef_bike": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the bike.",
+"dur": 0.99,
+"text": "Find the bike."
+},
+"ew_sun": {
+"ok": true,
+"score": 1.0,
+"heard": "Sun.",
+"dur": 0.87,
+"text": "sun."
+},
+"ef_sun": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the sun.",
+"dur": 1.19,
+"text": "Find the sun."
+},
+"ew_moon": {
+"ok": true,
+"score": 1.0,
+"heard": "Moon.",
+"dur": 0.82,
+"text": "moon."
+},
+"ef_moon": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the moon.",
+"dur": 1.25,
+"text": "Find the moon."
+},
+"ew_star": {
+"ok": true,
+"score": 1.0,
+"heard": "Star.",
+"dur": 0.79,
+"text": "star."
+},
+"ef_star": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the star.",
+"dur": 1.35,
+"text": "Find the star."
+},
+"ew_tree": {
+"ok": true,
+"score": 1.0,
+"heard": "Tree.",
+"dur": 0.49,
+"text": "tree."
+},
+"ef_tree": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the tree.",
+"dur": 1.38,
+"text": "Find the tree."
+},
+"ew_flower": {
+"ok": true,
+"score": 1.0,
+"heard": "Flower.",
+"dur": 0.96,
+"text": "flower."
+},
+"ef_flower": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the flower.",
+"dur": 1.25,
+"text": "Find the flower."
+},
+"ew_cloud": {
+"ok": true,
+"score": 1.0,
+"heard": "Cloud.",
+"dur": 0.65,
+"text": "cloud."
+},
+"ef_cloud": {
+"ok": true,
+"score": 0.82,
+"heard": "Find a cloud.",
+"dur": 1.33,
+"text": "Find the cloud."
+},
+"ew_leaf": {
+"ok": false,
+"score": 0.67,
+"heard": "Leave.",
+"dur": 0.87,
+"text": "leaf."
+},
+"ef_leaf": {
+"ok": true,
+"score": 0.8,
+"heard": "Find a leaf.",
+"dur": 1.04,
+"text": "Find the leaf."
+},
+"ew_eye": {
+"ok": false,
+"score": 0.0,
+"heard": "I.",
+"dur": 0.58,
+"text": "eye."
+},
+"ef_eye": {
+"ok": true,
+"score": 0.9,
+"heard": "Bind the eye.",
+"dur": 1.24,
+"text": "Find the eye."
+},
+"ew_nose": {
+"ok": true,
+"score": 1.0,
+"heard": "Nose.",
+"dur": 0.68,
+"text": "nose."
+},
+"ef_nose": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the nose.",
+"dur": 1.32,
+"text": "Find the nose."
+},
+"ew_ear": {
+"ok": true,
+"score": 1.0,
+"heard": "Ear.",
+"dur": 0.74,
+"text": "ear."
+},
+"ef_ear": {
+"ok": true,
+"score": 0.8,
+"heard": "Into the ear.",
+"dur": 1.02,
+"text": "Find the ear."
+},
+"ew_mouth": {
+"ok": false,
+"score": 0.6,
+"heard": "Mouse.",
+"dur": 0.71,
+"text": "mouth."
+},
+"ef_mouth": {
+"ok": true,
+"score": 0.83,
+"heard": "Find the mouse.",
+"dur": 1.23,
+"text": "Find the mouth."
+},
+"ew_hand": {
+"ok": true,
+"score": 0.86,
+"heard": "And.",
+"dur": 0.95,
+"text": "hand."
+},
+"ef_hand": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the hand.",
+"dur": 1.09,
+"text": "Find the hand."
+},
+"ew_foot": {
+"ok": true,
+"score": 1.0,
+"heard": "Foot.",
+"dur": 0.72,
+"text": "foot."
+},
+"ef_foot": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the foot.",
+"dur": 1.0,
+"text": "Find the foot."
+},
+"ec_red": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the red balloon.",
+"dur": 1.57,
+"text": "Find the red balloon."
+},
+"ec_yellow": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the yellow balloon.",
+"dur": 1.78,
+"text": "Find the yellow balloon."
+},
+"ec_blue": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the blue balloon.",
+"dur": 1.44,
+"text": "Find the blue balloon."
+},
+"ec_green": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the green balloon.",
+"dur": 1.73,
+"text": "Find the green balloon."
+},
+"ec_orange": {
+"ok": true,
+"score": 0.84,
+"heard": "Final orange balloon.",
+"dur": 1.9,
+"text": "Find the orange balloon."
+},
+"ec_purple": {
+"ok": true,
+"score": 1.0,
+"heard": "Find the purple balloon.",
+"dur": 1.59,
+"text": "Find the purple balloon."
+},
+"ec_pink": {
+"ok": true,
+"score": 0.83,
+"heard": "Find of a pink balloon.",
+"dur": 1.74,
+"text": "Find the pink balloon."
+},
+"ec_brown": {
+"ok": true,
+"score": 0.89,
+"heard": "Find a brown balloon.",
+"dur": 1.4,
+"text": "Find the brown balloon."
+},
+"ec_apple_red": {
+"ok": true,
+"score": 0.89,
+"heard": "Find red apple.",
+"dur": 1.43,
+"text": "Find the red apple."
+},
+"ec_apple_green": {
+"ok": true,
+"score": 0.88,
+"heard": "Find a green apple.",
+"dur": 1.48,
+"text": "Find the green apple."
+},
+"eg_banana_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the banana to the monkey.",
+"dur": 2.0,
+"text": "Give the banana to the monkey."
+},
+"eg_banana_rabbit": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the banana to the rabbit.",
+"dur": 2.0,
+"text": "Give the banana to the rabbit."
+},
+"eg_banana_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the banana to the cat.",
+"dur": 1.9,
+"text": "Give the banana to the cat."
+},
+"eg_banana_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the banana to the dog.",
+"dur": 2.08,
+"text": "Give the banana to the dog."
+},
+"eg_banana_panda": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the banana to the panda.",
+"dur": 2.44,
+"text": "Give the banana to the panda."
+},
+"eg_banana_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the banana to the elephant.",
+"dur": 1.94,
+"text": "Give the banana to the elephant."
+},
+"eg_apple_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the apple to the monkey.",
+"dur": 1.64,
+"text": "Give the apple to the monkey."
+},
+"eg_apple_rabbit": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the apple to the rabbit.",
+"dur": 1.62,
+"text": "Give the apple to the rabbit."
+},
+"eg_apple_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the apple to the cat.",
+"dur": 1.53,
+"text": "Give the apple to the cat."
+},
+"eg_apple_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the apple to the dog.",
+"dur": 1.56,
+"text": "Give the apple to the dog."
+},
+"eg_apple_panda": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the apple to the panda.",
+"dur": 1.59,
+"text": "Give the apple to the panda."
+},
+"eg_apple_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the apple to the elephant.",
+"dur": 1.87,
+"text": "Give the apple to the elephant."
+},
+"eg_carrot_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the carrot to the monkey.",
+"dur": 1.68,
+"text": "Give the carrot to the monkey."
+},
+"eg_carrot_rabbit": {
+"ok": true,
+"score": 0.88,
+"heard": "Give the carriage to the rabbit.",
+"dur": 1.82,
+"text": "Give the carrot to the rabbit."
+},
+"eg_carrot_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the carrot to the cat.",
+"dur": 1.74,
+"text": "Give the carrot to the cat."
+},
+"eg_carrot_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the carrot to the dog.",
+"dur": 1.71,
+"text": "Give the carrot to the dog."
+},
+"eg_carrot_panda": {
+"ok": true,
+"score": 0.96,
+"heard": "Gave the carrot to the panda.",
+"dur": 1.71,
+"text": "Give the carrot to the panda."
+},
+"eg_carrot_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the carrot to the elephant.",
+"dur": 2.17,
+"text": "Give the carrot to the elephant."
+},
+"eg_cake_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the cake to the monkey.",
+"dur": 1.61,
+"text": "Give the cake to the monkey."
+},
+"eg_cake_rabbit": {
+"ok": true,
+"score": 0.91,
+"heard": "Give the kick to the rabbit.",
+"dur": 1.64,
+"text": "Give the cake to the rabbit."
+},
+"eg_cake_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the cake to the cat.",
+"dur": 1.7,
+"text": "Give the cake to the cat."
+},
+"eg_cake_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the cake to the dog.",
+"dur": 1.58,
+"text": "Give the cake to the dog."
+},
+"eg_cake_panda": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the cake to the panda.",
+"dur": 1.68,
+"text": "Give the cake to the panda."
+},
+"eg_cake_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the cake to the elephant.",
+"dur": 1.83,
+"text": "Give the cake to the elephant."
+},
+"eg_corn_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the corn to the monkey.",
+"dur": 1.57,
+"text": "Give the corn to the monkey."
+},
+"eg_corn_rabbit": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the corn to the rabbit.",
+"dur": 2.11,
+"text": "Give the corn to the rabbit."
+},
+"eg_corn_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the corn to the cat.",
+"dur": 1.67,
+"text": "Give the corn to the cat."
+},
+"eg_corn_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the corn to the dog.",
+"dur": 1.53,
+"text": "Give the corn to the dog."
+},
+"eg_corn_panda": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the corn to the panda.",
+"dur": 2.36,
+"text": "Give the corn to the panda."
+},
+"eg_corn_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the corn to the elephant.",
+"dur": 1.89,
+"text": "Give the corn to the elephant."
+},
+"eg_milk_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the milk to the monkey.",
+"dur": 1.55,
+"text": "Give the milk to the monkey."
+},
+"eg_milk_rabbit": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the milk to the rabbit.",
+"dur": 1.65,
+"text": "Give the milk to the rabbit."
+},
+"eg_milk_cat": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the milk to the cat.",
+"dur": 1.49,
+"text": "Give the milk to the cat."
+},
+"eg_milk_dog": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the milk to the dog.",
+"dur": 1.49,
+"text": "Give the milk to the dog."
+},
+"eg_milk_panda": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the milk to the panda.",
+"dur": 1.78,
+"text": "Give the milk to the panda."
+},
+"eg_milk_elephant": {
+"ok": true,
+"score": 1.0,
+"heard": "Give the milk to the elephant.",
+"dur": 1.81,
+"text": "Give the milk to the elephant."
+},
+"eq_star": {
+"ok": true,
+"score": 1.0,
+"heard": "How many stars?",
+"dur": 1.35,
+"text": "How many stars?"
+},
+"ea_star_3": {
+"ok": true,
+"score": 1.0,
+"heard": "Three stars.",
+"dur": 1.36,
+"text": "Three stars!"
+},
+"ea_star_4": {
+"ok": true,
+"score": 1.0,
+"heard": "Four stars.",
+"dur": 1.37,
+"text": "Four stars!"
+},
+"ea_star_5": {
+"ok": true,
+"score": 1.0,
+"heard": "Five stars.",
+"dur": 0.98,
+"text": "Five stars!"
+},
+"ea_star_6": {
+"ok": true,
+"score": 1.0,
+"heard": "Six stars.",
+"dur": 1.25,
+"text": "Six stars!"
+},
+"ea_star_7": {
+"ok": true,
+"score": 1.0,
+"heard": "Seven stars.",
+"dur": 1.32,
+"text": "Seven stars!"
+},
+"ea_star_8": {
+"ok": true,
+"score": 1.0,
+"heard": "Eight stars.",
+"dur": 1.45,
+"text": "Eight stars!"
+},
+"ea_star_9": {
+"ok": true,
+"score": 1.0,
+"heard": "Nine stars.",
+"dur": 1.01,
+"text": "Nine stars!"
+},
+"eq_apple": {
+"ok": true,
+"score": 1.0,
+"heard": "How many apples?",
+"dur": 1.41,
+"text": "How many apples?"
+},
+"ea_apple_3": {
+"ok": true,
+"score": 1.0,
+"heard": "Three apples.",
+"dur": 1.1,
+"text": "Three apples!"
+},
+"ea_apple_4": {
+"ok": true,
+"score": 1.0,
+"heard": "Four apples.",
+"dur": 1.2,
+"text": "Four apples!"
+},
+"ea_apple_5": {
+"ok": true,
+"score": 1.0,
+"heard": "Five apples.",
+"dur": 1.17,
+"text": "Five apples!"
+},
+"ea_apple_6": {
+"ok": true,
+"score": 1.0,
+"heard": "Six apples.",
+"dur": 1.3,
+"text": "Six apples!"
+},
+"ea_apple_7": {
+"ok": true,
+"score": 1.0,
+"heard": "Seven apples.",
+"dur": 1.27,
+"text": "Seven apples!"
+},
+"ea_apple_8": {
+"ok": true,
+"score": 1.0,
+"heard": "Eight apples.",
+"dur": 1.27,
+"text": "Eight apples!"
+},
+"ea_apple_9": {
+"ok": true,
+"score": 1.0,
+"heard": "Nine apples.",
+"dur": 1.24,
+"text": "Nine apples!"
+},
+"eq_duck": {
+"ok": true,
+"score": 1.0,
+"heard": "How many ducks?",
+"dur": 1.51,
+"text": "How many ducks?"
+},
+"ea_duck_3": {
+"ok": true,
+"score": 1.0,
+"heard": "Three ducks.",
+"dur": 1.23,
+"text": "Three ducks!"
+},
+"ea_duck_4": {
+"ok": true,
+"score": 1.0,
+"heard": "Four ducks.",
+"dur": 0.94,
+"text": "Four ducks!"
+},
+"ea_duck_5": {
+"ok": true,
+"score": 1.0,
+"heard": "Five ducks.",
+"dur": 1.11,
+"text": "Five ducks!"
+},
+"ea_duck_6": {
+"ok": true,
+"score": 1.0,
+"heard": "Six ducks.",
+"dur": 0.86,
+"text": "Six ducks!"
+},
+"ea_duck_7": {
+"ok": true,
+"score": 1.0,
+"heard": "Seven ducks.",
+"dur": 1.22,
+"text": "Seven ducks!"
+},
+"ea_duck_8": {
+"ok": true,
+"score": 1.0,
+"heard": "Eight ducks.",
+"dur": 1.11,
+"text": "Eight ducks!"
+},
+"ea_duck_9": {
+"ok": true,
+"score": 1.0,
+"heard": "Nine ducks.",
+"dur": 1.13,
+"text": "Nine ducks!"
+},
+"eq_ball": {
+"ok": true,
+"score": 1.0,
+"heard": "How many balls?",
+"dur": 1.65,
+"text": "How many balls?"
+},
+"ea_ball_3": {
+"ok": true,
+"score": 1.0,
+"heard": "Three balls.",
+"dur": 1.16,
+"text": "Three balls!"
+},
+"ea_ball_4": {
+"ok": true,
+"score": 1.0,
+"heard": "Four balls.",
+"dur": 1.18,
+"text": "Four balls!"
+},
+"ea_ball_5": {
+"ok": true,
+"score": 1.0,
+"heard": "Five balls.",
+"dur": 1.01,
+"text": "Five balls!"
+},
+"ea_ball_6": {
+"ok": true,
+"score": 1.0,
+"heard": "Six balls.",
+"dur": 1.07,
+"text": "Six balls!"
+},
+"ea_ball_7": {
+"ok": true,
+"score": 1.0,
+"heard": "Seven balls.",
+"dur": 1.34,
+"text": "Seven balls!"
+},
+"ea_ball_8": {
+"ok": true,
+"score": 1.0,
+"heard": "Eight balls.",
+"dur": 1.07,
+"text": "Eight balls!"
+},
+"ea_ball_9": {
+"ok": true,
+"score": 1.0,
+"heard": "Nine balls.",
+"dur": 1.19,
+"text": "Nine balls!"
+},
+"ep_moon": {
+"ok": true,
+"score": 1.0,
+"heard": "Moon, moon.",
+"dur": 1.89,
+"text": "moon... moon."
+},
+"ep_monkey": {
+"ok": true,
+"score": 1.0,
+"heard": "Monkey, monkey.",
+"dur": 2.89,
+"text": "monkey... monkey."
+},
+"ep_sun": {
+"ok": true,
+"score": 1.0,
+"heard": "Sun. Sun.",
+"dur": 1.92,
+"text": "sun... sun."
+},
+"ep_star": {
+"ok": true,
+"score": 1.0,
+"heard": "Star, star.",
+"dur": 1.6,
+"text": "star... star."
+},
+"ep_fish": {
+"ok": true,
+"score": 1.0,
+"heard": "Fish, fish.",
+"dur": 1.74,
+"text": "fish... fish."
+},
+"ep_flower": {
+"ok": true,
+"score": 1.0,
+"heard": "Flower, flower.",
+"dur": 2.47,
+"text": "flower... flower."
+},
+"ep_lion": {
+"ok": true,
+"score": 1.0,
+"heard": "Lion, lion.",
+"dur": 2.61,
+"text": "lion... lion."
+},
+"ep_leaf": {
+"ok": true,
+"score": 1.0,
+"heard": "Leaf, leaf.",
+"dur": 1.92,
+"text": "leaf... leaf."
+},
+"ep_hat": {
+"ok": true,
+"score": 1.0,
+"heard": "Hat. Hat.",
+"dur": 1.65,
+"text": "hat... hat."
+},
+"ep_horse": {
+"ok": true,
+"score": 1.0,
+"heard": "Horse, horse.",
+"dur": 2.58,
+"text": "horse... horse."
+},
+"ep_ball": {
+"ok": true,
+"score": 1.0,
+"heard": "Ball, ball.",
+"dur": 1.54,
+"text": "ball... ball."
+},
+"ep_banana": {
+"ok": true,
+"score": 1.0,
+"heard": "Banana, banana.",
+"dur": 2.55,
+"text": "banana... banana."
+},
+"ep_tiger": {
+"ok": true,
+"score": 1.0,
+"heard": "Tiger, tiger.",
+"dur": 2.02,
+"text": "tiger... tiger."
+},
+"ep_table": {
+"ok": true,
+"score": 1.0,
+"heard": "Table, table.",
+"dur": 2.41,
+"text": "table... table."
+},
+"en_find": {
+"ok": true,
+"score": 1.0,
+"heard": "听一听，点出你听到的东西。",
+"dur": 3.21,
+"text": "听一听，点出你听到的东西。"
+},
+"en_letter": {
+"ok": true,
+"score": 1.0,
+"heard": "听一听，这个英文单词是哪个字母开头的？",
+"dur": 5.73,
+"text": "听一听，这个英文单词是哪个字母开头的？"
+},
+"en_give": {
+"ok": true,
+"score": 1.0,
+"heard": "听一听，把吃的送给对的小动物。",
+"dur": 3.9,
+"text": "听一听，把吃的送给对的小动物。"
+},
+"en_count": {
+"ok": true,
+"score": 1.0,
+"heard": "数一数，选出数字。",
+"dur": 2.36,
+"text": "数一数，选出数字。"
+},
+"en_box": {
+"ok": true,
+"score": 1.0,
+"heard": "它应该放进哪个箱子？",
+"dur": 2.03,
+"text": "它应该放进哪个箱子？"
+},
+"en_box_animal": {
+"ok": true,
+"score": 1.0,
+"heard": "动物箱。",
+"dur": 1.96,
+"text": "动物箱"
+},
+"en_box_fruit": {
+"ok": true,
+"score": 1.0,
+"heard": "水果篮。",
+"dur": 1.79,
+"text": "水果篮"
+},
+"hab_forest": {
+"ok": true,
+"score": 1.0,
+"heard": "森林。",
+"dur": 1.2,
+"text": "森林"
+},
+"hab_ocean": {
+"ok": true,
+"score": 1.0,
+"heard": "大海。",
+"dur": 0.87,
+"text": "大海"
+},
+"hab_desert": {
+"ok": true,
+"score": 1.0,
+"heard": "沙漠。",
+"dur": 1.5,
+"text": "沙漠"
+},
+"hab_pond": {
+"ok": true,
+"score": 1.0,
+"heard": "池塘。",
+"dur": 1.02,
+"text": "池塘"
+},
+"home_camel": {
+"ok": true,
+"score": 1.0,
+"heard": "骆驼住在哪里？",
+"dur": 1.86,
+"text": "骆驼住在哪里？"
+},
+"home_cactus": {
+"ok": true,
+"score": 1.0,
+"heard": "仙人掌住在哪里？",
+"dur": 2.07,
+"text": "仙人掌住在哪里？"
+},
+"home_shark": {
+"ok": true,
+"score": 1.0,
+"heard": "鲨鱼住在哪里？",
+"dur": 2.45,
+"text": "鲨鱼住在哪里？"
+},
+"home_octopus": {
+"ok": true,
+"score": 1.0,
+"heard": "章鱼住在哪里？",
+"dur": 1.6,
+"text": "章鱼住在哪里？"
+},
+"home_woodpecker": {
+"ok": true,
+"score": 1.0,
+"heard": "啄木鸟住在哪里？",
+"dur": 1.69,
+"text": "啄木鸟住在哪里？"
+},
+"home_squirrel": {
+"ok": true,
+"score": 1.0,
+"heard": "松鼠住在哪里？",
+"dur": 2.52,
+"text": "松鼠住在哪里？"
+},
+"home_tadpole": {
+"ok": true,
+"score": 1.0,
+"heard": "小蝌蚪住在哪里？",
+"dur": 2.23,
+"text": "小蝌蚪住在哪里？"
+},
+"home_frog": {
+"ok": true,
+"score": 1.0,
+"heard": "青蛙住在哪里？",
+"dur": 2.62,
+"text": "青蛙住在哪里？"
+},
+"fl_key": {
+"ok": true,
+"score": 1.0,
+"heard": "这是一把铁钥匙，放进水里会沉下去还是浮起来？",
+"dur": 5.86,
+"text": "这是一把铁钥匙，放进水里，会沉下去，还是浮起来？"
+},
+"fl_stone": {
+"ok": true,
+"score": 1.0,
+"heard": "这是一块石头，放进水里会沉下去，还是浮起来？",
+"dur": 8.04,
+"text": "这是一块石头，放进水里，会沉下去，还是浮起来？"
+},
+"fl_nail": {
+"ok": true,
+"score": 1.0,
+"heard": "这是一颗铁钉，放进水里会沉下去还是浮起来？",
+"dur": 6.09,
+"text": "这是一颗铁钉，放进水里，会沉下去，还是浮起来？"
+},
+"fl_block": {
+"ok": true,
+"score": 1.0,
+"heard": "这是一块木头积木，放进水里会沉下去，还是浮起来？",
+"dur": 7.96,
+"text": "这是一块木头积木，放进水里，会沉下去，还是浮起来？"
+},
+"fl_leaf": {
+"ok": true,
+"score": 1.0,
+"heard": "这是一片树叶，放进水里会沉下去，还是浮起来？",
+"dur": 7.28,
+"text": "这是一片树叶，放进水里，会沉下去，还是浮起来？"
+},
+"fl_rubberduck": {
+"ok": true,
+"score": 1.0,
+"heard": "这是一只空心的橡皮鸭，放进水里会沉下去还是浮起来？",
+"dur": 9.31,
+"text": "这是一只空心的橡皮鸭，放进水里，会沉下去，还是浮起来？"
+},
+"fl_apple": {
+"ok": true,
+"score": 1.0,
+"heard": "这是一个苹果，放进水里会沉下去，还是浮起来？",
+"dur": 7.08,
+"text": "这是一个苹果，放进水里，会沉下去，还是浮起来？"
+},
+"sink": {
+"ok": true,
+"score": 1.0,
+"heard": "沉下去。",
+"dur": 1.42,
+"text": "沉下去"
+},
+"float": {
+"ok": true,
+"score": 1.0,
+"heard": "浮起来。",
+"dur": 1.13,
+"text": "浮起来"
+},
+"fl_why1": {
+"ok": true,
+"score": 1.0,
+"heard": "它沉下去了。",
+"dur": 1.16,
+"text": "它沉下去了。"
+},
+"fl_why0": {
+"ok": true,
+"score": 1.0,
+"heard": "它浮起来了。",
+"dur": 1.33,
+"text": "它浮起来了。"
+},
+"mag_q": {
+"ok": true,
+"score": 1.0,
+"heard": "哪一个会被磁铁吸住？",
+"dur": 2.55,
+"text": "哪一个会被磁铁吸住？"
+},
+"mag_why": {
+"ok": true,
+"score": 0.92,
+"heard": "对了，磁铁能吸住铁做的东西。",
+"dur": 3.04,
+"text": "对啦，磁铁能吸住铁做的东西。"
+},
+"cy_butterfly": {
+"ok": true,
+"score": 1.0,
+"heard": "蝴蝶是怎么长大的？按顺序排一排。",
+"dur": 4.17,
+"text": "蝴蝶是怎么长大的？按顺序排一排。"
+},
+"cy_plant": {
+"ok": true,
+"score": 1.0,
+"heard": "小花是怎么长大的？按顺序排一排。",
+"dur": 5.71,
+"text": "小花是怎么长大的？按顺序排一排。"
+},
+"cy_frog": {
+"ok": true,
+"score": 1.0,
+"heard": "青蛙是怎么长大的？按顺序排一排。",
+"dur": 3.94,
+"text": "青蛙是怎么长大的？按顺序排一排。"
+},
+"cy_chicken": {
+"ok": true,
+"score": 1.0,
+"heard": "小鸡是怎么长大的？按顺序排一排。",
+"dur": 5.26,
+"text": "小鸡是怎么长大的？按顺序排一排。"
+},
+"odd_why0": {
+"ok": true,
+"score": 1.0,
+"heard": "西瓜长在地上的藤蔓上，不长在大树上。",
+"dur": 5.46,
+"text": "西瓜长在地上的藤蔓上，不长在大树上。"
+},
+"odd_why1": {
+"ok": true,
+"score": 1.0,
+"heard": "小鱼生活在水里，不会在天上飞。",
+"dur": 5.12,
+"text": "小鱼生活在水里，不会在天上飞。"
+},
+"odd_why2": {
+"ok": true,
+"score": 1.0,
+"heard": "夏天的沙滩很热，不会有雪人。",
+"dur": 4.27,
+"text": "夏天的沙滩很热，不会有雪人。"
+},
+"odd_why3": {
+"ok": true,
+"score": 1.0,
+"heard": "企鹅生活在冰天雪地里，不住在草地上。",
+"dur": 6.19,
+"text": "企鹅生活在冰天雪地里，不住在草地上。"
+},
+"odd_why4": {
+"ok": true,
+"score": 1.0,
+"heard": "大象生活在陆地上，不住在大海里。",
+"dur": 4.55,
+"text": "大象生活在陆地上，不住在大海里。"
+},
+"odd_q": {
+"ok": true,
+"score": 1.0,
+"heard": "这幅画里有一个地方不对劲，把它找出来。",
+"dur": 5.52,
+"text": "这幅画里，有一个地方不对劲，把它找出来！"
+},
+"sen_q0": {
+"ok": true,
+"score": 1.0,
+"heard": "不尝一口，怎么分辨白醋和白开水？",
+"dur": 4.33,
+"text": "不尝一口，怎么分辨白醋和白开水？"
+},
+"sen_why0": {
+"ok": true,
+"score": 1.0,
+"heard": "用鼻子在杯口轻轻扇一扇来闻，醋是酸酸的味道。",
+"dur": 6.75,
+"text": "用鼻子在杯口轻轻扇一扇来闻，醋是酸酸的味道。"
+},
+"sen_q1": {
+"ok": true,
+"score": 1.0,
+"heard": "听小鸟唱歌，用哪里？",
+"dur": 3.14,
+"text": "听小鸟唱歌，用哪里？"
+},
+"sen_q2": {
+"ok": true,
+"score": 1.0,
+"heard": "看天上的彩虹，用哪里？",
+"dur": 2.55,
+"text": "看天上的彩虹，用哪里？"
+},
+"sen_q3": {
+"ok": true,
+"score": 1.0,
+"heard": "摸一摸小猫的毛，软不软？用哪里？",
+"dur": 4.82,
+"text": "摸一摸小猫的毛软不软，用哪里？"
+},
+"sen_q4": {
+"ok": true,
+"score": 1.0,
+"heard": "尝一尝苹果甜不甜？用哪里？",
+"dur": 3.98,
+"text": "尝一尝苹果甜不甜，用哪里？"
+},
+"safe_q0": {
+"ok": true,
+"score": 1.0,
+"heard": "烧水壶在冒热气，可以用手去摸吗？",
+"dur": 5.42,
+"text": "烧水壶在冒热气，可以用手去摸吗？"
+},
+"safe_why0": {
+"ok": true,
+"score": 1.0,
+"heard": "不可以，会烫伤小手。",
+"dur": 3.63,
+"text": "不可以，会烫伤小手。"
+},
+"safe_q1": {
+"ok": true,
+"score": 1.0,
+"heard": "可以把手指伸进插座里吗？",
+"dur": 5.07,
+"text": "可以把手指伸进插座里吗？"
+},
+"safe_why1": {
+"ok": true,
+"score": 1.0,
+"heard": "不可以，会触电，很危险。",
+"dur": 4.4,
+"text": "不可以，会触电，很危险。"
+},
+"safe_q2": {
+"ok": true,
+"score": 1.0,
+"heard": "打雷的时候，可以躲到大树下面吗？",
+"dur": 4.54,
+"text": "打雷的时候，可以躲到大树下面吗？"
+},
+"safe_why2": {
+"ok": true,
+"score": 1.0,
+"heard": "不可以，打雷时大树下面很危险，要躲进屋子里。",
+"dur": 5.51,
+"text": "不可以，打雷时大树下面很危险，要躲进屋子里。"
+},
+"safe_q3": {
+"ok": true,
+"score": 1.0,
+"heard": "可以拿着剪刀跑来跑去吗？",
+"dur": 2.56,
+"text": "可以拿着剪刀跑来跑去吗？"
+},
+"safe_why3": {
+"ok": true,
+"score": 1.0,
+"heard": "不可以，会扎到自己和别人。",
+"dur": 4.15,
+"text": "不可以，会扎到自己和别人。"
+},
+"safe_q4": {
+"ok": true,
+"score": 1.0,
+"heard": "下雨天出门可以带上雨伞吗？",
+"dur": 3.58,
+"text": "下雨天出门，可以带上雨伞吗？"
+},
+"safe_why4": {
+"ok": true,
+"score": 1.0,
+"heard": "可以打伞，不会被淋湿。",
+"dur": 3.63,
+"text": "可以，打伞不会被淋湿。"
+},
+"yes": {
+"ok": true,
+"score": 1.0,
+"heard": "可以。",
+"dur": 1.05,
+"text": "可以"
+},
+"no": {
+"ok": true,
+"score": 1.0,
+"heard": "不可以。",
+"dur": 0.88,
+"text": "不可以"
+},
+"mix_orange": {
+"ok": true,
+"score": 1.0,
+"heard": "调出橙色。",
+"dur": 1.2,
+"text": "调出橙色！"
+},
+"mix_green": {
+"ok": true,
+"score": 1.0,
+"heard": "调出绿色。",
+"dur": 1.35,
+"text": "调出绿色！"
+},
+"mix_purple": {
+"ok": true,
+"score": 1.0,
+"heard": "调出紫色。",
+"dur": 1.09,
+"text": "调出紫色！"
+},
+"mix_pink": {
+"ok": true,
+"score": 1.0,
+"heard": "调出粉色。",
+"dur": 0.94,
+"text": "调出粉色！"
+},
+"mix_skyblue": {
+"ok": true,
+"score": 1.0,
+"heard": "调出浅蓝色。",
+"dur": 1.44,
+"text": "调出浅蓝色！"
+},
+"mix_gray": {
+"ok": true,
+"score": 1.0,
+"heard": "调出灰色。",
+"dur": 1.3,
+"text": "调出灰色！"
+},
+"mix_darkred": {
+"ok": true,
+"score": 1.0,
+"heard": "调出深红色。",
+"dur": 1.37,
+"text": "调出深红色！"
+},
+"mix_navy": {
+"ok": true,
+"score": 1.0,
+"heard": "调出深蓝色。",
+"dur": 1.97,
+"text": "调出深蓝色！"
+},
+"mix_olive": {
+"ok": true,
+"score": 1.0,
+"heard": "调出橄榄绿。",
+"dur": 1.08,
+"text": "调出橄榄绿！"
+},
+"mix_cream": {
+"ok": true,
+"score": 1.0,
+"heard": "调出浅黄色。",
+"dur": 1.53,
+"text": "调出浅黄色！"
+},
+"paint_red": {
+"ok": true,
+"score": 1.0,
+"heard": "红色。",
+"dur": 1.12,
+"text": "红色"
+},
+"paint_yellow": {
+"ok": true,
+"score": 1.0,
+"heard": "黄色。",
+"dur": 1.26,
+"text": "黄色"
+},
+"paint_blue": {
+"ok": true,
+"score": 1.0,
+"heard": "蓝色。",
+"dur": 1.33,
+"text": "蓝色"
+},
+"paint_white": {
+"ok": true,
+"score": 1.0,
+"heard": "白色。",
+"dur": 1.19,
+"text": "白色"
+},
+"paint_black": {
+"ok": true,
+"score": 1.0,
+"heard": "黑色。",
+"dur": 1.12,
+"text": "黑色"
+},
+"mix_q": {
+"ok": true,
+"score": 1.0,
+"heard": "魔法锅需要这种颜色的药水，选两瓶颜料倒进去。",
+"dur": 4.88,
+"text": "魔法锅需要这种颜色的药水，选两瓶颜料倒进去！"
+},
+"sym_q": {
+"ok": true,
+"score": 1.0,
+"heard": "把右边涂好，让两边一模一样。",
+"dur": 5.73,
+"text": "把右边涂好，让两边一模一样！"
+},
+"inst_q": {
+"ok": true,
+"score": 1.0,
+"heard": "听，这是什么乐器的声音？",
+"dur": 2.48,
+"text": "听，这是什么乐器的声音？"
+},
+"pitch_q": {
+"ok": true,
+"score": 1.0,
+"heard": "听两个声音，哪一个更高？",
+"dur": 5.01,
+"text": "听两个声音，哪一个更高？"
+},
+"pitch_1": {
+"ok": true,
+"score": 1.0,
+"heard": "第一个。",
+"dur": 1.26,
+"text": "第一个"
+},
+"pitch_2": {
+"ok": true,
+"score": 1.0,
+"heard": "第二个。",
+"dur": 1.61,
+"text": "第二个"
+},
+"rhythm_q": {
+"ok": true,
+"score": 1.0,
+"heard": "看蘑菇怎么亮，照着顺序点一遍。",
+"dur": 4.12,
+"text": "看蘑菇怎么亮，照着顺序点一遍！"
+},
+"warm_q": {
+"ok": true,
+"score": 1.0,
+"heard": "哪一组颜色看起来暖洋洋的？",
+"dur": 3.29,
+"text": "哪一组颜色，看起来暖洋洋的？"
+},
+"cool_q": {
+"ok": true,
+"score": 1.0,
+"heard": "哪一组颜色看起来凉凉的？",
+"dur": 3.23,
+"text": "哪一组颜色，看起来凉凉的？"
+},
+"line_q0": {
+"ok": true,
+"score": 1.0,
+"heard": "闪电像哪一种线？",
+"dur": 2.8,
+"text": "闪电像哪一种线？"
+},
+"line_q1": {
+"ok": true,
+"score": 0.89,
+"heard": "蜗牛的壳像哪一种仙？",
+"dur": 2.82,
+"text": "蜗牛的壳像哪一种线？"
+},
+"line_q2": {
+"ok": true,
+"score": 1.0,
+"heard": "彩虹像哪一种线？",
+"dur": 2.69,
+"text": "彩虹像哪一种线？"
+},
+"line_q3": {
+"ok": true,
+"score": 1.0,
+"heard": "一座座大山连起来，像哪一种线？",
+"dur": 4.25,
+"text": "一座座大山连起来，像哪一种线？"
+},
+"m_calc": {
+"ok": true,
+"score": 1.0,
+"heard": "算一算，等于几？",
+"dur": 3.55,
+"text": "算一算，等于几？"
+},
+"m_box": {
+"ok": true,
+"score": 1.0,
+"heard": "方框里应该填几？",
+"dur": 2.7,
+"text": "方框里应该填几？"
+},
+"m_pattern": {
+"ok": true,
+"score": 1.0,
+"heard": "找规律，下一个是什么？",
+"dur": 2.87,
+"text": "找规律，下一个是什么？"
+},
+"m_npattern": {
+"ok": true,
+"score": 1.0,
+"heard": "找规律，问号是几？",
+"dur": 2.03,
+"text": "找规律，问号是几？"
+},
+"m_trade": {
+"ok": true,
+"score": 1.0,
+"heard": "看看换东西的规则，算一算。",
+"dur": 3.15,
+"text": "看看换东西的规则，算一算。"
+},
+"m_cubes": {
+"ok": true,
+"score": 1.0,
+"heard": "数一数，一共有几块方块？藏在下面的也要算哦。",
+"dur": 5.79,
+"text": "数一数，一共有几块方块？藏在下面的也要算哦。"
+},
+"m_clock": {
+"ok": true,
+"score": 1.0,
+"heard": "现在是几点？",
+"dur": 1.8,
+"text": "现在是几点？"
+},
+"m_clockpick": {
+"ok": true,
+"score": 0.95,
+"heard": "哪一个钟表是这个时间呢？",
+"dur": 3.17,
+"text": "哪一个钟表是这个时间？"
+},
+"m_clocklater": {
+"ok": true,
+"score": 1.0,
+"heard": "再过一个小时是几点？",
+"dur": 2.37,
+"text": "再过一个小时，是几点？"
+},
+"m_queue": {
+"ok": true,
+"score": 1.0,
+"heard": "数一数，想一想。",
+"dur": 2.9,
+"text": "数一数，想一想。"
+},
+"m_hint_frame": {
+"ok": true,
+"score": 1.0,
+"heard": "看小圆点，数一数。",
+"dur": 2.96,
+"text": "看小圆点，数一数。"
+},
+"clk1_0": {
+"ok": true,
+"score": 1.0,
+"heard": "一点整。",
+"dur": 0.96,
+"text": "一点整"
+},
+"clk1_30": {
+"ok": true,
+"score": 1.0,
+"heard": "一点半。",
+"dur": 0.76,
+"text": "一点半"
+},
+"clk2_0": {
+"ok": true,
+"score": 1.0,
+"heard": "二点整。",
+"dur": 0.84,
+"text": "二点整"
+},
+"clk2_30": {
+"ok": true,
+"score": 1.0,
+"heard": "二点半。",
+"dur": 1.58,
+"text": "二点半"
+},
+"clk3_0": {
+"ok": true,
+"score": 1.0,
+"heard": "三点整。",
+"dur": 2.07,
+"text": "三点整"
+},
+"clk3_30": {
+"ok": true,
+"score": 1.0,
+"heard": "三点半。",
+"dur": 1.0,
+"text": "三点半"
+},
+"clk4_0": {
+"ok": true,
+"score": 1.0,
+"heard": "四点整。",
+"dur": 1.28,
+"text": "四点整"
+},
+"clk4_30": {
+"ok": true,
+"score": 1.0,
+"heard": "四点半。",
+"dur": 1.49,
+"text": "四点半"
+},
+"clk5_0": {
+"ok": true,
+"score": 1.0,
+"heard": "五点整。",
+"dur": 1.86,
+"text": "五点整"
+},
+"clk5_30": {
+"ok": true,
+"score": 1.0,
+"heard": "五点半。",
+"dur": 1.43,
+"text": "五点半"
+},
+"clk6_0": {
+"ok": true,
+"score": 1.0,
+"heard": "六点整。",
+"dur": 1.27,
+"text": "六点整"
+},
+"clk6_30": {
+"ok": true,
+"score": 1.0,
+"heard": "六点半。",
+"dur": 1.67,
+"text": "六点半"
+},
+"clk7_0": {
+"ok": true,
+"score": 1.0,
+"heard": "七点整。",
+"dur": 1.13,
+"text": "七点整"
+},
+"clk7_30": {
+"ok": true,
+"score": 1.0,
+"heard": "七点半。",
+"dur": 1.13,
+"text": "七点半"
+},
+"clk8_0": {
+"ok": true,
+"score": 1.0,
+"heard": "八点整。",
+"dur": 1.01,
+"text": "八点整"
+},
+"clk8_30": {
+"ok": true,
+"score": 1.0,
+"heard": "八点半。",
+"dur": 1.27,
+"text": "八点半"
+},
+"clk9_0": {
+"ok": true,
+"score": 1.0,
+"heard": "九点整。",
+"dur": 1.73,
+"text": "九点整"
+},
+"clk9_30": {
+"ok": true,
+"score": 1.0,
+"heard": "九点半。",
+"dur": 1.47,
+"text": "九点半"
+},
+"clk10_0": {
+"ok": true,
+"score": 1.0,
+"heard": "十点整。",
+"dur": 1.59,
+"text": "十点整"
+},
+"clk10_30": {
+"ok": true,
+"score": 1.0,
+"heard": "十点半。",
+"dur": 1.19,
+"text": "十点半"
+},
+"clk11_0": {
+"ok": true,
+"score": 1.0,
+"heard": "十一点整。",
+"dur": 1.66,
+"text": "十一点整"
+},
+"clk11_30": {
+"ok": true,
+"score": 1.0,
+"heard": "十一点半。",
+"dur": 0.97,
+"text": "十一点半"
+},
+"clk12_0": {
+"ok": true,
+"score": 1.0,
+"heard": "十二点整。",
+"dur": 1.6,
+"text": "十二点整"
+},
+"clk12_30": {
+"ok": true,
+"score": 1.0,
+"heard": "十二点半。",
+"dur": 2.01,
+"text": "十二点半"
+},
+"q_2_2": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第二，从右边数排第二，这一排一共有几只小动物？",
+"dur": 8.68,
+"text": "小兔子自己从左边数排第二，从右边数排第二，这一排一共有几只小动物？"
+},
+"q_2_3": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第二，从右边数排第三。这一排一共有几只小动物？",
+"dur": 10.14,
+"text": "小兔子自己从左边数排第二，从右边数排第三，这一排一共有几只小动物？"
+},
+"q_2_4": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第二，从右边数排第四。这一排一共有几只小动物？",
+"dur": 10.92,
+"text": "小兔子自己从左边数排第二，从右边数排第四，这一排一共有几只小动物？"
+},
+"q_2_5": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第二，从右边数排第五。这一排一共有几只小动物？",
+"dur": 10.12,
+"text": "小兔子自己从左边数排第二，从右边数排第五，这一排一共有几只小动物？"
+},
+"q_2_6": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第二，从右边数排第六。这一排一共有几只小动物？",
+"dur": 9.8,
+"text": "小兔子自己从左边数排第二，从右边数排第六，这一排一共有几只小动物？"
+},
+"q_2_7": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第二，从右边数排第七。这一排一共有几只小动物？",
+"dur": 9.53,
+"text": "小兔子自己从左边数排第二，从右边数排第七，这一排一共有几只小动物？"
+},
+"q_2_8": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第二，从右边数排第八。这一排一共有几只小动物？",
+"dur": 10.09,
+"text": "小兔子自己从左边数排第二，从右边数排第八，这一排一共有几只小动物？"
+},
+"q_2_9": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第二，从右边数排第九。这一排一共有几只小动物？",
+"dur": 9.91,
+"text": "小兔子自己从左边数排第二，从右边数排第九，这一排一共有几只小动物？"
+},
+"q_3_2": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第三，从右边数排第二。这一排一共有几只小动物？",
+"dur": 8.86,
+"text": "小兔子自己从左边数排第三，从右边数排第二，这一排一共有几只小动物？"
+},
+"q_3_3": {
+"ok": true,
+"score": 0.98,
+"heard": "小兔子自己从左边数排第三，从右边数排第三，这一排一共有几只小动物啊？",
+"dur": 11.28,
+"text": "小兔子自己从左边数排第三，从右边数排第三，这一排一共有几只小动物？"
+},
+"q_3_4": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第三，从右边数排第四。这一排一共有几只小动物？",
+"dur": 8.52,
+"text": "小兔子自己从左边数排第三，从右边数排第四，这一排一共有几只小动物？"
+},
+"q_3_5": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第三，从右边数排第五。这一排一共有几只小动物？",
+"dur": 9.37,
+"text": "小兔子自己从左边数排第三，从右边数排第五，这一排一共有几只小动物？"
+},
+"q_3_6": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第三，从右边数排第六。这一排一共有几只小动物？",
+"dur": 8.45,
+"text": "小兔子自己从左边数排第三，从右边数排第六，这一排一共有几只小动物？"
+},
+"q_3_7": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第三，从右边数排第七。这一排一共有几只小动物？",
+"dur": 9.44,
+"text": "小兔子自己从左边数排第三，从右边数排第七，这一排一共有几只小动物？"
+},
+"q_3_8": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第三，从右边数排第八。这一排一共有几只小动物？",
+"dur": 7.88,
+"text": "小兔子自己从左边数排第三，从右边数排第八，这一排一共有几只小动物？"
+},
+"q_3_9": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第三，从右边数排第九。这一排一共有几只小动物？",
+"dur": 10.7,
+"text": "小兔子自己从左边数排第三，从右边数排第九，这一排一共有几只小动物？"
+},
+"q_4_2": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第四，从右边数排第二。这一排一共有几只小动物？",
+"dur": 9.29,
+"text": "小兔子自己从左边数排第四，从右边数排第二，这一排一共有几只小动物？"
+},
+"q_4_3": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第四，从右边数排第三。这一排一共有几只小动物？",
+"dur": 11.12,
+"text": "小兔子自己从左边数排第四，从右边数排第三，这一排一共有几只小动物？"
+},
+"q_4_4": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第四，从右边数排第四。这一排一共有几只小动物？",
+"dur": 11.45,
+"text": "小兔子自己从左边数排第四，从右边数排第四，这一排一共有几只小动物？"
+},
+"q_4_5": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第四，从右边数排第五。这一排一共有几只小动物？",
+"dur": 9.7,
+"text": "小兔子自己从左边数排第四，从右边数排第五，这一排一共有几只小动物？"
+},
+"q_4_6": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第四，从右边数排第六。这一排一共有几只小动物？",
+"dur": 8.91,
+"text": "小兔子自己从左边数排第四，从右边数排第六，这一排一共有几只小动物？"
+},
+"q_4_7": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第四，从右边数排第七。这一排一共有几只小动物？",
+"dur": 10.9,
+"text": "小兔子自己从左边数排第四，从右边数排第七，这一排一共有几只小动物？"
+},
+"q_4_8": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第四，从右边数排第八。这一排一共有几只小动物？",
+"dur": 8.54,
+"text": "小兔子自己从左边数排第四，从右边数排第八，这一排一共有几只小动物？"
+},
+"q_4_9": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第四，从右边数排第九。这一排一共有几只小动物？",
+"dur": 10.91,
+"text": "小兔子自己从左边数排第四，从右边数排第九，这一排一共有几只小动物？"
+},
+"q_5_2": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第五，从右边数排第二。这一排一共有几只小动物？",
+"dur": 12.03,
+"text": "小兔子自己从左边数排第五，从右边数排第二，这一排一共有几只小动物？"
+},
+"q_5_3": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第五，从右边数排第三。这一排一共有几只小动物？",
+"dur": 7.09,
+"text": "小兔子自己从左边数排第五，从右边数排第三，这一排一共有几只小动物？"
+},
+"q_5_4": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第五，从右边数排第四。这一排一共有几只小动物？",
+"dur": 10.15,
+"text": "小兔子自己从左边数排第五，从右边数排第四，这一排一共有几只小动物？"
+},
+"q_5_5": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第五，从右边数排第五，这一排一共有几只小动物？",
+"dur": 9.45,
+"text": "小兔子自己从左边数排第五，从右边数排第五，这一排一共有几只小动物？"
+},
+"q_5_6": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第五，从右边数排第六。这一排一共有几只小动物？",
+"dur": 8.78,
+"text": "小兔子自己从左边数排第五，从右边数排第六，这一排一共有几只小动物？"
+},
+"q_5_7": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第五，从右边数排第七。这一排一共有几只小动物？",
+"dur": 8.93,
+"text": "小兔子自己从左边数排第五，从右边数排第七，这一排一共有几只小动物？"
+},
+"q_5_8": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第五，从右边数排第八。这一排一共有几只小动物？",
+"dur": 8.37,
+"text": "小兔子自己从左边数排第五，从右边数排第八，这一排一共有几只小动物？"
+},
+"q_5_9": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第五，从右边数排第九。这一排一共有几只小动物？",
+"dur": 11.62,
+"text": "小兔子自己从左边数排第五，从右边数排第九，这一排一共有几只小动物？"
+},
+"q_6_2": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第六，从右边数排第二。这一排一共有几只小动物？",
+"dur": 8.01,
+"text": "小兔子自己从左边数排第六，从右边数排第二，这一排一共有几只小动物？"
+},
+"q_6_3": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第六，从右边数排第三。这一排一共有几只小动物？",
+"dur": 8.11,
+"text": "小兔子自己从左边数排第六，从右边数排第三，这一排一共有几只小动物？"
+},
+"q_6_4": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第六，从右边数排第四。这一排一共有几只小动物？",
+"dur": 10.62,
+"text": "小兔子自己从左边数排第六，从右边数排第四，这一排一共有几只小动物？"
+},
+"q_6_5": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第六，从右边数排第五。这一排一共有几只小动物？",
+"dur": 9.47,
+"text": "小兔子自己从左边数排第六，从右边数排第五，这一排一共有几只小动物？"
+},
+"q_6_6": {
+"ok": true,
+"score": 0.98,
+"heard": "小兔子自己从左边数排第六，从右边数排第六，这一排一共有几只小动物啊？",
+"dur": 9.04,
+"text": "小兔子自己从左边数排第六，从右边数排第六，这一排一共有几只小动物？"
+},
+"q_6_7": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第六，从右边数排第七。这一排一共有几只小动物？",
+"dur": 9.24,
+"text": "小兔子自己从左边数排第六，从右边数排第七，这一排一共有几只小动物？"
+},
+"q_6_8": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第六，从右边数排第八。这一排一共有几只小动物？",
+"dur": 8.86,
+"text": "小兔子自己从左边数排第六，从右边数排第八，这一排一共有几只小动物？"
+},
+"q_6_9": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第六，从右边数排第九。这一排一共有几只小动物？",
+"dur": 8.87,
+"text": "小兔子自己从左边数排第六，从右边数排第九，这一排一共有几只小动物？"
+},
+"q_7_2": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第七，从右边数排第二。这一排一共有几只小动物？",
+"dur": 10.13,
+"text": "小兔子自己从左边数排第七，从右边数排第二，这一排一共有几只小动物？"
+},
+"q_7_3": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第七，从右边数排第三。这一排一共有几只小动物？",
+"dur": 9.64,
+"text": "小兔子自己从左边数排第七，从右边数排第三，这一排一共有几只小动物？"
+},
+"q_7_4": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第七，从右边数排第四。这一排一共有几只小动物？",
+"dur": 10.66,
+"text": "小兔子自己从左边数排第七，从右边数排第四，这一排一共有几只小动物？"
+},
+"q_7_5": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第七，从右边数排第五。这一排一共有几只小动物？",
+"dur": 11.64,
+"text": "小兔子自己从左边数排第七，从右边数排第五，这一排一共有几只小动物？"
+},
+"q_7_6": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第七，从右边数排第六。这一排一共有几只小动物？",
+"dur": 11.46,
+"text": "小兔子自己从左边数排第七，从右边数排第六，这一排一共有几只小动物？"
+},
+"q_7_7": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第七，从右边数排第七。这一排一共有几只小动物？",
+"dur": 10.63,
+"text": "小兔子自己从左边数排第七，从右边数排第七，这一排一共有几只小动物？"
+},
+"q_7_8": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第七，从右边数排第八。这一排一共有几只小动物？",
+"dur": 11.41,
+"text": "小兔子自己从左边数排第七，从右边数排第八，这一排一共有几只小动物？"
+},
+"q_7_9": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第七，从右边数排第九。这一排一共有几只小动物？",
+"dur": 9.12,
+"text": "小兔子自己从左边数排第七，从右边数排第九，这一排一共有几只小动物？"
+},
+"q_8_2": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第八，从右边数排第二。这一排一共有几只小动物？",
+"dur": 10.4,
+"text": "小兔子自己从左边数排第八，从右边数排第二，这一排一共有几只小动物？"
+},
+"q_8_3": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第八，从右边数排第三。这一排一共有几只小动物？",
+"dur": 10.89,
+"text": "小兔子自己从左边数排第八，从右边数排第三，这一排一共有几只小动物？"
+},
+"q_8_4": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第八，从右边数排第四。这一排一共有几只小动物？",
+"dur": 9.11,
+"text": "小兔子自己从左边数排第八，从右边数排第四，这一排一共有几只小动物？"
+},
+"q_8_5": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第八，从右边数排第五。这一排一共有几只小动物？",
+"dur": 8.77,
+"text": "小兔子自己从左边数排第八，从右边数排第五，这一排一共有几只小动物？"
+},
+"q_8_6": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第八，从右边数排第六。这一排一共有几只小动物？",
+"dur": 9.72,
+"text": "小兔子自己从左边数排第八，从右边数排第六，这一排一共有几只小动物？"
+},
+"q_8_7": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第八，从右边数排第七。这一排一共有几只小动物？",
+"dur": 8.93,
+"text": "小兔子自己从左边数排第八，从右边数排第七，这一排一共有几只小动物？"
+},
+"q_8_8": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第八，从右边数排第八。这一排一共有几只小动物？",
+"dur": 9.74,
+"text": "小兔子自己从左边数排第八，从右边数排第八，这一排一共有几只小动物？"
+},
+"q_8_9": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第八，从右边数排第九。这一排一共有几只小动物？",
+"dur": 11.3,
+"text": "小兔子自己从左边数排第八，从右边数排第九，这一排一共有几只小动物？"
+},
+"q_9_2": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第九，从右边数排第二。这一排一共有几只小动物？",
+"dur": 10.66,
+"text": "小兔子自己从左边数排第九，从右边数排第二，这一排一共有几只小动物？"
+},
+"q_9_3": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第九，从右边数排第三。这一排一共有几只小动物？",
+"dur": 8.54,
+"text": "小兔子自己从左边数排第九，从右边数排第三，这一排一共有几只小动物？"
+},
+"q_9_4": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第九，从右边数排第四。这一排一共有几只小动物？",
+"dur": 8.76,
+"text": "小兔子自己从左边数排第九，从右边数排第四，这一排一共有几只小动物？"
+},
+"q_9_5": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第九，从右边数排第五。这一排一共有几只小动物？",
+"dur": 8.84,
+"text": "小兔子自己从左边数排第九，从右边数排第五，这一排一共有几只小动物？"
+},
+"q_9_6": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第九，从右边数排第六。这一排一共有几只小动物？",
+"dur": 8.17,
+"text": "小兔子自己从左边数排第九，从右边数排第六，这一排一共有几只小动物？"
+},
+"q_9_7": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第九，从右边数排第七。这一排一共有几只小动物？",
+"dur": 9.18,
+"text": "小兔子自己从左边数排第九，从右边数排第七，这一排一共有几只小动物？"
+},
+"q_9_8": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第九，从右边数排第八。这一排一共有几只小动物？",
+"dur": 7.27,
+"text": "小兔子自己从左边数排第九，从右边数排第八，这一排一共有几只小动物？"
+},
+"q_9_9": {
+"ok": true,
+"score": 1.0,
+"heard": "小兔子自己从左边数排第九，从右边数排第九，这一排一共有几只小动物？",
+"dur": 10.52,
+"text": "小兔子自己从左边数排第九，从右边数排第九，这一排一共有几只小动物？"
+},
+"qr_5_2": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有五只小动物，小兔子从左边数排第二，从右边数排第几？",
+"dur": 9.55,
+"text": "一排有五只小动物，小兔子从左边数排第二，从右边数排第几？"
+},
+"qr_5_3": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有五只小动物，小兔子从左边数排第三，从右边数排第几？",
+"dur": 7.84,
+"text": "一排有五只小动物，小兔子从左边数排第三，从右边数排第几？"
+},
+"qr_5_4": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有五只小动物，小兔子从左边数排第四，从右边数排第几？",
+"dur": 8.07,
+"text": "一排有五只小动物，小兔子从左边数排第四，从右边数排第几？"
+},
+"qr_6_2": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有六只小动物，小兔子从左边数排第二，从右边数排第几？",
+"dur": 9.88,
+"text": "一排有六只小动物，小兔子从左边数排第二，从右边数排第几？"
+},
+"qr_6_3": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有六只小动物，小兔子从左边数排第三，从右边数排第几？",
+"dur": 6.42,
+"text": "一排有六只小动物，小兔子从左边数排第三，从右边数排第几？"
+},
+"qr_6_4": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有六只小动物，小兔子从左边数排第四，从右边数排第几？",
+"dur": 8.79,
+"text": "一排有六只小动物，小兔子从左边数排第四，从右边数排第几？"
+},
+"qr_6_5": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有六只小动物，小兔子从左边数排第五，从右边数排第几？",
+"dur": 7.95,
+"text": "一排有六只小动物，小兔子从左边数排第五，从右边数排第几？"
+},
+"qr_7_2": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有七只小动物，小兔子从左边数排第二，从右边数排第几？",
+"dur": 6.11,
+"text": "一排有七只小动物，小兔子从左边数排第二，从右边数排第几？"
+},
+"qr_7_3": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有七只小动物，小兔子从左边数排第三，从右边数排第几？",
+"dur": 6.48,
+"text": "一排有七只小动物，小兔子从左边数排第三，从右边数排第几？"
+},
+"qr_7_4": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有七只小动物，小兔子从左边数排第四，从右边数排第几？",
+"dur": 7.77,
+"text": "一排有七只小动物，小兔子从左边数排第四，从右边数排第几？"
+},
+"qr_7_5": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有七只小动物，小兔子从左边数排第五，从右边数排第几？",
+"dur": 8.91,
+"text": "一排有七只小动物，小兔子从左边数排第五，从右边数排第几？"
+},
+"qr_7_6": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有七只小动物，小兔子从左边数排第六，从右边数排第几？",
+"dur": 9.98,
+"text": "一排有七只小动物，小兔子从左边数排第六，从右边数排第几？"
+},
+"qr_8_2": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有八只小动物，小兔子从左边数排第二，从右边数排第几？",
+"dur": 8.18,
+"text": "一排有八只小动物，小兔子从左边数排第二，从右边数排第几？"
+},
+"qr_8_3": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有八只小动物，小兔子从左边数排第三，从右边数排第几？",
+"dur": 6.59,
+"text": "一排有八只小动物，小兔子从左边数排第三，从右边数排第几？"
+},
+"qr_8_4": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有八只小动物，小兔子从左边数排第四，从右边数排第几？",
+"dur": 6.53,
+"text": "一排有八只小动物，小兔子从左边数排第四，从右边数排第几？"
+},
+"qr_8_5": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有八只小动物，小兔子从左边数排第五，从右边数排第几？",
+"dur": 9.43,
+"text": "一排有八只小动物，小兔子从左边数排第五，从右边数排第几？"
+},
+"qr_8_6": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有八只小动物，小兔子从左边数排第六，从右边数排第几？",
+"dur": 8.62,
+"text": "一排有八只小动物，小兔子从左边数排第六，从右边数排第几？"
+},
+"qr_8_7": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有八只小动物，小兔子从左边数排第七，从右边数排第几？",
+"dur": 8.44,
+"text": "一排有八只小动物，小兔子从左边数排第七，从右边数排第几？"
+},
+"qr_9_2": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有九只小动物，小兔子从左边数排第二，从右边数排第几？",
+"dur": 9.13,
+"text": "一排有九只小动物，小兔子从左边数排第二，从右边数排第几？"
+},
+"qr_9_3": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有九只小动物，小兔子从左边数排第三，从右边数排第几？",
+"dur": 9.21,
+"text": "一排有九只小动物，小兔子从左边数排第三，从右边数排第几？"
+},
+"qr_9_4": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有九只小动物，小兔子从左边数排第四，从右边数排第几？",
+"dur": 7.81,
+"text": "一排有九只小动物，小兔子从左边数排第四，从右边数排第几？"
+},
+"qr_9_5": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有九只小动物，小兔子从左边数排第五，从右边数排第几？",
+"dur": 9.25,
+"text": "一排有九只小动物，小兔子从左边数排第五，从右边数排第几？"
+},
+"qr_9_6": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有九只小动物，小兔子从左边数排第六，从右边数排第几？",
+"dur": 8.2,
+"text": "一排有九只小动物，小兔子从左边数排第六，从右边数排第几？"
+},
+"qr_9_7": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有九只小动物，小兔子从左边数排第七，从右边数排第几？",
+"dur": 9.9,
+"text": "一排有九只小动物，小兔子从左边数排第七，从右边数排第几？"
+},
+"qr_9_8": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有九只小动物，小兔子从左边数排第八，从右边数排第几？",
+"dur": 9.28,
+"text": "一排有九只小动物，小兔子从左边数排第八，从右边数排第几？"
+},
+"qr_10_2": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有十只小动物，小兔子从左边数排第二，从右边数排第几？",
+"dur": 8.18,
+"text": "一排有十只小动物，小兔子从左边数排第二，从右边数排第几？"
+},
+"qr_10_3": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有十只小动物，小兔子从左边数排第三，从右边数排第几？",
+"dur": 8.02,
+"text": "一排有十只小动物，小兔子从左边数排第三，从右边数排第几？"
+},
+"qr_10_4": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有十只小动物，小兔子从左边数排第四，从右边数排第几？",
+"dur": 10.38,
+"text": "一排有十只小动物，小兔子从左边数排第四，从右边数排第几？"
+},
+"qr_10_5": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有十只小动物，小兔子从左边数排第五，从右边数排第几？",
+"dur": 6.48,
+"text": "一排有十只小动物，小兔子从左边数排第五，从右边数排第几？"
+},
+"qr_10_6": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有十只小动物，小兔子从左边数排第六，从右边数排第几？",
+"dur": 9.53,
+"text": "一排有十只小动物，小兔子从左边数排第六，从右边数排第几？"
+},
+"qr_10_7": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有十只小动物，小兔子从左边数排第七，从右边数排第几？",
+"dur": 6.74,
+"text": "一排有十只小动物，小兔子从左边数排第七，从右边数排第几？"
+},
+"qr_10_8": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有十只小动物，小兔子从左边数排第八，从右边数排第几？",
+"dur": 6.51,
+"text": "一排有十只小动物，小兔子从左边数排第八，从右边数排第几？"
+},
+"qr_10_9": {
+"ok": true,
+"score": 1.0,
+"heard": "一排有十只小动物，小兔子从左边数排第九，从右边数排第几？",
+"dur": 9.6,
+"text": "一排有十只小动物，小兔子从左边数排第九，从右边数排第几？"
+},
+"lv1": {
+"ok": true,
+"score": 1.0,
+"heard": "第一关。",
+"dur": 1.03,
+"text": "第一关"
+},
+"lv2": {
+"ok": true,
+"score": 1.0,
+"heard": "第二关。",
+"dur": 1.12,
+"text": "第二关"
+},
+"lv3": {
+"ok": true,
+"score": 1.0,
+"heard": "第三关。",
+"dur": 1.43,
+"text": "第三关"
+},
+"lv4": {
+"ok": true,
+"score": 1.0,
+"heard": "第四关。",
+"dur": 1.52,
+"text": "第四关"
+},
+"lv5": {
+"ok": true,
+"score": 1.0,
+"heard": "第五关。",
+"dur": 1.51,
+"text": "第五关"
+},
+"lv6": {
+"ok": true,
+"score": 1.0,
+"heard": "第六关。",
+"dur": 1.12,
+"text": "第六关"
+},
+"boss_lv": {
+"ok": true,
+"score": 1.0,
+"heard": "这一关有守关大怪。",
+"dur": 2.23,
+"text": "这一关有守关大怪！"
+},
+"unlock_mage": {
+"ok": true,
+"score": 1.0,
+"heard": "打赢萤火森林的第三关，声调法师就会来当伙伴。",
+"dur": 7.91,
+"text": "打赢萤火森林的第三关，声调法师就会来当伙伴。"
+},
+"unlock_mech": {
+"ok": true,
+"score": 1.0,
+"heard": "打赢萤火森林的第六关，齿轮机甲就会来当伙伴。",
+"dur": 5.83,
+"text": "打赢萤火森林的第六关，齿轮机甲就会来当伙伴。"
+},
+"unlock_ranger": {
+"ok": true,
+"score": 0.95,
+"heard": "打赢石桥遗迹的第六关，风雨游侠就会来当伙伴。",
+"dur": 7.12,
+"text": "打赢石桥遗迹的第六关，风语游侠就会来当伙伴。"
+},
+"unlock_alchemist": {
+"ok": true,
+"score": 0.95,
+"heard": "打赢水晶矿洞的第六关，星夜药剂师就会来当伙伴。",
+"dur": 5.51,
+"text": "打赢水晶矿洞的第六关，星叶药剂师就会来当伙伴。"
+},
+"unlock_bard": {
+"ok": true,
+"score": 1.0,
+"heard": "打赢星光高塔的第六关，彩虹诗人就会来当伙伴。",
+"dur": 5.91,
+"text": "打赢星光高塔的第六关，彩虹诗人就会来当伙伴。"
+},
+"final_win": {
+"ok": true,
+"score": 0.96,
+"heard": "你打败了暗影小龙，整个世界都亮起来了。你是真正的大英雄。",
+"dur": 6.55,
+"text": "你打败了暗影小龙，整个世界都亮起来啦！你是真正的大英雄！"
+},
+"badge": {
+"ok": true,
+"score": 1.0,
+"heard": "这是学习徽章，答对的题越多，徽章越亮。",
+"dur": 5.59,
+"text": "这是学习徽章，答对的题越多，徽章越亮。"
+},
+"pet_pick": {
+"ok": true,
+"score": 1.0,
+"heard": "选一只小宠物，陪你去冒险。",
+"dur": 3.92,
+"text": "选一只小宠物，陪你去冒险。"
+},
+"again": {
+"ok": true,
+"score": 1.0,
+"heard": "再来一轮。",
+"dur": 0.95,
+"text": "再来一轮！"
+}
+}
