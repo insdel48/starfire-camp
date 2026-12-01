@@ -7,7 +7,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.webkit.launch(); ctx = await b.new_context(viewport={'width': 1180, 'height': 820}, has_touch=True); page = await ctx.new_page(); errs = []
         page.on('pageerror', lambda e: errs.append(str(e)))
-        await page.goto(url); await page.evaluate('localStorage.clear()'); await page.reload()
+        await page.goto(url, timeout=90000); await page.evaluate('localStorage.clear()'); await page.reload(timeout=90000)
         for t in (900, 2600, 4300):
             await page.wait_for_timeout(t - (0 if t == 900 else [900, 2600][[2600, 4300].index(t)]))
             await page.screenshot(path=f'{out}/c-title-{t}.png')
