@@ -36,7 +36,8 @@ async function show(el, kind = 'fade') {
   el.style.opacity = 0; el.inert = true; el.style.pointerEvents = 'none'; stage.append(el);
   await ready(el);
   if (token !== showToken) return;
-  el.style.opacity = ''; el.inert = false; el.style.pointerEvents = '';
+  el.style.opacity = '';
+  setTimeout(() => { if (screen === el) { el.inert = false; el.style.pointerEvents = ''; } }, T.slow * .4); // 看得见了再能点
   const [inF, outF] = SHOW[kind] || SHOW.fade;
   const old = visible; visible = el;
   if (old && old.isConnected) anim(old, outF, { duration: T.base, easing: E.in, fill: 'forwards' }).then(() => old.remove());
@@ -245,7 +246,7 @@ function partners(tab = 'hero') {
         const c = btn('pcard' + (S.pet === p.id ? ' on' : ''), `<img src="assets/img/pet/${p.id}.webp" alt=""><b>${p.name}</b>${own ? '' : `<span class="price">${coinIcon}${p.price}</span>`}`, () => {
           if (c._bought) return;
           if (S.pets.includes(p.id)) { S.pet = S.pet === p.id ? null : p.id; save(); say(S.pet ? 'pet_' + p.id : 'pet_pick');
-            body.querySelectorAll('.pcard').forEach(x => x.classList.toggle('on', x === c && !!S.pet)); hop(c.firstChild); return; }
+            body.querySelectorAll('.pcard').forEach(x => x.querySelector('img[src*="/pet/"]') && x.classList.toggle('on', x === c && !!S.pet)); hop(c.firstChild); return; }
           buy(p.price, () => { S.pets.push(p.id); S.pet = p.id; }, c);
         });
         body.append(c);
@@ -470,7 +471,7 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
           dots.children[qn].className = ok ? 'ok' : 'done'; qn++;
           say([pick(D.PRAISE), ...(q.after || [])]);
           const frac = (n - i - 1) / n;
-          if (step.kind === 'chest') { await wait(600); await B.defeat(); break; }
+          if (step.kind === 'chest') { await wait(600); if (quit) return; await B.defeat(); break; }
           energy++; B.setEnergy(Math.min(3, energy));
           if (energy >= 3) {
             B.ultBtn.hidden = false; say('ult_ready');

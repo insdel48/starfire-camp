@@ -52,7 +52,7 @@ export async function runQuestion(q, panel, hooks) {
       hooks.wrong?.(m);
       if (m === 2 && q.hint) revealHint(box, q.hint);
       await say(m >= 3 ? 'show_answer' : pick(['no0', 'no1', 'no2']));
-      if (m === 2 && q.slowHint) say(q.voice, { rate: 0.85 });
+      if (m === 2 && q.slowHint && box.isConnected && !solved) say(q.voice, { rate: 0.85 });
       return m;
     },
     hand(target) { showHand(box, target); },
@@ -178,6 +178,7 @@ function slots(q, api, solve) {
     pool.append(e); return e;
   });
   // 方块离开池子时原地留一个同样大的空位，别的方块不挪；回来时回到自己的空位
+  const backT = []; // 判错后“退回”的计时：答对时全部取消
   const fromPool = (e, slot) => flip(e, () => { if (e.parentElement === pool) { const ph = h('span', 'ph'); e._home = ph; e.before(ph); } e.style.transform = ''; slot.append(e); });
   const toPool = e => flip(e, () => { e.style.transform = ''; if (e._home?.isConnected) { e._home.replaceWith(e); e._home = null; } else pool.append(e); });
   function place(e, target) {
@@ -195,9 +196,9 @@ function slots(q, api, solve) {
   }
   async function judge() {
     const vals = slotEls.map(s => s.querySelector('.block')?.dataset.val);
-    if (vals.every((v, i) => v === q.answer[i])) { sfx('ok'); slotEls.forEach(s => s.classList.add('right')); go?.remove(); blocks.forEach(b => b.disabled = true); solve(); return; }
+    if (vals.every((v, i) => v === q.answer[i])) { backT.forEach(clearTimeout); sfx('ok'); slotEls.forEach(s => s.classList.add('right')); go?.remove(); blocks.forEach(b => b.disabled = true); solve(); return; }
     // 放错的退回
-    slotEls.forEach((s, i) => { const b = s.querySelector('.block'); if (b && b.dataset.val !== q.answer[i]) { b.classList.add('shake'); setTimeout(() => { b.classList.remove('shake'); toPool(b); if (go) go.disabled = true; }, T.slow); } });
+    slotEls.forEach((s, i) => { const b = s.querySelector('.block'); if (b && b.dataset.val !== q.answer[i]) { b.classList.add('shake'); backT.push(setTimeout(() => { b.classList.remove('shake'); if (b.parentElement !== s || api.box.classList.contains('solved')) return; toPool(b); if (go) go.disabled = true; }, T.slow)); } });
     const m = await api.wrong();
     if (m >= 2) guide(m);
   }
