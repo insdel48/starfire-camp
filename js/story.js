@@ -35,13 +35,13 @@ export function story(kind, done, show) {
   const art = h('div', 'st-art'); const cap = h('div', 'st-cap px'); const skip = h('button', 'st-skip', '跳过 ⏭');
   const dots = h('div', 'st-dots', scenes.map(() => '<i></i>').join(''));
   el.append(art, cap, dots, skip);
-  const finish = () => { if (busy === 'done') return; busy = 'done'; stopVoice(); done(); };
+  const finish = () => { if (busy === 'done') return; busy = 'done'; stopVoice(); art.getAnimations({ subtree: true }).forEach(a => a.cancel()); done(); };
   skip.onclick = e => { e.stopPropagation(); sfx('tap'); finish(); };
   const next = async () => {
     if (busy === 'done') return;
     i++; if (i >= scenes.length) return finish();
     const s = scenes[i];
-    art.innerHTML = s.art(); cap.innerHTML = `<span>${s.text}</span><i class="st-next">▶</i>`;
+    art.getAnimations({ subtree: true }).forEach(a => a.cancel()); art.innerHTML = s.art(); cap.innerHTML = `<span>${s.text}</span><i class="st-next">▶</i>`;
     [...dots.children].forEach((d, k) => d.classList.toggle('on', k <= i));
     anim(art, [{ opacity: 0 }, { opacity: 1 }], { duration: T.slow });
     enter(cap, { from: 'up', duration: T.slow });

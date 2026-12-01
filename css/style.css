@@ -41,7 +41,7 @@ button:disabled { cursor: default; }
 /* 营地 */
 .camp-scene { position: absolute; inset: 0; background: url(../assets/img/bg/bg_camp.webp) center / cover; }
 .deco, .camp-hero, .camp-pet, .tablet { position: absolute; transform: translate(-50%, -100%); }
-.deco img, .camp-hero img, .camp-pet img, .tablet > img { width: 100%; display: block; }
+.deco > img:first-child, .camp-hero > img:first-child, .camp-pet > img:first-child, .tablet > img { width: 100%; display: block; }
 .camp-hero { filter: drop-shadow(0 6px 0 #0006); }
 .camp-hero.flip { transform: translate(-50%, -100%) scaleX(-1); } /* 镜像放在外层，点了跳一下不会翻回来 */
 .camp-hero.main { z-index: 3; animation: idlebob 1.2s steps(4) infinite; }
@@ -146,7 +146,7 @@ button:disabled { cursor: default; }
 .bfield::after { content: ''; position: absolute; inset: 0; background: #3a004a44; pointer-events: none; opacity: 0; transition: opacity var(--t-slow) var(--e-out); }
 .bfield.rage::after { opacity: 1; }
 .actor { position: absolute; bottom: 4%; height: 80%; aspect-ratio: 1; transform-origin: 50% 100%; z-index: 3; }
-.actor img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.actor > img:not(.hat) { width: 100%; height: 100%; object-fit: contain; display: block; }
 .hero { left: 13%; }
 .pet { left: 4%; height: 32%; z-index: 4; }
 .mon { right: 13%; }
@@ -572,7 +572,7 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 .nest { position: absolute; left: 31%; top: 84%; width: 8%; transform: translate(-50%, -100%); z-index: 3; }
 .nest img { width: 100%; display: block; position: relative; z-index: 1; }
 .nest .straw { position: absolute; left: -15%; right: -15%; bottom: -8%; height: 38%; border-radius: 50%; background: repeating-linear-gradient(60deg, #c89a4a 0 6px, #8a5a2b 6px 10px); border: 3px solid #4a2e10; }
-.nest:not(:has(img)) { height: 40px; }
+.nest.empty { height: 40px; }
 .nest.ready img { animation: eggwob 1.2s var(--e-inout) infinite; transform-origin: 50% 90%; }
 @keyframes eggwob { 0%, 60%, 100% { rotate: 0deg; } 70% { rotate: -10deg; } 80% { rotate: 9deg; } 90% { rotate: -5deg; } }
 .nest .heat { position: absolute; left: 0; right: 0; bottom: -30px; height: 12px; border: 2px solid #e9d9a8; border-radius: 6px; background: #0007; overflow: hidden; }
@@ -597,7 +597,7 @@ button:active:not(:disabled) { scale: .96; transition-duration: var(--t-press); 
 .sky .shoot { position: absolute; left: 10%; top: 15%; width: 120px; height: 3px; background: linear-gradient(90deg, #fff0, #fff); animation: shoot 3s 1s var(--e-in) infinite; opacity: 0; }
 @keyframes shoot { 0% { transform: translate(0, 0) rotate(20deg); opacity: 0; } 10% { opacity: 1; } 40%, 100% { transform: translate(700px, 250px) rotate(20deg); opacity: 0; } }
 .mallow { position: absolute; left: 50%; top: -20%; width: 34px; height: 34px; margin-left: -17px; border-radius: 10px; border: 3px solid #3a2a14; --roast: 0;
-  background: color-mix(in srgb, #fff8ee calc((1 - min(var(--roast), 1)) * 100%), #d8902a); filter: brightness(calc(1 - max(0, var(--roast) - 1) * 1.6)); }
+  background: #f6e4c4; background: color-mix(in srgb, #fff8ee calc((1 - min(var(--roast), 1)) * 100%), #d8902a); filter: brightness(calc(1 - max(0, var(--roast) - 1) * 1.6)); }
 .heart { position: absolute; left: 50%; top: -10%; font-style: normal; font-size: 40px; color: #ff4a7a; pointer-events: none; animation: note 0.9s var(--e-out) forwards; }
 .hat { position: absolute; left: 36%; top: -6%; width: 30%; pointer-events: none; }
 .camp-pet .hat, .pet .hat { z-index: 2; }

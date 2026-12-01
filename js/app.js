@@ -108,7 +108,8 @@ function camp(first, how = 'back') {
     const e = h('button', 'deco', `<img src="${D.img(d.id)}" alt="">`);
     Object.assign(e.style, { left: d.x + '%', top: d.y + '%', width: d.w + '%' });
     const pos = S.decorPos?.[d.id]; if (pos) Object.assign(e.style, { left: pos[0] + '%', top: pos[1] + '%' });
-    e.onclick = () => { if (e._moved) return; toy(e, d.id, scene); };
+    if (d.id === 'marshmallow') e.addEventListener('pointerdown', ev => roast(e, scene, ev.pointerId)); // 按住烤
+    e.onclick = () => { if (e._moved || d.id === 'marshmallow') return; toy(e, d.id, scene); };
     dragDecor(e, d.id, scene);
     if (!seen.decor.includes(d.id)) arrivals.push(e);
     scene.append(e);
@@ -143,7 +144,7 @@ function camp(first, how = 'back') {
     scene.append(e);
   });
   // 宠物窝：蛋热好了会摇晃，点三下孵出宠物
-  const nest = h('button', 'nest' + (P.eggReady() ? ' ready' : ''), `${S.nest ? `<img src="${P.eggImg()}" alt="">` : ''}<i class="straw"></i>${S.nest ? `<span class="heat"><b style="transform:scaleX(${Math.min(1, S.nest.heat / S.nest.need)})"></b></span>` : ''}`);
+  const nest = h('button', 'nest' + (P.eggReady() ? ' ready' : '') + (S.nest ? '' : ' empty'), `${S.nest ? `<img src="${P.eggImg()}" alt="">` : ''}<i class="straw"></i>${S.nest ? `<span class="heat"><b style="transform:scaleX(${Math.min(1, S.nest.heat / S.nest.need)})"></b></span>` : ''}`);
   nest.onclick = () => tapNest(nest);
   scene.append(nest);
   // 找回的星火碎片围着篝火转
@@ -194,11 +195,10 @@ const hatOf = id => S.petHat?.[id] ? `<img class="hat" src="${D.img(S.petHat[id]
 let toyBusy = {};
 function toy(e, id, scene) {
   const img = e.firstChild;
-  if (id === 'marshmallow') { roast(e, scene); return; }
   if (toyBusy[id]) return;
   if (id === 'gramophone') { // 放音乐：大家一起跳舞，音符飘出来
     toyBusy[id] = true; sfx('pop'); scene.classList.add('dance');
-    const notes = setInterval(() => { const n = h('i', 'note', pick(['♪', '♫', '♬'])); e.append(n); setTimeout(() => n.remove(), 1600); }, 300);
+    const notes = setInterval(() => { if (!e.isConnected) return clearInterval(notes); const n = h('i', 'note', pick(['♪', '♫', '♬'])); e.append(n); setTimeout(() => n.remove(), 1600); }, 300);
     [523, 659, 784, 880, 784, 659, 523, 587, 659, 523].forEach((f, i) => setTimeout(() => tone(f, .22, 'triangle', .18), i * 300));
     setTimeout(() => { clearInterval(notes); scene.classList.remove('dance'); toyBusy[id] = false; }, 3200); return;
   }
@@ -214,15 +214,16 @@ function stars() { // 望远镜：满天星星，偶尔一颗流星，点哪里�
   o.onclick = () => leave(o, { duration: T.base });
 }
 // 烤棉花糖：按住慢慢变金黄，按太久会烤焦；松手后飞给英雄吃
-function roast(e, scene) {
+function roast(e, scene, pid) {
   if (e._roasting) return;
   const m = h('i', 'mallow'); e.append(m); e._roasting = true;
   let t0 = performance.now(), done = false, raf;
   const step = () => { const k = Math.min(1.4, (performance.now() - t0) / 2200); m.style.setProperty('--roast', k); if (k >= 1.4 && !m._burnt) { m._burnt = true; sfx('no'); } raf = requestAnimationFrame(step); };
   raf = requestAnimationFrame(step); sfx('pop');
-  const end = async () => {
-    if (done) return; done = true; cancelAnimationFrame(raf); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+  const end = async ev => {
+    if (done || (ev && ev.pointerId !== pid)) return; done = true; cancelAnimationFrame(raf); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
     const k = parseFloat(m.style.getPropertyValue('--roast')) || 0;
+    if (e._moved || ev?.type === 'pointercancel') { m.remove(); e._roasting = false; return; } // 其实是在拖动摆件
     const hero = scene.querySelector('.camp-hero.main');
     if (k < .5) { say('roast_more'); m.remove(); e._roasting = false; return; }
     await flyBetween(m.cloneNode(), m, hero, stage, { size: 34, lift: 60, duration: T.slow }); m.remove();
@@ -254,6 +255,7 @@ async function tapNest(nest) {
 }
 // 每日礼物：随机金币、蛋或者一份宠物零食
 function openGift(gift) {
+  if (gift._opened || S.giftDate === new Date().toLocaleDateString('sv')) return; gift._opened = true;
   S.giftDate = new Date().toLocaleDateString('sv');
   let got;
   if (!S.nest && Math.random() < .35) { P.giveEgg(P.randomEggType()); got = 'egg'; }
@@ -264,11 +266,12 @@ function openGift(gift) {
   const tag = h('div', 'gift-tag', got === 'egg' ? `<img src="${D.img('egg_c0')}" alt="">` : `${coinIcon}<b>+${got}</b>`);
   gift.append(tag); enter(tag, { from: 'up' });
   if (got !== 'egg') countTo(stage.querySelector('.n-coins'), S.coins);
-  setTimeout(() => { leave(gift, { duration: T.slow }); if (got === 'egg') camp(false, 'fade'); }, 1800);
+  setTimeout(() => { if (!gift.isConnected) return; leave(gift, { duration: T.slow }); if (got === 'egg' && screen?.classList.contains('camp')) camp(false, 'fade'); }, 1800);
 }
 // 摆件：按住拖动可以换地方，松手就记住
 function dragDecor(e, id, scene) {
   e.addEventListener('pointerdown', ev => {
+    if (e._pid != null) return; e._pid = ev.pointerId;
     const sx = ev.clientX, sy = ev.clientY, r = scene.getBoundingClientRect(), x0 = parseFloat(e.style.left), y0 = parseFloat(e.style.top), pid = ev.pointerId;
     e._moved = false;
     const move = m => {
@@ -276,11 +279,12 @@ function dragDecor(e, id, scene) {
       const dx = (m.clientX - sx) / r.width * 100, dy = (m.clientY - sy) / r.height * 100;
       if (!e._moved && Math.hypot(m.clientX - sx, m.clientY - sy) < 12) return;
       if (!e._moved) { e._moved = true; e.classList.add('lifting'); try { e.setPointerCapture(pid); } catch {} }
-      e.style.left = Math.max(4, Math.min(96, x0 + dx)) + '%'; e.style.top = Math.max(52, Math.min(92, y0 + dy)) + '%';
+      e.style.left = Math.max(6, Math.min(94, x0 + dx)) + '%'; e.style.top = Math.max(55, Math.min(78, y0 + dy)) + '%';
     };
     const up = u => {
       if (u.pointerId !== pid) return;
-      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); e._pid = null;
+      if (e._moved && u.type === 'pointercancel') { e.classList.remove('lifting'); e.style.left = x0 + '%'; e.style.top = y0 + '%'; setTimeout(() => (e._moved = false), 50); return; }
       if (e._moved) { e.classList.remove('lifting'); (S.decorPos ||= {})[id] = [parseFloat(e.style.left), parseFloat(e.style.top)]; save(); sfx('step'); setTimeout(() => (e._moved = false), 50); }
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
@@ -289,13 +293,12 @@ function dragDecor(e, id, scene) {
 // 喂宠物：食物飞进它嘴里，它跳一下，冒爱心，经验涨
 function feedPet(id, card, feedBtn) {
   if (S.coins < P.FEED_PRICE) { say('need_coins'); wiggle(feedBtn); return; }
-  S.coins -= P.FEED_PRICE; save();
+  S.coins -= P.FEED_PRICE; const grew = P.addXp(id, 5); save(); // 扣钱和长经验一起存
   const line = card.closest('.pbody')?.querySelector('.coins-line b'); if (line) countTo(line, S.coins);
   const food = h('i', 'fly-food'); food.style.backgroundImage = `url(${D.img(P.FOOD[Math.floor(Math.random() * P.FOOD.length)])})`;
   flyBetween(food, feedBtn, card.firstChild, stage, { size: 50, lift: 50, duration: T.slow }).then(() => {
     sfx('pop'); say('feed'); hop(card.firstChild);
     const heart = h('i', 'heart', '❤'); card.append(heart); setTimeout(() => heart.remove(), 900);
-    const grew = P.addXp(id, 5);
     const st = P.stageOf(id), xp = S.petXp[id], next = P.STAGE_XP[st + 1];
     const bar = card.querySelector('.grow b'); if (bar) bar.style.transform = `scaleX(${next ? (xp - P.STAGE_XP[st]) / (next - P.STAGE_XP[st]) : 1})`;
     if (grew) { say('pet_grow'); card.firstChild.src = P.petImg(id); anim(card.firstChild, [{ transform: 'scale(.5)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: T.reward, easing: E.spring }); }
@@ -359,9 +362,10 @@ function partners(tab = 'hero') {
   const body = h('div', 'pbody');
   const tabs = h('div', 'tabs');
   let refreshT;
-  const before = JSON.stringify([S.hero, S.pet, S.pets, S.decor]);
+  const snap = () => JSON.stringify([S.hero, S.pet, S.pets, S.decor, S.petHat, S.pets.map(P.stageOf)]);
+  const before = snap();
   // 关掉时：什么都没换就不动营地；换了英雄、宠物或买了东西才刷新
-  const m = modal('partners', [tabs, body], () => { clearTimeout(refreshT); if (JSON.stringify([S.hero, S.pet, S.pets, S.decor]) !== before) camp(false, 'fade'); });
+  const m = modal('partners', [tabs, body], () => { clearTimeout(refreshT); if (snap() !== before) camp(false, 'fade'); });
   const T = [['hero', '英雄'], ['pet', '宠物小摊'], ['badge', '徽章']];
   const render = t => {
     if (!tabs.children.length) T.forEach(([k, n]) => { const b = btn('tab', n, () => render(k)); b.dataset.k = k; tabs.append(b); });
@@ -591,10 +595,12 @@ function miniRun(kind, r, practice) {
       const out = btn('small-btn', where, () => { if (!out.classList.contains('armed')) { out.classList.add('armed'); swapText(out, '再点一次' + where); return; } stop.abort(); resolve(null); practice ? camp() : worldMap('back'); });
       const m = modal('pause-m', [cont, out]);
     });
-    el.append(root, pause); el.cleanup = () => stop.abort();
+    let startT;
+    el.append(root, pause); el.cleanup = () => { clearTimeout(startT); stop.abort(); };
+    stop.signal.addEventListener('abort', () => resolve(null), { once: true });
     show(el, 'zoom').then(() => say('mini_' + kind));
     const L = Math.max(1, Math.min(5, r + 1 + (S.settings.mathShift || 0) + (S.adapt || 0)));
-    setTimeout(() => runMini(kind, { region: r, root, signal: stop.signal, mathLevel: L, hero: S.hero }).then(res => { if (!res.aborted) resolve(res); }), 2200);
+    startT = setTimeout(() => !stop.signal.aborted && runMini(kind, { region: r, root, signal: stop.signal, mathLevel: L, hero: S.hero, paused: () => !!stage.querySelector('.pause-m') }).then(res => { if (!res.aborted) resolve(res); }), 2200);
   });
 }
 async function miniPractice(kind) {
@@ -664,7 +670,7 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
           if (quit) return; // 反击演完时可能已经退出：不再记分、不再推进
           const ok = res.mistakes === 0;
           record(subj, q.kp, ok); if (!ok) bad++;
-          const pe = P.onCorrect(); if (pe.eggReady) eggNews.ready = true; if (pe.grew) eggNews.grew = pe.grew;
+          const pe = P.onCorrect(); if (pe.eggReady) eggNews.eggReady = true; if (pe.grew) eggNews.grew = pe.grew;
           goalProgress(subj === 'py' ? 'py' : 'ok');
           coins += (ok ? 2 : 1) + (hero.subject === subj ? 1 : 0) + (step.kind === 'chest' ? 5 : 0);
           dots.children[qn].className = ok ? 'ok' : 'done'; qn++;
@@ -678,7 +684,8 @@ function battleRun({ r, plan, bg, subjHero, practice }) {
           if (step.kind === 'chest') { await wait(600); if (quit) return; await B.defeat(); break; }
           energy++; B.setEnergy(Math.min(3, energy));
           if (energy >= 3) {
-            B.ultBtn.hidden = false; await quiet(); say(['ult_ready', 'ult_tap']);
+            await quiet(); if (quit) return;
+            B.ultBtn.hidden = false; say(['ult_ready', 'ult_tap']);
             anim(B.ultBtn, [{ transform: 'translateX(-50%) scale(0)', opacity: 0 }, { transform: 'translateX(-50%) scale(1)', opacity: 1 }], { duration: T.slow, easing: E.spring, channel: 'show' });
             await new Promise(ok2 => { if (stop.signal.aborted) return ok2(); stop.signal.addEventListener('abort', () => { B.ultBtn.onclick = null; ok2(); }, { once: true }); let taps = 0; B.ultBtn.onclick = () => {
               taps++; tone(440 * Math.pow(1.26, taps), .18, 'square', .22);

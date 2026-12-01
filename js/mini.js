@@ -19,8 +19,9 @@ export const MINI = {
   run: { name: '星光跑酷', subj: 'mix', bg: null, icon: 'star', rounds: 6 },
 };
 
-export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1, onRound, hero = 'knight' }) {
+export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1, onRound, hero = 'knight', paused = () => false }) {
   const def = MINI[kind];
+  if (signal?.aborted) return Promise.resolve({ aborted: true });
   root.innerHTML = '';
   root.className = `mini mini-${kind}`;
   root.style.backgroundImage = def.bg ? `url(assets/img/bg/${def.bg}.webp)` : '';
@@ -30,14 +31,16 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
   const speaker = h('button', 'speaker', '<i></i>'); prompt.append(speaker);
   const stem = h('div', 'mstem'); prompt.append(stem);
   let bad = 0, round = 0, voice = [], alive = true, raf; const news = {};
-  const stop = () => { alive = false; cancelAnimationFrame(raf); };
+  const timers = new Set();
+  const stop = () => { alive = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); root.querySelectorAll('.bal').forEach(b => b.getAnimations().forEach(a => a.cancel())); };
+  const gate = async () => { while (alive && paused()) await wait(200); return alive; }; // 暂停时停在这里
   signal?.addEventListener('abort', stop, { once: true });
   speaker.onclick = () => { sfx('tap'); say(voice); };
   const setPrompt = (html, v) => { voice = v; stem.innerHTML = html; enter(stem, { from: 'up', duration: T.base }); say(v); };
-  const win = el => { // 这一轮答对：星星亮一颗，有金币飞出
-    if (round >= def.rounds) return;
+  const win = (el, subj = def.subj) => { // 这一轮答对：星星亮一颗，有金币飞出
+    if (round >= def.rounds || !alive) return;
     const s = stars.children[round]; s.classList.add('on'); anim(s, [{ transform: 'scale(1.8)' }, { transform: 'none' }], { duration: T.slow, easing: E.spring });
-    sfx('ok'); say(pick(D.PRAISE)); goalProgress(def.subj === 'py' ? 'py' : 'ok');
+    sfx('ok'); say(pick(D.PRAISE)); goalProgress(subj === 'py' ? 'py' : 'ok');
     const pe = onCorrect(); if (pe.eggReady) news.eggReady = true; if (pe.grew) news.grew = pe.grew;
     if (el) { const c = h('i', 'fly-coin'); flyBetween(c, el, s, root, { size: 36 }); }
     round++; onRound?.(round);
@@ -45,7 +48,7 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
   const miss = el => { bad++; sfx('no'); say(pick(['no0', 'no1', 'no2'])); if (el) anim(el, [{ transform: 'none' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], { duration: T.slow, channel: 'miss', decor: true }); };
   const done = new Promise(res => {
     signal?.addEventListener('abort', () => res({ aborted: true }), { once: true });
-    ({ fish, mole, balloon, run })[kind]().then(() => { stop(); res({ bad, coins: def.rounds * 2 + Math.max(0, def.rounds - bad), news }); });
+    ({ fish, mole, balloon, run })[kind]().then(async () => { while (alive && paused()) await wait(200); if (!alive) return; stop(); res({ bad, coins: def.rounds * 2 + Math.max(0, def.rounds - bad), news }); });
   });
   return done;
 
@@ -94,13 +97,15 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
       const x0 = (rr.left + rr.width * .85 - L.left) / s, y0 = (rr.top + 8 - L.top) / s, x1 = (r.left + r.width / 2 - L.left) / s, y1 = (r.top + r.height * .3 - L.top) / s;
       line.querySelector('line').setAttribute('x1', x0); line.querySelector('line').setAttribute('y1', y0);
       for (let k = 1; k <= 8; k++) { drawLine(x0 + (x1 - x0) * k / 8, y0 + (y1 - y0) * k / 8); await wait(REDUCED ? 0 : 22); }
+      if (!alive) return;
       if (f.val === target) {
         f.caught = true; record('py', 'py.fish', true);
         await flyBetween(f.cloneNode(true), f, bucket, root, { size: 110, lift: 140, duration: T.reward }); f.remove(); drawLine(x0, y0);
+        if (!alive) return;
         anim(bucket, [{ transform: 'none' }, { transform: 'scale(1.15,.9)' }, { transform: 'none' }], { duration: T.slow, easing: E.spring });
         win(bucket);
         await wait(700); busy = false;
-        if (round < def.rounds && alive) newTarget();
+        if (round < def.rounds && await gate()) newTarget();
       } else {
         record('py', 'py.fish', false); miss(f); f.fast = 40; f.dir *= -1; f.classList.toggle('left', f.dir < 0);
         drawLine(x0, y0); busy = false;
@@ -120,21 +125,22 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
     const up = (o, val) => {
       if (o.classList.contains('up')) return;
       o.val = val; o.querySelector('b').textContent = val; o.classList.add('up'); sfx('pop');
-      clearTimeout(o.t); o.t = setTimeout(() => o.classList.remove('up'), REDUCED ? 3200 : 2600);
+      clearTimeout(o.t); timers.delete(o.t); o.t = setTimeout(() => o.classList.remove('up'), REDUCED ? 3200 : 2600); timers.add(o.t);
     };
     holes.forEach(o => (o.querySelector('.mole').onclick = async () => {
       if (!o.classList.contains('up') || busy || !alive) return;
       if (o.val === q.ans) {
         busy = true; record('math', 'math.mole', true); sfx('hit');
         o.classList.add('bonk'); anim(o.querySelector('.mole'), [{ transform: 'none' }, { transform: 'scale(1.2,.7)' }, { transform: 'none' }], { duration: T.slow });
-        win(o); await wait(600); o.classList.remove('up', 'bonk'); holes.forEach(x => x.classList.remove('up'));
-        busy = false; if (round < def.rounds) newQ();
+        win(o); await wait(600); if (!alive) return; o.classList.remove('up', 'bonk'); holes.forEach(x => x.classList.remove('up'));
+        busy = false; if (round < def.rounds && await gate()) newQ();
       } else { record('math', 'math.mole', false); miss(o.querySelector('.mole')); o.classList.remove('up'); }
     }));
     newQ();
     let n = 0;
     while (alive && round < def.rounds) {
       await wait(REDUCED ? 1100 : 850);
+      if (!await gate()) break;
       if (busy || !q) continue;
       const free = holes.filter(o => !o.classList.contains('up')); if (!free.length) continue;
       // 大约每三只里有一只举着正确答案，场上一直至少有一只
@@ -160,18 +166,18 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
       b.style.left = x + 'px'; field.append(b);
       const dur = (REDUCED ? 11000 : 8000) + rnd(2000);
       const a = b.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-(field.offsetHeight + 260)}px)` }], { duration: dur, easing: 'linear' });
-      a.finished.then(() => b.remove(), () => {});
+      a.finished.then(() => b.remove(), () => {}); b._a = a;
       b.onclick = async () => {
         if (busy || !alive || b.popped) return;
         if (b.k === target) {
           b.popped = true; busy = true; a.pause(); record('en', 'en.balloon', true); sfx('boom');
           b.classList.add('pop'); win(b); say('ew_' + target);
-          await wait(450); b.remove(); await wait(500); busy = false; if (round < def.rounds) newT();
+          await wait(450); a.cancel(); b.remove(); await wait(500); if (!alive) return; busy = false; if (round < def.rounds && await gate()) newT();
         } else { record('en', 'en.balloon', false); miss(b); }
       };
     };
     newT();
-    while (alive && round < def.rounds) { launch(); await wait(REDUCED ? 1500 : 1100); }
+    while (alive && round < def.rounds) { if (!await gate()) break; launch(); await wait(REDUCED ? 1500 : 1100); }
     await wait(600);
   }
 
@@ -186,6 +192,7 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
     signal?.addEventListener('abort', () => { clearInterval(legs); scroll?.cancel(); }, { once: true });
     const subjects = ['math', 'py', 'en'];
     while (alive && round < def.rounds) {
+      if (!await gate()) break;
       const subj = subjects[round % 3];
       let opts, ans, html, v;
       if (subj === 'math') { const q = calcQ(Math.min(mathLevel, 3)); ans = q.ans; opts = numOpts(q.ans, [], 3); html = `<div class="equation">${q.txt.replace('□', '<span class="box">?</span>')}</div>`; v = ['m_calc']; }
@@ -205,7 +212,7 @@ export function runMini(kind, { region = 0, root, signal, mathLevel = region + 1
             // 英雄跳向那块牌，穿过去，金币四溅
             const hr = runner.getBoundingClientRect(), sr = s.getBoundingClientRect(), sc = hr.width / runner.offsetWidth;
             anim(runner, [{ transform: 'none' }, { transform: `translate(${(sr.left - hr.left) / sc * .5}px,${(sr.top - hr.top) / sc - 40}px)` }, { transform: 'none' }], { duration: T.reward, easing: E.inOut });
-            s.classList.add('hit'); win(s); await wait(T.reward); leave(lane, { duration: T.base }); res();
+            s.classList.add('hit'); win(s, subj); await wait(T.reward); leave(lane, { duration: T.base }); res();
           } else { record(subj, subj + '.run', false); miss(s); s.classList.add('nope'); }
         }));
       });

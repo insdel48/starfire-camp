@@ -36,7 +36,7 @@ export class Battle {
     this.loop = this.loop.bind(this); this.looping = false;
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(this.f); this.resize();
   }
-  destroy() { this.dead = true; this.ro.disconnect(); this.stopIdle(); }
+  destroy() { this.dead = true; this.ro.disconnect(); this.stopIdle(); this.root.getAnimations({ subtree: true }).forEach(a => a.cancel()); this.parts = []; }
   // 等正在进行的怪物反击演完（答错后马上答对时，先演完反击再出招）
   settle() { return this.monPromise || Promise.resolve(); }
   resize() { this.canvas.width = Math.round(this.f.offsetWidth / 3); this.canvas.height = Math.round(this.f.offsetHeight / 3); }
@@ -179,13 +179,15 @@ export class Battle {
     this.pose('windup'); sfx('ult'); this.hero.style.zIndex = 6; this.mon.style.zIndex = 6;
     const glow = this.hero.animate([{ filter: `drop-shadow(0 0 0 ${color})` }, { filter: `drop-shadow(0 0 16px ${color}) brightness(1.4)` }], { duration: 280, iterations: 4, direction: 'alternate' });
     await play(this.hero, [{ transform: 'translateY(0)' }, { transform: 'translateY(-25%) scale(1.08)' }], { duration: 450, easing: 'ease-out' });
-    for (let i = 0; i < 4; i++) { this.burst(this.hero, 12, [color, '#fff'], { speed: 1.6, g: -0.03 }); await wait(80); }
+    for (let i = 0; i < 4; i++) { if (this.dead) return; this.burst(this.hero, 12, [color, '#fff'], { speed: 1.6, g: -0.03 }); await wait(80); }
+    if (this.dead) return;
     this.pose('attack'); sfx('swing');
     const c = this.center(this.mon), fw = this.f.offsetWidth, fh = this.f.offsetHeight;
     const fxEl = document.createElement('div'); fxEl.className = 'ult-fx ult-' + type; fxEl.style.setProperty('--c', color);
     fxEl.style.left = c.x + 'px'; fxEl.style.top = c.y + 'px'; this.f.append(fxEl);
     if (type === 'stars' || type === 'bubble') for (let i = 0; i < 26; i++) { this.burst(this.mon, 3, type === 'stars' ? ['#fff36b', color, '#fff'] : ['#bff7ef', color, '#fff'], { speed: 2.5 }); await wait(25); }
     await wait(380);
+    if (this.dead) return;
     this.flashScreen('#fff', 240, .85);
     if (this.shielded) { this.shielded = false; this.mon.classList.remove('shield-on'); }
     await this.hurt(frac, true);
